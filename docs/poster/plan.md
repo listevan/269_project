@@ -56,11 +56,15 @@ Figure: `f0_mechanism.svg` (schematic, labelled as such).
 |---|---|---|
 | OPSA | the model's own least likely 20% of tokens, entropy-weighted penalty -0.5 to -1.0 | none |
 | Random | the same number of tokens drawn at random, same penalty | none; tests whether the selection matters |
-| Answer key (NSR-style) | least likely tokens of responses the key marks wrong | the answer key |
-| Teacher-selected | the 20% the informed teacher likes least, OPSA's penalty | a teacher (the same model with the definition in its prompt) |
-| Teacher, negative only | every token the teacher likes less than the student | a teacher |
-| Teacher, both signs | on-policy distillation: rewards and penalties | a teacher; shows what positive feedback adds |
+| Answer key (NSR-style) | the least likely tokens of responses whose final answer is wrong; same number and penalty as OPSA | the answer key: every response is graded, and correct ones are left alone |
+| Teacher-selected | the 20% the informed teacher likes least, OPSA's penalty | the teacher |
+| Teacher, negative only | every token the teacher likes less than the student | the teacher |
+| Teacher, both signs | on-policy distillation: rewards and penalties | the teacher; shows what positive feedback adds |
 | SFT | (positive only) worked demonstrations | demonstrations; shows the task is learnable |
+
+A full-width row above the three teacher arms says what the teacher is: the same Qwen3-1.7B, frozen, with the
+hidden rule's definition added to its prompt ("a # b = 2a + b"). It writes nothing: it re-scores each token of
+the student's response. A token it "likes less" is one it gives a lower probability than the student did.
 
 OPSA's selector follows its released code: per pool of 16 responses, the lowest 20% of recomputed log-probs.
 

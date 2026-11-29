@@ -156,12 +156,14 @@ class Panel {
           objectName: f.replace(".png", "") }));
         cy += fh + SP;
       } else if (op.kind === "table") {
-        // a cell is a string, or { text, fill } to tint it (fill in hex, since table fills are hex-only)
+        // a cell is a string, or { text, fill, colspan }: fill tints it (a tint in hex, since table fills take no
+        // transparency), colspan makes it span columns, and text may be a list of runs ({ text, options })
         const rows = op.rows.map((r, i) => r.cells.map((c) => {
           const cell = typeof c === "string" ? { text: c } : c;
           return { text: cell.text, options: {
             bold: i === 0 || !!cell.bold, fontSize: op.pt, color: i === 0 ? C.text2 : C.text1, valign: "top",
-            fill: { color: cell.fill ?? (i === 0 ? C.background2 : C.background1) }, margin: 0.05 } };
+            fill: { color: cell.fill ?? (i === 0 ? C.background2 : C.background1) }, margin: 0.05,
+            ...(cell.colspan ? { colspan: cell.colspan } : {}) } };
         }));
         const th = op.rows.reduce((s, r) => s + r.h, 0);
         slide.addTable(rows, { x: x + PAD, y: cy, w: INNER, colW: op.colW, rowH: op.rows.map((r) => r.h),
@@ -193,10 +195,18 @@ const armRows = [
   { cells: ["Arm", "Pushes down", "Uses"], h: 0.42 },
   { cells: ["OPSA", "its own least likely 20% of tokens; entropy-weighted penalty, -0.5 to -1.0", "nothing"], h: 0.72 },
   { cells: ["Random", "the same number of tokens drawn at random, same penalty", "nothing; tests whether the selection matters"], h: 0.72 },
-  { cells: ["Answer key", "the least likely tokens of answers the key marks wrong", "the answer key"], h: 0.72 },
-  { cells: ["Teacher-selected", "the 20% the informed teacher likes least, OPSA's penalty", "a teacher: the same model with the rule in its prompt"], h: 0.72 },
-  { cells: ["Teacher, negative only", "every token the teacher likes less than the student", "a teacher"], h: 0.72 },
-  { cells: ["Teacher, both signs", "rewards and penalties: on-policy distillation", "a teacher; shows what positive feedback adds"], h: 0.72 },
+  { cells: ["Answer key", "the least likely tokens of responses whose final answer is wrong; same number and penalty as OPSA",
+    "the answer key: every response is graded, and correct ones are left alone"], h: 0.72 },
+  { cells: [{ colspan: 3, fill: C.background2, text: [
+    { text: "The teacher in the three arms below: ", options: { bold: true } },
+    // no-break spaces keep the formula on one line
+    { text: "the same Qwen3-1.7B, frozen, with the hidden rule's definition added to its prompt " +
+      "(\"a # b = 2a + b\"). " +
+      "It writes nothing: it re-scores each token of the student's response. A token it \"likes less\" is one it gives " +
+      "a lower probability than the student did." }] }], h: 1.04 },
+  { cells: ["Teacher-selected", "the 20% the informed teacher likes least, OPSA's penalty", "the teacher"], h: 0.42 },
+  { cells: ["Teacher, negative only", "every token the teacher likes less than the student", "the teacher"], h: 0.42 },
+  { cells: ["Teacher, both signs", "rewards and penalties: on-policy distillation", "the teacher; shows what positive feedback adds"], h: 0.72 },
   { cells: ["SFT", "nothing: trains on worked demonstrations", "demonstrations; shows the task is learnable"], h: 0.72 },
 ];
 const methods = new Panel(2, "Methods: seven training arms, one model")
