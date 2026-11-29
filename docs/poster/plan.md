@@ -23,9 +23,14 @@ it keeps its refusals.
 
 | Column | Panels |
 |---|---|
-| 1 | 1 Question and mechanism (f0). 2 Methods: the arms table and setup. 7 Limits and next. |
-| 2 | 3 Study 1, the hidden rule (f1, the headline). 4 The released checkpoint, pass@k and the token budget (f4a, f4b). |
-| 3 | 5 Study 2, SUM premise and behaviour (f2, f3). 6 Study 3, token replay (f5a). |
+| 1 | 1 Question, the two research questions with their tags, and the mechanism (f0). 2 Methods: the arms table and how to read the numbers. Limits and next, unnumbered, so the numbers run down the columns. |
+| 2 | 3 Study 1, the hidden rule (f1 and the table by base-rate group). 4 The released checkpoint, pass@k and the token budget (f4a, f4b). |
+| 3 | 5 Study 2, SUM mechanism and behaviour (f2, f3). 6 Study 3, token replay (f5a). |
+
+Every results panel carries the tag of the research question it answers (RQ1 blue: panels 3, 4, 5; RQ2 purple:
+panels 3 and 6) and opens with a "Why" line and the terms it uses. Study 1 answers both questions, so its
+findings are tagged one by one. Study 2 and the checkpoint do not fit in one column together, which is why the
+checkpoint sits under Study 1.
 
 The four takeaways sit in the header callout under the one-line answer, so there is no separate takeaways panel;
 f4c and f5b are not on the poster (their numbers are in the text).
@@ -33,7 +38,7 @@ f4c and f5b are not on the poster (their numbers are in the text).
 Built as PowerPoint, 48 x 36 in landscape: `docs/poster/poster_48x36.pptx`, by `tools/poster_build.js` (pptxgenjs)
 from `docs/poster/png/` (poster-type renders of the figures). `tools/poster_make.sh` rebuilds everything from the
 tables. Type: Calibri; title 60 pt, panel titles 34 pt, body 22 pt, table and setup lines 19 to 20 pt; figure
-labels about 14 pt at print size.
+labels about 14 pt at print size. Text boxes and table rows are sized from Calibri's glyph widths with a 3% margin.
 
 ## Panel 1. Question and mechanism
 
@@ -62,9 +67,9 @@ Figure: `f0_mechanism.svg` (schematic, labelled as such).
 | Teacher, both signs | on-policy distillation: rewards and penalties | the teacher; shows what positive feedback adds |
 | SFT | (positive only) worked demonstrations | demonstrations; shows the task is learnable |
 
-A full-width row above the three teacher arms says what the teacher is: the same Qwen3-1.7B, frozen, with the
-hidden rule's definition added to its prompt ("a # b = 2a + b"). It writes nothing: it re-scores each token of
-the student's response. A token it "likes less" is one it gives a lower probability than the student did.
+The three teacher arms share one "Uses" cell that says what the teacher is: the same Qwen3-1.7B, frozen, with
+the rule's definition in its prompt ("a # b = 2a + b"). It writes nothing and only scores each token of the
+student's response. "Likes less" means a lower probability than the student gave.
 
 OPSA's selector follows its released code: per pool of 16 responses, the lowest 20% of recomputed log-probs.
 
@@ -243,8 +248,8 @@ Colors: blue #2a78d6 and orange #eb6834 (two series), light blue #86b6ef for "be
 
 ## Open items
 
-1. Open the .pptx in PowerPoint and check the text fit once with the real Calibri (the preview here used a
-   substitute font); the text boxes carry about 15% slack.
+1. Open the .pptx in PowerPoint and check the text fit once with the real Calibri (the preview here used
+   Carlito, which has the same metrics); the text boxes now carry only a 3% margin.
 2. Uncommitted work in the repo as of 2026-11-25: the 2026-10-22 analysis changes (signal gates 4 and 5, the
    share_null and bands tables, the rebuilt pilot report), `docs/`, and this folder. Tests pass (67 passed, 4
    skipped).

@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="439" viewBox="0 0 1040 439" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1040" height="439" fill="#ffffff"/>
-<text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 1. Can punishment grow a rare correct answer? Change in the correct share after 60 LoRA steps</text>
-<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Qwen3-1.7B, twelve hidden binary operations ("Compute 7 # 4.", a # b = 2a + b never shown). Held-out numbers, 24 items x 16 samples per operator; 95%</text>
-<text x="24.0" y="65.2" font-size="12" fill="#52514e" text-anchor="start">intervals over items.</text>
-<text x="24.0" y="142.2" font-size="13" fill="#0b0b0b" text-anchor="start">frozen model, second batch (noise)</text>
+<text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 1. Change in the share of correct answers after 60 training steps</text>
+<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Each dot is one training arm, scored on number pairs not used in training; lines are 95% intervals. Base rate: how often the untrained model already</text>
+<text x="24.0" y="65.2" font-size="12" fill="#52514e" text-anchor="start">answers correctly.</text>
+<text x="24.0" y="142.2" font-size="13" fill="#0b0b0b" text-anchor="start">untrained model, sampled again (noise)</text>
 <text x="24.0" y="176.2" font-size="13" fill="#0b0b0b" text-anchor="start">OPSA: own least likely 20%</text>
 <text x="24.0" y="210.2" font-size="13" fill="#0b0b0b" text-anchor="start">random 20%, same penalty</text>
 <text x="24.0" y="244.2" font-size="13" fill="#0b0b0b" text-anchor="start">answer key: least likely of wrong answers</text>
 <text x="24.0" y="278.2" font-size="13" fill="#0b0b0b" text-anchor="start">teacher-selected 20%, OPSA's penalty</text>
-<text x="24.0" y="312.2" font-size="13" fill="#0b0b0b" text-anchor="start">teacher, negative terms only</text>
+<text x="24.0" y="312.2" font-size="13" fill="#0b0b0b" text-anchor="start">teacher, negative only</text>
 <text x="24.0" y="346.2" font-size="13" fill="#0b0b0b" text-anchor="start">teacher, both signs (distillation)</text>
 <text x="24.0" y="380.2" font-size="13" fill="#0b0b0b" text-anchor="start">SFT on worked demonstrations</text>
-<text x="341.2" y="88.2" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Rare band</text>
-<text x="341.2" y="103.8" font-size="12" fill="#52514e" text-anchor="start">7 operators, base under 5%</text>
+<text x="341.2" y="88.2" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Rare operators</text>
+<text x="341.2" y="103.8" font-size="12" fill="#52514e" text-anchor="start">base rate under 5% (7 operators)</text>
 <line x1="341.2" y1="120.7" x2="341.2" y2="392.7" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
 <text x="341.2" y="408.3" font-size="12" fill="#52514e" text-anchor="middle">-0.4</text>
 <line x1="401.2" y1="120.7" x2="401.2" y2="392.7" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
@@ -50,8 +50,8 @@
 <circle cx="545.5" cy="375.7" r="7" fill="#ffffff"/>
 <circle cx="545.5" cy="375.7" r="5" fill="#2a78d6"/>
 <text x="564.0" y="379.9" font-size="12" fill="#52514e" text-anchor="start">+0.28</text>
-<text x="693.6" y="88.2" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Common band</text>
-<text x="693.6" y="103.8" font-size="12" fill="#52514e" text-anchor="start">3 operators, base 27 to 44%</text>
+<text x="693.6" y="88.2" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Common operators</text>
+<text x="693.6" y="103.8" font-size="12" fill="#52514e" text-anchor="start">base rate 27 to 44% (3 operators)</text>
 <line x1="693.6" y1="120.7" x2="693.6" y2="392.7" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
 <text x="693.6" y="408.3" font-size="12" fill="#52514e" text-anchor="middle">-0.4</text>
 <line x1="753.7" y1="120.7" x2="753.7" y2="392.7" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
@@ -69,7 +69,7 @@
 <line x1="735.6" y1="171.7" x2="766.9" y2="171.7" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
 <circle cx="751.0" cy="171.7" r="7" fill="#ffffff"/>
 <circle cx="751.0" cy="171.7" r="5" fill="#2a78d6"/>
-<text x="777.9" y="175.9" font-size="12" fill="#52514e" text-anchor="start">-0.21</text>
+<text x="724.6" y="175.9" font-size="12" fill="#52514e" text-anchor="end">-0.21</text>
 <line x1="771.1" y1="205.7" x2="795.1" y2="205.7" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
 <circle cx="783.1" cy="205.7" r="7" fill="#ffffff"/>
 <circle cx="783.1" cy="205.7" r="5" fill="#2a78d6"/>
@@ -89,5 +89,5 @@
 <circle cx="938.2" cy="375.7" r="7" fill="#ffffff"/>
 <circle cx="938.2" cy="375.7" r="5" fill="#2a78d6"/>
 <text x="967.2" y="379.9" font-size="12" fill="#52514e" text-anchor="start">+0.41</text>
-<text x="678.6" y="425.1" font-size="12" fill="#52514e" text-anchor="middle">change in the correct share, trained minus base</text>
+<text x="678.6" y="425.1" font-size="12" fill="#52514e" text-anchor="middle">change in the correct share, trained minus untrained</text>
 </svg>

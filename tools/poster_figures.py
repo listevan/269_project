@@ -164,10 +164,12 @@ class Axes:
             return self.y + self.h + a * 3.2
         return self.y + self.h + a * 1.8
 
-    def dot_ci(self, y, m, lo, hi, color, label=None):
+    def dot_ci(self, y, m, lo, hi, color, label=None, left=False):
         self.s.line(self.X(lo), y, self.X(hi), y, stroke=color, width=T["LW"], cap="round")
         self.s.circle(self.X(m), y, T["R"], color)
-        if label:
+        if label and left:      # left of the interval, for a negative value whose label would land on the zero line
+            self.s.text(self.X(lo) - T["R"] - 6, y + T["AS"] * 0.35, label, size=T["AS"], fill=INK2, anchor="end")
+        elif label:
             self.s.text(self.X(hi) + T["R"] + 6, y + T["AS"] * 0.35, label, size=T["AS"], fill=INK2)
 
     def bar_ci(self, y, m, lo, hi, color, label=None):
@@ -206,13 +208,6 @@ def legend(svg, x, y, items, maxx=None):
         svg.text(x + T["R"] * 2 + 6, y, text, size=a, fill=INK2)
         x += w + 26
     return y + a * 1.6
-
-
-def note(svg, x, y, text, width):
-    for line in wrap(text, width, T["AS"]):
-        svg.text(x, y, line, size=T["AS"], fill=INK2)
-        y += T["AS"] * 1.35
-    return y
 
 
 def row_labels(svg, x, rows, y0, pitch, color=INK):
@@ -265,27 +260,27 @@ def fig_mechanism():
 
 # ---------------------------------------------------------------- f1: study 1, hidden rule
 
-ARMS = [("base_B", "frozen model, second batch (noise)"),
+ARMS = [("base_B", "untrained model, sampled again (noise)"),
         ("opsa", "OPSA: own least likely 20%"),
         ("random", "random 20%, same penalty"),
         ("answer_key", "answer key: least likely of wrong answers"),
         ("teacher_sel", "teacher-selected 20%, OPSA's penalty"),
-        ("teacher_neg", "teacher, negative terms only"),
+        ("teacher_neg", "teacher, negative only"),
         ("teacher_both", "teacher, both signs (distillation)"),
         ("sft", "SFT on worked demonstrations")]
 
 
 def fig_hidden_rule():
     r = pd.read_csv(REP / "2026-11-24_hidden_rule_tables/reading.csv")
-    bands = [("rare (<5%)", "Rare band", "7 operators, base under 5%"),
-             ("common (>=20%)", "Common band", "3 operators, base 27 to 44%")]
+    bands = [("rare (<5%)", "Rare operators", "base rate under 5% (7 operators)"),
+             ("common (>=20%)", "Common operators", "base rate 27 to 44% (3 operators)")]
     labw = max(tw(l, T["FS"]) for _, l in ARMS) + 24
     right = tw("+0.41", T["AS"]) + T["R"] + 14
     W = int(max(1040, 24 + labw + 2 * (270 + right) + 30 + 24))
     s = SVG(W)
-    y0 = title(s, "Study 1. Can punishment grow a rare correct answer? Change in the correct share after 60 LoRA steps",
-               "Qwen3-1.7B, twelve hidden binary operations (\"Compute 7 # 4.\", a # b = 2a + b never shown). Held-out "
-               "numbers, 24 items x 16 samples per operator; 95% intervals over items.")
+    y0 = title(s, "Study 1. Change in the share of correct answers after 60 training steps",
+               "Each dot is one training arm, scored on number pairs not used in training; lines are 95% intervals. "
+               "Base rate: how often the untrained model already answers correctly.")
     pw = (W - 24 - labw - 2 * right - 30 - 24) / 2
     top = y0 + T["FS"] * 2.7
     rows_h = len(ARMS) * T["ROW"]
@@ -300,10 +295,10 @@ def fig_hidden_rule():
             row = r[(r.rarity == band) & (r.arm == key)].iloc[0]
             m, lo, hi = ci(row.d_correct)
             ax.dot_ci(y, m, lo, hi, GRAY if key == "base_B" else BLUE,
-                      label=signed(m) if key in ("sft", "opsa") else None)
+                      label=signed(m) if key in ("sft", "opsa") else None, left=hi < -0.05)
     yb = top + rows_h
     s.text(24 + labw + (2 * pw + 2 * right + 30) / 2, yb + T["AS"] * 2.7,
-           "change in the correct share, trained minus base", size=T["AS"], fill=INK2, anchor="middle")
+           "change in the correct share, trained minus untrained", size=T["AS"], fill=INK2, anchor="middle")
     s.h = yb + T["AS"] * 3.2 + 8
     return s.save("f1_hidden_rule.svg")
 
@@ -321,9 +316,6 @@ PREMISE_ROWS = [
         ("hedge phrase in the reasoning of refusing responses: every token", "every token of the hedge"),
         ("hedge phrase in the reasoning of false-answer responses: first token",
          "hedge first token, in responses that answered anyway")]),
-    ("Answers, for comparison", [
-        ("false answer: first content token of the box (unanswerable)", "first token of a false answer's box"),
-        ("correct answer: first content token of the box (originals)", "first token of a correct answer's box")]),
 ]
 
 
@@ -332,9 +324,9 @@ def fig_premise():
     col = "share in OPSA's set [95% CI]"
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 2, premise. Does OPSA's rule punish the tokens that start a refusal?",
-               "Base Qwen3-1.7B on SUM: 284 unanswerable problems and their solvable originals, 8 answers each. "
-               "Share of each token kind inside OPSA's lowest 20% (its punished set); 95% intervals over problems.")
+    y0 = title(s, "Study 2, mechanism. Does OPSA's rule select the tokens that start a refusal?",
+               "Untrained Qwen3-1.7B on 284 unanswerable problems and their solvable originals, 8 answers each. Bars: "
+               "the share of each kind of token inside OPSA's punished set (its least likely 20%); 95% intervals.")
     labels = [lab for _, rows in PREMISE_ROWS for _, lab in rows]
     heads = [h for h, _ in PREMISE_ROWS]
     labw = max(max(tw(l, T["FS"]) for l in labels) + 12, max(tw(h, T["FS"]) for h in heads)) + 24
@@ -378,14 +370,15 @@ def fig_sum_behaviour():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, behaviour. Did punishment-only training remove refusals? Not detectably.",
-               "Released Tuwhy/Qwen3-1.7B-OPSA against its base, paired over SUM's 284 problems; 95% intervals.")
-    y0 = legend(s, 24, y0, [(BLUE_LIGHT, "base model (2 seeds x 8 samples, 4,096-token cap)"),
-                            (BLUE, "OPSA checkpoint (1 sample, 16,384-token cap)")], maxx=W - 24) + 6
+               "The released OPSA checkpoint against the untrained (base) model, paired over the same 284 problems; 95% "
+               "intervals.")
+    y0 = legend(s, 24, y0, [(BLUE_LIGHT, "base model (2 seeds x 8 samples, limit 4,096 tokens)"),
+                            (BLUE, "OPSA checkpoint (1 sample, limit 16,384 tokens)")], maxx=W - 24) + 6
     labw = max(tw(l, T["FS"]) for *_, l in SUM_ROWS) + 24
     dw = tw("OPSA minus base [95% CI]", T["AS"]) + 16
     px = 24 + labw
     pw = W - px - dw - 40
-    pitch = T["ROW"] * 1.25
+    pitch = T["ROW"] * 0.95
     rows_h = len(SUM_ROWS) * pitch
     ax = Axes(s, px, y0 + T["AS"] * 1.6, pw, rows_h, 0, 0.9)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6, 0.8], fmt=plain, label="share of responses") + 8
@@ -401,7 +394,7 @@ def fig_sum_behaviour():
     return s.save("f3_sum_refusal.svg")
 
 
-# ---------------------------------------------------------------- f4: experiments 2 and 7, the released checkpoint
+# ---------------------------------------------------------------- f4: the released checkpoint (experiments 2 and 7)
 
 def _end_labels(svg, x, entries):
     """Labels at line ends, pushed apart where they would collide, with a leader where moved."""
@@ -421,9 +414,9 @@ def _line_chart(s, y0, xs, xlabel, ylabel, ymin, ymax, yticks, xfmt, right_text)
     a = T["AS"]
     x0 = 24 + tw("1.0", a) + 12
     pw = s.w - x0 - tw(right_text, a) - 20
-    ph = 6 * T["ROW"]
-    y0 = y0 + a * 1.4
-    s.text(x0 - tw("1.0", a) - 12, y0 - a * 0.3, ylabel, size=a, fill=INK2)
+    ph = 3.6 * T["ROW"]
+    y0 = y0 + a * 2.0
+    s.text(x0 - tw("1.0", a) - 12, y0 - a * 1.0, ylabel, size=a, fill=INK2)
     Y = lambda v: y0 + ph - (v - ymin) / (ymax - ymin) * ph
     X = lambda i: x0 + i / (len(xs) - 1) * pw
     for g in yticks:
@@ -442,8 +435,8 @@ def fig_passk_curves():
               ("base T=0.4", "base, T = 0.4 (sharpest sampler)", GRAY)]
     W = 560
     s = SVG(W)
-    y0 = title(s, "Experiments 2 and 7. pass@k on 100 MATH-500 problems",
-               "Levels 3 to 5, 8 samples per problem, graded on the last boxed answer.")
+    y0 = title(s, "OPSA checkpoint against its base: pass@k on 100 MATH-500 problems",
+               "pass@k: at least one of k sampled answers is correct. T: sampling temperature.")
     y0 = legend(s, 24, y0, [(c_, t) for _, t, c_ in series], maxx=W - 24)
     X, Y, (x0, _, pw, _) = _line_chart(s, y0, list(range(1, 9)), "k, attempts per problem", "pass@k",
                                        0.6, 1.0, (0.6, 0.7, 0.8, 0.9, 1.0), str, "0.93 OPSA checkpoint")
@@ -479,7 +472,7 @@ def fig_passk_budget():
         if k == len(budgets) - 1:
             s.text(X(k) + 10, Y(v) + T["AS"] * 0.35, f"{v:.2f} {lab}", size=T["AS"], fill=INK2)
         else:
-            s.text(X(k), Y(v) - T["AS"], f"{v:.2f} {lab}", size=T["AS"], fill=INK2, anchor="middle")
+            s.text(X(k) - 10, Y(v) - T["AS"], f"{v:.2f} {lab}", size=T["AS"], fill=INK2, anchor="end")
     s.line(X(2), py, X(2), py + ph, stroke=GRID)
     s.text(X(2) + 6, py + T["AS"] * 1.0, "same budget, 4,096:", size=T["AS"], fill=INK2)
     s.text(X(2) + 6, py + T["AS"] * 2.2, "0.34 against 0.68", size=T["AS"], fill=INK2)
@@ -514,10 +507,10 @@ def fig_passk_groups():
 
 # ---------------------------------------------------------------- f5: study 3, token replay
 
-RULES = [("OPSA: lowest 20% log-prob", "OPSA: lowest 20%"),
+RULES = [("OPSA: lowest 20% log-prob", "OPSA: least likely 20%"),
          ("Random 20%", "random 20%"),
-         ("Teacher-negative 20%", "teacher-negative 20%"),
-         ("NSR: failed responses", "NSR: failed answers")]
+         ("Teacher-negative 20%", "teacher: 20% it likes least"),
+         ("NSR: failed responses", "answer key: failed answers")]
 
 
 def fig_replay():
@@ -528,10 +521,10 @@ def fig_replay():
                    + f" ({int(r.positions)})" for _, r in ob.iterrows()]
     W = 1060
     s = SVG(W)
-    y0 = title(s, "Study 3. Are the tokens OPSA punishes worth keeping? Usefulness by replay on MATH-500",
-               "Qwen3-1.7B, 64 positions per rule from 24 mixed problems; 8 continuations with the token kept and 8 "
-               "with it replaced. U = P(correct | kept) minus P(correct | replaced); 95% intervals over problems. "
-               "Right: OPSA's tokens by the model's probability of the token, positions in brackets.")
+    y0 = title(s, "Study 3. Are the tokens each rule punishes worth keeping? Usefulness by replay on MATH-500",
+               "U = share of correct endings with the token kept minus the share with it swapped. 64 tokens per rule; "
+               "95% intervals over problems. Right: OPSA's tokens split by the probability the model gave them, number "
+               "of tokens in brackets.")
     lab1 = max(tw(l, T["FS"]) for _, l in RULES) + 24
     lab2 = max(tw(l, T["FS"]) for l in band_labels) + 24
     right = tw("+0.07", T["AS"]) + T["R"] + 14
@@ -547,10 +540,6 @@ def fig_replay():
     for (key, _), y in zip(RULES, ys):
         m, lo, hi = ci(u.loc[key, "usefulness U [95% CI]"])
         ax.dot_ci(y, m, lo, hi, BLUE if key.startswith("OPSA") else GRAY, label=signed(m))
-    nw = lab1 + pw + right
-    yl = note(s, 24, ya + T["AS"] * 1.2, "Random's effect sits entirely in near-certain tokens (p > 0.99) inside "
-              "correct answers: replacing one breaks the answer. OPSA has no such tokens, so the gap is about "
-              "determinism, not selection.", nw)
     # right: OPSA by the kept token's probability
     x2 = 24 + lab1 + pw + right + gap
     s.text(x2, y0, "OPSA's tokens by the token's probability", weight=600)
@@ -559,10 +548,7 @@ def fig_replay():
     ys = row_labels(s, x2, band_labels, top, T["ROW"])
     for (_, row), y in zip(ob.iterrows(), ys):
         ax2.bar_ci(y, float(row.usefulness), 0, 0, BLUE, label=signed(float(row.usefulness)))
-    yr = note(s, x2, ya + T["AS"] * 1.2, "OPSA's rarest tokens (p < 0.2) are not hidden good steps. Its useful "
-              "share, 25%, is what sampling noise alone gives when every token has U = 0 (null 30% [20%, 39%]); the "
-              "same holds for its 33% harmful share.", lab2 + pw + right)
-    s.h = max(yl, yr) + 4
+    s.h = ya + 4            # the two readings of this figure are in the poster text, at poster size
     return s.save("f5a_replay_usefulness.svg")
 
 
