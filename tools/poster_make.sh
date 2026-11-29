@@ -10,7 +10,7 @@ uv run tools/poster_figures.py --scale 1.3 --surface "#F4F4F1" --out "$TMP"  # p
 mkdir -p docs/poster/png
 for f in "$TMP"/*.svg; do
   n=$(basename "${f%.svg}")
-  case "$n" in f4*) w=2400 ;; *) w=4200 ;; esac                            # about 300 px per inch when placed
+  case "$n" in f4a*|f4b*) w=2400 ;; *) w=4200 ;; esac                      # about 300 px per inch when placed
   rsvg-convert -w "$w" "$f" -o "docs/poster/png/$n.png"
 done
 rm -r "$TMP"

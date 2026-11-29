@@ -484,25 +484,26 @@ def fig_passk_groups():
     c = pd.read_csv(REP / "2026-11-24_passk_tables/contrasts.csv")
     c1 = [k for k in c.columns if k.startswith("Δ pass@1")][0]
     c8 = [k for k in c.columns if k.startswith("Δ pass@8")][0]
-    groups = [("all problems", "all 100 problems"), ("all solved", "base solved all 16 of 16 attempts (33)"),
-              ("some solved", "base solved some (56)"), ("none solved", "base solved none of 16 (11)")]
-    W = 900
+    groups = [("all problems", "all 100 problems"), ("all solved", "base always solved it (33 problems)"),
+              ("some solved", "base sometimes solved it (56)"), ("none solved", "base never solved it in 16 tries (11)")]
+    W = 1000
     s = SVG(W)
-    y0 = title(s, "Where the checkpoint's gain sits: problems grouped by what the base did with them",
-               "OPSA checkpoint minus base, paired over problems; 95% intervals. The frozen-model control moves "
-               "pass@1 by -0.006 [-0.032, +0.021].")
-    y0 = legend(s, 24, y0, [(BLUE, "change in pass@1"), (ORANGE, "change in pass@8")], maxx=W - 24)
+    y0 = title(s, "Study 1b. Where the gain sits, by how the base model did on each problem",
+               "OPSA checkpoint minus base model on 100 MATH-500 problems, with 95% intervals.")
+    y0 = legend(s, 24, y0, [(BLUE, "change in pass@1 (first try)"), (ORANGE, "change in pass@8 (within 8 tries)")],
+                maxx=W - 24)
     labw = max(tw(l, T["FS"]) for _, l in groups) + 24
     px = 24 + labw
-    pw = W - px - 24
-    pitch = T["ROW"] * 1.35
+    pw = W - px - tw("+0.46", T["AS"]) - 40
+    pitch = T["ROW"] * 1.0
     ax = Axes(s, px, y0, pw, pitch * len(groups), -0.2, 0.8)
-    s.h = ax.xaxis([-0.2, 0, 0.2, 0.4, 0.6, 0.8], zero=0, label="OPSA checkpoint minus base") + 8
+    s.h = ax.xaxis([-0.2, 0, 0.2, 0.4, 0.6, 0.8], zero=0, label="OPSA checkpoint minus base model") + 8
     ys = row_labels(s, 24, [l for _, l in groups], y0, pitch)
     for (key, _), y in zip(groups, ys):
         row = c[(c.arm == "trained") & (c.group == key)].iloc[0]
-        ax.dot_ci(y - T["R"] * 1.7, *ci(row[c1]), BLUE)
-        ax.dot_ci(y + T["R"] * 1.7, *ci(row[c8]), ORANGE)
+        for cell, dy, color in ((row[c1], -T["R"] * 1.7, BLUE), (row[c8], T["R"] * 1.7, ORANGE)):
+            m, lo, hi = ci(cell)
+            ax.dot_ci(y + dy, m, lo, hi, color, label=signed(m))
     return s.save("f4c_passk_groups.svg")
 
 

@@ -24,15 +24,16 @@ it keeps its refusals.
 | Column | Panels |
 |---|---|
 | 1 | 1 Question: OPSA in two sentences, then each research question with its own reason, and the mechanism (f0). 2 Methods: the arms table and how to read the numbers. Limits and next, unnumbered, so the numbers run down the columns. |
-| 2 | 3 Study 1a, the hidden rule (f1 and the table by base-rate group). 4 Study 1b, the same question asked of the released checkpoint on MATH-500 (f4a, f4b). |
+| 2 | 3 Study 1a, the hidden rule (f1 and the table by base-rate group). 4 Study 1b, where the gains OPSA's authors report come from: the released checkpoint's gain on MATH-500 split by how the base model did on each problem (f4c). |
 | 3 | 5 Study 2, refusals: mechanism and behavior (f2, f3). 6 Study 3, token replay (f5a). |
 
 The banner under the title holds the one-line answer only; the takeaways it used to carry are the panel titles.
 Every results panel carries the tag of the research question it answers (RQ1 blue: panels 3, 4, 5; RQ2 purple:
 panels 3 and 6) and keeps to four parts: one "Why" line, the terms it needs, the figure, and one to three
 findings. Study 1a answers both questions, so its findings are tagged one by one. Panel 4 is Study 1b because it
-asks Study 1a's question of the model OPSA's authors trained in full; Study 2 and that panel also do not fit in
-one column together.
+asks Study 1a's question of the model OPSA's authors trained in full. It shows only what their paper does not:
+which problems the gain sits on. The pass@k curves and the token-budget chart (f4a, f4b) repeat the paper's own
+results and are off the poster; their numbers stay in the report.
 
 Reviewed on 2026-11-29 by three readers (first-time reader, fact-check against the reports, layout). Their
 findings are folded in, except the banner sentence: two of them found that "it sharpens whatever the model

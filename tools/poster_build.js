@@ -277,12 +277,13 @@ class Panel {
 
 // ---------------------------------------------------------------- figure widths, in inches (a column's text width is INNER)
 
-const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f5a: INNER };
+const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f4c: INNER, f5a: INNER };
 
 // ---------------------------------------------------------------- content
 //
 // Each results panel has the same four parts: why the study, the terms it needs, the figure, what it found.
-// Panel 4 is Study 1's question asked again of the model OPSA's authors trained in full.
+// Panel 4 (Study 1b) asks where the gains OPSA's authors report come from: its figure is the one analysis their
+// paper does not have, the gain split by how the base model did on each problem.
 
 const GRAY = { color: C.text2 };
 
@@ -381,21 +382,20 @@ const study1 = new Panel(3, "Study 1a. A hidden rule: punishment alone never gre
       "answer, learns rare operators: +28 points." },
   ], 22, { name: "study 1 findings" });
 
-const checkpoint = new Panel(4, "Study 1b. Same question on OPSA's released model: more reliable, a little new, far longer",
-  { rq: [1] })
-  .text([{ b: "Why. " }, "Study 1a finds nothing new in 60 steps on a toy task, yet OPSA's authors report large gains " +
-    "from a full run. Does their released model (the checkpoint) solve new problems, or the same ones more " +
-    "reliably?"], 22, { name: "checkpoint why" })
-  .text([{ b: "pass@k. " }, "Correct in at least one of k tries, on 100 problems from the MATH-500 benchmark. Solving " +
-    "the same problems more reliably lifts pass@1 only. Solving new ones lifts pass@8."], 20,
-    { ...GRAY, name: "checkpoint terms" })
-  .figs(["f4a_passk_curves.png", "f4b_passk_budget.png"])
+const checkpoint = new Panel(4, "Study 1b. OPSA's reported gains: mostly the same problems solved more reliably", { rq: [1] })
+  .text([{ b: "Why. " }, "Study 1a finds nothing new, yet OPSA's paper reports large gains without showing on which " +
+    "problems. Does its released model (the checkpoint) solve new problems, or the same ones more reliably?"], 22,
+    { name: "checkpoint why" })
+  .text([{ b: "pass@k. " }, "Correct in at least one of k tries. Reliability lifts pass@1 only, new solutions lift " +
+    "pass@8."], 20, { ...GRAY, name: "checkpoint terms" })
+  .fig("f4c_passk_groups.png", FIG.f4c)
   .bullets([
-    [{ b: "Both rise. " }, "pass@1 by 0.14 [0.09, 0.19] and pass@8 by 0.06 [0.00, 0.12]. No sampling temperature lifts " +
-    "the base model's pass@1 above 0.68."],
-    [{ b: "Mostly reliability. " }, "Problems the base solved sometimes gain 0.21 at pass@1 and nothing at pass@8. A " +
-    "little is new: 3 of 100 problems are solved by the checkpoint and never by the base in 88 tries."],
-    [{ b: "The price is length. " }, "Answers are seven times longer, and 18% never finish."],
+    [{ b: "Mostly reliability. " }, "Problems the base sometimes solved gain 0.21 on the first try and nothing within " +
+    "8 tries."],
+    [{ b: "A little is new. " }, "Problems the base never solved in 16 tries do gain, but with more base samples only " +
+    "3 of 100 problems stay solved by the checkpoint alone."],
+    [{ b: "The price is length. " }, "Answers are seven times longer, and at the same 4,096-token budget the " +
+    "checkpoint scores 0.34 against the base's 0.68."],
   ], 22, { name: "checkpoint findings" });
 
 const study2 = new Panel(5, "Study 2. Side effects on refusals: the mechanism is there, the behavior barely moves", { rq: [1] })
