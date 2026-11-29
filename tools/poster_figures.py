@@ -278,7 +278,7 @@ def fig_hidden_rule():
     right = tw("+0.41", T["AS"]) + T["R"] + 14
     W = int(max(1000, 24 + labw + 2 * (270 + right) + 30 + 24))
     s = SVG(W)
-    y0 = title(s, "Study 1a. Change in the share of correct answers after 60 training steps",
+    y0 = title(s, "Study 1. Change in the share of correct answers after 60 training steps",
                "One dot per training arm, with its 95% interval. Scored on number pairs not used in training.")
     pw = (W - 24 - labw - 2 * right - 30 - 24) / 2
     top = y0 + T["FS"] * 2.7
@@ -488,7 +488,7 @@ def fig_passk_groups():
               ("some solved", "base sometimes solved it (56)"), ("none solved", "base never solved it in 16 tries (11)")]
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 1b. Where the gain sits, by how the base model did on each problem",
+    y0 = title(s, "Where the released checkpoint's gain sits, by how the base model did on each problem",
                "OPSA checkpoint minus base model on 100 MATH-500 problems, with 95% intervals.")
     y0 = legend(s, 24, y0, [(BLUE, "change in pass@1 (first try)"), (ORANGE, "change in pass@8 (within 8 tries)")],
                 maxx=W - 24)
@@ -555,22 +555,23 @@ def fig_replay():
 
 def fig_token_types():
     c = pd.read_csv(REP / "2026-10-22_pilot_qwen3-1.7b_tables/categories.csv", index_col=0)
-    order = ["word", "math/LaTeX", "digit", "space/newline", "punctuation/other", "doubt/fork word", "end token"]
-    W = 800
+    order = [("word", "word"), ("math/LaTeX", "math symbol"), ("digit", "digit"), ("space/newline", "space or newline"),
+             ("punctuation/other", "punctuation"), ("doubt/fork word", "doubt word (\"wait\", \"but\")"),
+             ("end token", "end of answer")]
+    W = 1000
     s = SVG(W)
-    y0 = title(s, "What OPSA selects: token types in its lowest 20% against all tokens",
-               "474,090 response tokens from 480 MATH-500 answers. OPSA's set is words, almost never digits; "
-               "doubt and fork words (\"wait\", \"but\", \"actually\") are four times over-represented.")
-    y0 = legend(s, 24, y0, [(BLUE, "OPSA's lowest 20%"), (GRAY, "all tokens")], maxx=W - 24)
-    labw = max(tw(l, T["FS"]) for l in order) + 24
+    y0 = title(s, "Study 3. What OPSA selects: kinds of token in its punished set and overall",
+               "474,090 tokens from 480 answers to MATH-500 problems.")
+    y0 = legend(s, 24, y0, [(BLUE, "OPSA's punished set (its least likely 20%)"), (GRAY, "all tokens")], maxx=W - 24)
+    labw = max(tw(l, T["FS"]) for _, l in order) + 24
     px = 24 + labw
     pw = W - px - tw("0.592", T["AS"]) - 30
-    pitch = T["ROW"] * 1.0
+    pitch = T["ROW"] * 1.1
     bh = T["BAR"] * 0.7
     ax = Axes(s, px, y0, pw, pitch * len(order), 0, 0.65)
-    s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of the set") + 8
-    ys = row_labels(s, 24, order, y0, pitch)
-    for t, y in zip(order, ys):
+    s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of the tokens") + 8
+    ys = row_labels(s, 24, [l for _, l in order], y0, pitch)
+    for (t, _), y in zip(order, ys):
         o, a = float(c.loc[t, "OPSA: lowest 20% log-prob"]), float(c.loc[t, "all tokens"])
         s.hbar(ax.X(0), y - bh - 1, ax.X(o) - ax.X(0), bh, BLUE)
         s.hbar(ax.X(0), y + 1, ax.X(a) - ax.X(0), bh, GRAY)

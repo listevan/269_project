@@ -157,12 +157,23 @@ function rowHeights(rows, colW, pt, pad = CELL_PAD) {
 
 const TITLE_PT = 34, BULLET_IN = 0.25;   // a bullet's text starts 18 pt in
 class Panel {
-  // number: the badge, or null for a panel outside the numbered reading order; rq: the questions it answers
-  constructor(number, title, { rq = [] } = {}) {
+  // number: the badge, or null for a panel outside the numbered reading order; rq: the questions it answers;
+  // wide: the card spans two columns, and right() starts its second half (each half is as wide as a column's text)
+  constructor(number, title, { rq = [], wide = false } = {}) {
     this.number = number;
     this.title = title;
     this.rq = rq;
+    this.wide = wide;
     this.ops = [];
+    this.halves = [this.ops];
+  }
+  right() {
+    this.ops = [];
+    this.halves.push(this.ops);
+    return this;
+  }
+  cardW() {
+    return this.wide ? 2 * COL_W + GAP : COL_W;
   }
   text(content, pt, opts = {}) {
     this.ops.push({ kind: "text", content, pt, opts });
@@ -193,7 +204,7 @@ class Panel {
   }
   titleW() {
     const tags = this.rq.length ? this.rq.length * (PILL_W + 0.12) + 0.2 : 0;
-    return INNER - (this.number != null ? 0.95 : 0) - tags;
+    return this.cardW() - 2 * PAD - (this.number != null ? 0.95 : 0) - tags;
   }
   titleH() {
     return Math.max(this.number != null ? 0.7 : 0, textHeight(this.title, this.titleW(), TITLE_PT, true));
@@ -210,12 +221,13 @@ class Panel {
     return op.heights.reduce((s, h) => s + h, 0);
   }
   measure() {
-    return PAD + this.titleH() + SP + this.ops.reduce((s, op) => s + this.opH(op) + (op.opts.after ?? SP), 0) - SP + PAD;
+    const body = Math.max(...this.halves.map((ops) => ops.reduce((s, op) => s + this.opH(op) + (op.opts.after ?? SP), 0)));
+    return PAD + this.titleH() + SP + body - SP + PAD;
   }
   draw(slide, x, y) {
     const h = this.measure(), id = this.number ?? this.title;
     slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x, y, w: COL_W, h, rectRadius: 0.25, fill: { color: C.background2 }, line: { color: C.background2, width: 0 },
+      x, y, w: this.cardW(), h, rectRadius: 0.25, fill: { color: C.background2 }, line: { color: C.background2, width: 0 },
       objectName: `panel ${id} card`,
     });
     let cy = y + PAD;
@@ -228,12 +240,16 @@ class Panel {
         color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true,
         objectName: `panel ${id} number` });
     }
-    this.rq.forEach((n, i) => pill(slide, n, x + COL_W - PAD - (this.rq.length - i) * PILL_W - (this.rq.length - 1 - i) * 0.12,
+    this.rq.forEach((n, i) => pill(slide, n, x + this.cardW() - PAD - (this.rq.length - i) * PILL_W - (this.rq.length - 1 - i) * 0.12,
       cy + 0.1, `panel ${id} ${RQ[n].label}`));
     slide.addText(this.title, { x: tx, y: cy, w: this.titleW(), h: titleH, fontSize: TITLE_PT, bold: true,
       color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: `panel ${id} title` });
     cy += titleH + SP;
-    for (const op of this.ops) {
+    this.halves.forEach((ops, j) => this.drawOps(slide, ops, x + j * (COL_W + GAP), cy));
+    return y + h;
+  }
+  drawOps(slide, ops, x, cy) {
+    for (const op of ops) {
       const oh = this.opH(op);
       if (op.kind === "text") {
         slide.addText(pptRuns(op.content), { x: x + PAD, y: cy, w: INNER, h: oh, fontSize: op.pt,
@@ -271,19 +287,17 @@ class Panel {
       }
       cy += oh + (op.opts.after ?? SP);
     }
-    return y + h;
   }
 }
 
 // ---------------------------------------------------------------- figure widths, in inches (a column's text width is INNER)
 
-const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f4c: INNER, f5a: INNER };
+const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f5a: INNER, f5b: INNER };
 
 // ---------------------------------------------------------------- content
 //
 // Each results panel has the same four parts: why the study, the terms it needs, the figure, what it found.
-// Panel 4 (Study 1b) asks where the gains OPSA's authors report come from: its figure is the one analysis their
-// paper does not have, the gain split by how the base model did on each problem.
+// Study 1 spans the two results columns (figure left, table and findings right); Studies 2 and 3 sit under it.
 
 const GRAY = { color: C.text2 };
 
@@ -319,7 +333,7 @@ const armRows = [
     "worked examples (shows the task is learnable)"] },
 ];
 const methods = new Panel(2, "Methods: seven training arms, one model")
-  .text("Seven ways to train the same small language model, Qwen3-1.7B (the student), on Study 1a's hidden-rule " +
+  .text("Seven ways to train the same small language model, Qwen3-1.7B (the student), on Study 1's hidden-rule " +
     "task. They answer RQ2: each changes OPSA in one or two ways. All but SFT change the probability of tokens in " +
     "the student's own answers.", 22,
     { name: "arms intro" })
@@ -333,7 +347,7 @@ const limits = new Panel(null, "Limits and next")
     "One model size, one seed per arm, 60 training steps. \"Rare answers did not move\" holds for that budget.",
     "Study 1's teacher is the same small model, and its scores favor long answers (correlation 0.76).",
     "Study 3 can only see large effects: 64 tokens per method, 8 + 8 endings each.",
-    "The released checkpoint was sampled once per problem, 16% of its responses hit the token limit, and its exact " +
+    "Study 2's checkpoint was sampled once per problem, 16% of its responses hit the token limit, and its exact " +
     "starting model is unconfirmed.",
     "Next: force the right rule into some samples and see if feedback on the student's own answers keeps it. A " +
     "second seed.",
@@ -366,14 +380,16 @@ const bandRows = [
 ];
 const BAND_COLW = [3.9, (INNER - 3.9) / 3, (INNER - 3.9) / 3, (INNER - 3.9) / 3];
 
-const study1 = new Panel(3, "Study 1a. A hidden rule: punishment alone never grew a rare correct answer", { rq: [1, 2] })
-  .text([{ b: "Why. " }, "A made-up rule is a clean test of learning something new: the right answer starts rare, and " +
-    "we know how rare."], 22, { name: "study 1 why" })
+const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew a rare correct answer",
+  { rq: [1, 2], wide: true })
+  .text([{ b: "Why. " }, "A made-up rule cleanly tests learning something new: the right answer starts rare, and we " +
+    "know how rare."], 22, { name: "study 1 why" })
   .text([{ b: "Task. " }, "Guess a secret rule such as a # b = 2a + b from \"Compute 7 # 4\" alone. Twelve rules, one " +
     "symbol (operator) each. ", { b: "Base rate. " }, "How often the base model is already right: rare under 5%, " +
     "uncommon 5 to 20%, common 27 to 44%."], 20, { ...GRAY, name: "study 1 terms" })
   .fig("f1_hidden_rule.png", FIG.f1)
-  .table(bandRows, BAND_COLW, 20, "study 1 by band")
+  .right()
+  .table(bandRows, BAND_COLW, 20, "study 1 by band", 0.09)
   .text("The tinted +0.022 for teacher-selected comes from a wrong rule, a + b + 1, that happens to fit when b = 1.",
     20, { ...GRAY, name: "study 1 table note" })
   .bullets([
@@ -385,28 +401,13 @@ const study1 = new Panel(3, "Study 1a. A hidden rule: punishment alone never gre
       "answer, learns rare operators: +28 points." },
   ], 22, { name: "study 1 findings" });
 
-const checkpoint = new Panel(4, "Study 1b. OPSA's reported gains: mostly the same problems solved more reliably", { rq: [1] })
-  .text([{ b: "Why. " }, "Study 1a finds nothing new, yet OPSA's paper reports large gains without showing on which " +
-    "problems. We take the model its authors released (the checkpoint) and 100 problems from MATH-500, a standard " +
-    "math benchmark: does it solve new problems, or the same ones more reliably?"], 22, { name: "checkpoint why" })
-  .text([{ b: "pass@k. " }, "Correct in at least one of k tries. Reliability lifts pass@1 only, new solutions lift " +
-    "pass@8."], 20, { ...GRAY, name: "checkpoint terms" })
-  .fig("f4c_passk_groups.png", FIG.f4c)
-  .bullets([
-    [{ b: "Mostly reliability. " }, "Problems the base sometimes solved gain 0.21 on the first try and nothing within " +
-    "8 tries."],
-    [{ b: "A little is new. " }, "Problems the base never solved in 16 tries do gain, but with more base samples only " +
-    "3 of 100 problems stay solved by the checkpoint alone."],
-    [{ b: "The price is length. " }, "Answers are seven times longer, and at the same 4,096-token budget the " +
-    "checkpoint scores 0.34 against the base's 0.68."],
-  ], 22, { name: "checkpoint findings" });
-
-const study2 = new Panel(5, "Study 2. Side effects on refusals: the mechanism is there, the behavior barely moves", { rq: [1] })
+const study2 = new Panel(4, "Study 2. Side effects on refusals: the mechanism is there, the behavior barely moves", { rq: [1] })
   .text([{ b: "Why. " }, "Saying \"I don't know\" to an unsolvable problem is a good behavior, and training with " +
     "rewards cuts it (0.30 to 0.08 in prior work on this data). Doubt words are unlikely tokens, so OPSA might cut it " +
     "too."], 22, { name: "study 2 why" })
   .text([{ b: "Terms. " }, "Data: 284 math problems made unanswerable, with their solvable originals. Refusal: a final " +
-    "(boxed) answer of \"I don't know\". Hedge: a phrase in the reasoning saying the problem cannot be solved."], 20,
+    "(boxed) answer of \"I don't know\". Hedge: a phrase in the reasoning saying the problem cannot be solved. " +
+    "Checkpoint: the trained model OPSA's authors released."], 20,
     { ...GRAY, name: "study 2 terms" })
   .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
@@ -419,7 +420,7 @@ const study2 = new Panel(5, "Study 2. Side effects on refusals: the mechanism is
     "0.35 (−0.04 [−0.09, +0.01]). A drop like the one from training with rewards is ruled out."],
   ], 22, { name: "behavior finding" });
 
-const study3 = new Panel(6, "Study 3. Token replay: no detectable use or harm in the tokens OPSA punishes", { rq: [2] })
+const study3 = new Panel(5, "Study 3. Token replay: no detectable use or harm in the tokens OPSA punishes", { rq: [2] })
   .text([{ b: "Why. " }, "An unlikely token is not a bad token, and OPSA cannot tell the difference. Is it pushing " +
     "down tokens that lead to correct answers?"], 22, { name: "study 3 why" })
   .text([{ b: "Replay. " }, "Finish an answer 8 times with a token kept and 8 times with it swapped for another token. " +
@@ -427,12 +428,15 @@ const study3 = new Panel(6, "Study 3. Token replay: no detectable use or harm in
     "Teacher here: Qwen3-4B."], 20, { ...GRAY, name: "study 3 terms" })
   .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
-    [{ b: "No effect detected. " }, "For OPSA's tokens U = \u22120.03 [\u22120.08, +0.01]."],
+    [{ b: "No effect detected. " }, "For OPSA's tokens U = −0.03 [−0.08, +0.01]."],
     [{ b: "Random tokens look useful. " }, "They score +0.07, mostly through near-certain tokens in correct answers, " +
     "where a swap often breaks the answer."],
+  ], 22, { name: "study 3 findings" })
+  .fig("f5b_token_types.png", FIG.f5b)
+  .bullets([
     [{ b: "OPSA selects by wording, not correctness. " }, "Its picks are 59% words (33% of all tokens) and 2% digits " +
     "(17%)."],
-  ], 22, { name: "study 3 findings" });
+  ], 22, { name: "study 3 selection finding" });
 
 // ---------------------------------------------------------------- the slide
 
@@ -449,7 +453,7 @@ slide.addText("Punishment-only training cannot aim: it sharpens whatever the mod
   x: MARGIN + PAD, y: calloutY, w: W - 2 * MARGIN - 2 * PAD, h: calloutH, fontSize: 48, bold: true, color: C.text1,
   margin: 0, valign: "middle", isTextBox: true, objectName: "the answer" });
 
-// three columns; the numbers run down each column in turn
+// setup down the left column; Study 1 across the two results columns; Studies 2 and 3 side by side under it
 const top = calloutY + calloutH + 0.45;
 const colX = (i) => MARGIN + i * (COL_W + GAP);
 const bottoms = [];
@@ -458,14 +462,9 @@ y = question.draw(slide, colX(0), y) + GAP;
 y = methods.draw(slide, colX(0), y) + GAP;
 y = limits.draw(slide, colX(0), y);
 bottoms.push(y);
-y = top;
-y = study1.draw(slide, colX(1), y) + GAP;
-y = checkpoint.draw(slide, colX(1), y);
-bottoms.push(y);
-y = top;
-y = study2.draw(slide, colX(2), y) + GAP;
-y = study3.draw(slide, colX(2), y);
-bottoms.push(y);
+y = study1.draw(slide, colX(1), top) + GAP;
+bottoms.push(study2.draw(slide, colX(1), y));
+bottoms.push(study3.draw(slide, colX(2), y));
 
 slide.addNotes("Poster for CS 269. Figures: docs/poster/*.svg, drawn by tools/poster_figures.py from the tables in reports/.");
 

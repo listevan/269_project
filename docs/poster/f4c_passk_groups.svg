@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" viewBox="0 0 1000 272" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1000" height="272" fill="#ffffff"/>
-<text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 1b. Where the gain sits, by how the base model did on each problem</text>
+<text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Where the released checkpoint's gain sits, by how the base model did on each problem</text>
 <text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">OPSA checkpoint minus base model on 100 MATH-500 problems, with 95% intervals.</text>
 <circle cx="29.0" cy="65.8" r="5" fill="#2a78d6"/>
 <text x="40.0" y="70.0" font-size="12" fill="#52514e" text-anchor="start">change in pass@1 (first try)</text>
