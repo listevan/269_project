@@ -23,22 +23,27 @@ it keeps its refusals.
 
 | Column | Panels |
 |---|---|
-| 1 | 1 Question, the two research questions with their tags, and the mechanism (f0). 2 Methods: the arms table and how to read the numbers. Limits and next, unnumbered, so the numbers run down the columns. |
-| 2 | 3 Study 1, the hidden rule (f1 and the table by base-rate group). 4 The released checkpoint, pass@k and the token budget (f4a, f4b). |
-| 3 | 5 Study 2, SUM mechanism and behaviour (f2, f3). 6 Study 3, token replay (f5a). |
+| 1 | 1 Question: OPSA in two sentences, then each research question with its own reason, and the mechanism (f0). 2 Methods: the arms table and how to read the numbers. Limits and next, unnumbered, so the numbers run down the columns. |
+| 2 | 3 Study 1a, the hidden rule (f1 and the table by base-rate group). 4 Study 1b, the same question asked of the released checkpoint on MATH-500 (f4a, f4b). |
+| 3 | 5 Study 2, refusals: mechanism and behavior (f2, f3). 6 Study 3, token replay (f5a). |
 
+The banner under the title holds the one-line answer only; the takeaways it used to carry are the panel titles.
 Every results panel carries the tag of the research question it answers (RQ1 blue: panels 3, 4, 5; RQ2 purple:
-panels 3 and 6) and opens with a "Why" line and the terms it uses. Study 1 answers both questions, so its
-findings are tagged one by one. Study 2 and the checkpoint do not fit in one column together, which is why the
-checkpoint sits under Study 1.
+panels 3 and 6) and keeps to four parts: one "Why" line, the terms it needs, the figure, and one to three
+findings. Study 1a answers both questions, so its findings are tagged one by one. Panel 4 is Study 1b because it
+asks Study 1a's question of the model OPSA's authors trained in full; Study 2 and that panel also do not fit in
+one column together.
 
-The four takeaways sit in the header callout under the one-line answer, so there is no separate takeaways panel;
-f4c and f5b are not on the poster (their numbers are in the text).
+Reviewed on 2026-11-29 by three readers (first-time reader, fact-check against the reports, layout). Their
+findings are folded in, except the banner sentence: two of them found that "it sharpens whatever the model
+already does most" is supported only as a drop in token entropy, not in the answer shares, and panel 4 reads the
+checkpoint's gain as more than sharpening.
 
 Built as PowerPoint, 48 x 36 in landscape: `docs/poster/poster_48x36.pptx`, by `tools/poster_build.js` (pptxgenjs)
 from `docs/poster/png/` (poster-type renders of the figures). `tools/poster_make.sh` rebuilds everything from the
-tables. Type: Calibri; title 60 pt, panel titles 34 pt, body and the methods table 22 pt, terms and the results
-table 20 pt; figure labels about 15 pt at print size. Text boxes and table rows are sized from Calibri's glyph
+tables. Type: Calibri; title 80 pt, the answer 48 pt, panel titles 34 pt, body and the methods table 22 pt, terms
+and the results table 20 pt. Every figure is drawn 1000 units wide (the pass@k pair 520 each), so figure labels
+print at about 16 pt everywhere. Text boxes and table rows are sized from Calibri's glyph
 widths with a 3% margin. Each results panel keeps to four parts: one "Why" line, the terms it needs, the figure,
 and one to three findings. The figures take the rest of the column.
 

@@ -1,88 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="316" viewBox="0 0 560 316" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
-<rect width="560" height="316" fill="#ffffff"/>
-<text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">OPSA checkpoint against its base: pass@k on 100 MATH-500</text>
-<text x="24.0" y="48.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">problems</text>
-<text x="24.0" y="69.6" font-size="12" fill="#52514e" text-anchor="start">pass@k: at least one of k sampled answers is correct. T: sampling</text>
-<text x="24.0" y="85.2" font-size="12" fill="#52514e" text-anchor="start">temperature.</text>
-<circle cx="29.0" cy="101.4" r="5" fill="#2a78d6"/>
-<text x="40.0" y="105.6" font-size="12" fill="#52514e" text-anchor="start">OPSA checkpoint</text>
-<circle cx="172.0" cy="101.4" r="5" fill="#eb6834"/>
-<text x="183.0" y="105.6" font-size="12" fill="#52514e" text-anchor="start">base, T = 1.0</text>
-<circle cx="301.8" cy="101.4" r="5" fill="#b5b4ae"/>
-<text x="312.8" y="105.6" font-size="12" fill="#52514e" text-anchor="start">base, T = 0.4 (sharpest sampler)</text>
-<text x="24.0" y="136.8" font-size="12" fill="#52514e" text-anchor="start">pass@k</text>
-<line x1="55.8" y1="271.2" x2="408.0" y2="271.2" stroke="#52514e" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="275.4" font-size="12" fill="#52514e" text-anchor="end">0.6</text>
-<line x1="55.8" y1="240.6" x2="408.0" y2="240.6" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="244.8" font-size="12" fill="#52514e" text-anchor="end">0.7</text>
-<line x1="55.8" y1="210.0" x2="408.0" y2="210.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="214.2" font-size="12" fill="#52514e" text-anchor="end">0.8</text>
-<line x1="55.8" y1="179.4" x2="408.0" y2="179.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="183.6" font-size="12" fill="#52514e" text-anchor="end">0.9</text>
-<line x1="55.8" y1="148.8" x2="408.0" y2="148.8" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="153.0" font-size="12" fill="#52514e" text-anchor="end">1.0</text>
-<text x="55.8" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">1</text>
-<text x="106.1" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">2</text>
-<text x="156.4" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">3</text>
-<text x="206.7" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">4</text>
-<text x="257.1" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">5</text>
-<text x="307.4" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">6</text>
-<text x="357.7" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">7</text>
-<text x="408.0" y="286.8" font-size="12" fill="#52514e" text-anchor="middle">8</text>
-<text x="231.9" y="303.6" font-size="12" fill="#52514e" text-anchor="middle">k, attempts per problem</text>
-<path d="M55.8,205.1 L106.1,190.1 L156.4,184.6 L206.7,180.9 L257.1,177.9 L307.4,175.1 L357.7,172.7 L408.0,170.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="55.8" cy="205.1" r="6" fill="#ffffff"/>
-<circle cx="55.8" cy="205.1" r="4" fill="#2a78d6"/>
-<circle cx="106.1" cy="190.1" r="6" fill="#ffffff"/>
-<circle cx="106.1" cy="190.1" r="4" fill="#2a78d6"/>
-<circle cx="156.4" cy="184.6" r="6" fill="#ffffff"/>
-<circle cx="156.4" cy="184.6" r="4" fill="#2a78d6"/>
-<circle cx="206.7" cy="180.9" r="6" fill="#ffffff"/>
-<circle cx="206.7" cy="180.9" r="4" fill="#2a78d6"/>
-<circle cx="257.1" cy="177.9" r="6" fill="#ffffff"/>
-<circle cx="257.1" cy="177.9" r="4" fill="#2a78d6"/>
-<circle cx="307.4" cy="175.1" r="6" fill="#ffffff"/>
-<circle cx="307.4" cy="175.1" r="4" fill="#2a78d6"/>
-<circle cx="357.7" cy="172.7" r="6" fill="#ffffff"/>
-<circle cx="357.7" cy="172.7" r="4" fill="#2a78d6"/>
-<circle cx="408.0" cy="170.2" r="6" fill="#ffffff"/>
-<circle cx="408.0" cy="170.2" r="4" fill="#2a78d6"/>
-<path d="M55.8,247.9 L106.1,218.0 L156.4,205.7 L206.7,199.3 L257.1,195.6 L307.4,192.9 L357.7,190.4 L408.0,188.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="55.8" cy="247.9" r="6" fill="#ffffff"/>
-<circle cx="55.8" cy="247.9" r="4" fill="#eb6834"/>
-<circle cx="106.1" cy="218.0" r="6" fill="#ffffff"/>
-<circle cx="106.1" cy="218.0" r="4" fill="#eb6834"/>
-<circle cx="156.4" cy="205.7" r="6" fill="#ffffff"/>
-<circle cx="156.4" cy="205.7" r="4" fill="#eb6834"/>
-<circle cx="206.7" cy="199.3" r="6" fill="#ffffff"/>
-<circle cx="206.7" cy="199.3" r="4" fill="#eb6834"/>
-<circle cx="257.1" cy="195.6" r="6" fill="#ffffff"/>
-<circle cx="257.1" cy="195.6" r="4" fill="#eb6834"/>
-<circle cx="307.4" cy="192.9" r="6" fill="#ffffff"/>
-<circle cx="307.4" cy="192.9" r="4" fill="#eb6834"/>
-<circle cx="357.7" cy="190.4" r="6" fill="#ffffff"/>
-<circle cx="357.7" cy="190.4" r="4" fill="#eb6834"/>
-<circle cx="408.0" cy="188.6" r="6" fill="#ffffff"/>
-<circle cx="408.0" cy="188.6" r="4" fill="#eb6834"/>
-<path d="M55.8,247.0 L106.1,223.2 L156.4,212.8 L206.7,207.2 L257.1,203.9 L307.4,201.1 L357.7,199.3 L408.0,197.8" fill="none" stroke="#b5b4ae" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="55.8" cy="247.0" r="6" fill="#ffffff"/>
-<circle cx="55.8" cy="247.0" r="4" fill="#b5b4ae"/>
-<circle cx="106.1" cy="223.2" r="6" fill="#ffffff"/>
-<circle cx="106.1" cy="223.2" r="4" fill="#b5b4ae"/>
-<circle cx="156.4" cy="212.8" r="6" fill="#ffffff"/>
-<circle cx="156.4" cy="212.8" r="4" fill="#b5b4ae"/>
-<circle cx="206.7" cy="207.2" r="6" fill="#ffffff"/>
-<circle cx="206.7" cy="207.2" r="4" fill="#b5b4ae"/>
-<circle cx="257.1" cy="203.9" r="6" fill="#ffffff"/>
-<circle cx="257.1" cy="203.9" r="4" fill="#b5b4ae"/>
-<circle cx="307.4" cy="201.1" r="6" fill="#ffffff"/>
-<circle cx="307.4" cy="201.1" r="4" fill="#b5b4ae"/>
-<circle cx="357.7" cy="199.3" r="6" fill="#ffffff"/>
-<circle cx="357.7" cy="199.3" r="4" fill="#b5b4ae"/>
-<circle cx="408.0" cy="197.8" r="6" fill="#ffffff"/>
-<circle cx="408.0" cy="197.8" r="4" fill="#b5b4ae"/>
-<text x="420.0" y="174.4" font-size="12" fill="#52514e" text-anchor="start">0.93 OPSA checkpoint</text>
-<text x="420.0" y="192.8" font-size="12" fill="#52514e" text-anchor="start">0.87 base, T = 1.0</text>
-<line x1="414.0" y1="202.0" x2="419.0" y2="203.6" stroke="#b5b4ae" stroke-width="1" stroke-linecap="butt"/>
-<text x="420.0" y="207.8" font-size="12" fill="#52514e" text-anchor="start">0.84 base, T = 0.4</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="292" viewBox="0 0 520 292" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="520" height="292" fill="#ffffff"/>
+<text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">OPSA checkpoint against Qwen3-1.7B: pass@k on 100</text>
+<text x="24.0" y="48.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">MATH-500 problems</text>
+<text x="24.0" y="69.6" font-size="12" fill="#52514e" text-anchor="start">Base: Qwen3-1.7B at sampling temperature T = 1.0. Eight sampled answers</text>
+<text x="24.0" y="85.2" font-size="12" fill="#52514e" text-anchor="start">per problem.</text>
+<text x="24.0" y="112.8" font-size="12" fill="#52514e" text-anchor="start">pass@k</text>
+<line x1="55.8" y1="247.2" x2="381.2" y2="247.2" stroke="#52514e" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="251.4" font-size="12" fill="#52514e" text-anchor="end">0.6</text>
+<line x1="55.8" y1="216.6" x2="381.2" y2="216.6" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="220.8" font-size="12" fill="#52514e" text-anchor="end">0.7</text>
+<line x1="55.8" y1="186.0" x2="381.2" y2="186.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="190.2" font-size="12" fill="#52514e" text-anchor="end">0.8</text>
+<line x1="55.8" y1="155.4" x2="381.2" y2="155.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="159.6" font-size="12" fill="#52514e" text-anchor="end">0.9</text>
+<line x1="55.8" y1="124.8" x2="381.2" y2="124.8" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="129.0" font-size="12" fill="#52514e" text-anchor="end">1.0</text>
+<text x="55.8" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">1</text>
+<text x="102.3" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">2</text>
+<text x="148.8" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">3</text>
+<text x="195.3" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">4</text>
+<text x="241.7" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">5</text>
+<text x="288.2" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">6</text>
+<text x="334.7" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">7</text>
+<text x="381.2" y="262.8" font-size="12" fill="#52514e" text-anchor="middle">8</text>
+<text x="218.5" y="279.6" font-size="12" fill="#52514e" text-anchor="middle">k, attempts per problem</text>
+<path d="M55.8,181.1 L102.3,166.1 L148.8,160.6 L195.3,156.9 L241.7,153.9 L288.2,151.1 L334.7,148.7 L381.2,146.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55.8" cy="181.1" r="6" fill="#ffffff"/>
+<circle cx="55.8" cy="181.1" r="4" fill="#2a78d6"/>
+<circle cx="102.3" cy="166.1" r="6" fill="#ffffff"/>
+<circle cx="102.3" cy="166.1" r="4" fill="#2a78d6"/>
+<circle cx="148.8" cy="160.6" r="6" fill="#ffffff"/>
+<circle cx="148.8" cy="160.6" r="4" fill="#2a78d6"/>
+<circle cx="195.3" cy="156.9" r="6" fill="#ffffff"/>
+<circle cx="195.3" cy="156.9" r="4" fill="#2a78d6"/>
+<circle cx="241.7" cy="153.9" r="6" fill="#ffffff"/>
+<circle cx="241.7" cy="153.9" r="4" fill="#2a78d6"/>
+<circle cx="288.2" cy="151.1" r="6" fill="#ffffff"/>
+<circle cx="288.2" cy="151.1" r="4" fill="#2a78d6"/>
+<circle cx="334.7" cy="148.7" r="6" fill="#ffffff"/>
+<circle cx="334.7" cy="148.7" r="4" fill="#2a78d6"/>
+<circle cx="381.2" cy="146.2" r="6" fill="#ffffff"/>
+<circle cx="381.2" cy="146.2" r="4" fill="#2a78d6"/>
+<path d="M55.8,223.9 L102.3,194.0 L148.8,181.7 L195.3,175.3 L241.7,171.6 L288.2,168.9 L334.7,166.4 L381.2,164.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55.8" cy="223.9" r="6" fill="#ffffff"/>
+<circle cx="55.8" cy="223.9" r="4" fill="#eb6834"/>
+<circle cx="102.3" cy="194.0" r="6" fill="#ffffff"/>
+<circle cx="102.3" cy="194.0" r="4" fill="#eb6834"/>
+<circle cx="148.8" cy="181.7" r="6" fill="#ffffff"/>
+<circle cx="148.8" cy="181.7" r="4" fill="#eb6834"/>
+<circle cx="195.3" cy="175.3" r="6" fill="#ffffff"/>
+<circle cx="195.3" cy="175.3" r="4" fill="#eb6834"/>
+<circle cx="241.7" cy="171.6" r="6" fill="#ffffff"/>
+<circle cx="241.7" cy="171.6" r="4" fill="#eb6834"/>
+<circle cx="288.2" cy="168.9" r="6" fill="#ffffff"/>
+<circle cx="288.2" cy="168.9" r="4" fill="#eb6834"/>
+<circle cx="334.7" cy="166.4" r="6" fill="#ffffff"/>
+<circle cx="334.7" cy="166.4" r="4" fill="#eb6834"/>
+<circle cx="381.2" cy="164.6" r="6" fill="#ffffff"/>
+<circle cx="381.2" cy="164.6" r="4" fill="#eb6834"/>
+<path d="M55.8,223.0 L102.3,199.2 L148.8,188.8 L195.3,183.2 L241.7,179.9 L288.2,177.1 L334.7,175.3 L381.2,173.8" fill="none" stroke="#b5b4ae" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55.8" cy="223.0" r="6" fill="#ffffff"/>
+<circle cx="55.8" cy="223.0" r="4" fill="#b5b4ae"/>
+<circle cx="102.3" cy="199.2" r="6" fill="#ffffff"/>
+<circle cx="102.3" cy="199.2" r="4" fill="#b5b4ae"/>
+<circle cx="148.8" cy="188.8" r="6" fill="#ffffff"/>
+<circle cx="148.8" cy="188.8" r="4" fill="#b5b4ae"/>
+<circle cx="195.3" cy="183.2" r="6" fill="#ffffff"/>
+<circle cx="195.3" cy="183.2" r="4" fill="#b5b4ae"/>
+<circle cx="241.7" cy="179.9" r="6" fill="#ffffff"/>
+<circle cx="241.7" cy="179.9" r="4" fill="#b5b4ae"/>
+<circle cx="288.2" cy="177.1" r="6" fill="#ffffff"/>
+<circle cx="288.2" cy="177.1" r="4" fill="#b5b4ae"/>
+<circle cx="334.7" cy="175.3" r="6" fill="#ffffff"/>
+<circle cx="334.7" cy="175.3" r="4" fill="#b5b4ae"/>
+<circle cx="381.2" cy="173.8" r="6" fill="#ffffff"/>
+<circle cx="381.2" cy="173.8" r="4" fill="#b5b4ae"/>
+<text x="393.2" y="150.4" font-size="12" fill="#52514e" text-anchor="start">0.93 OPSA</text>
+<text x="393.2" y="168.8" font-size="12" fill="#52514e" text-anchor="start">0.87 base</text>
+<line x1="387.2" y1="178.0" x2="392.2" y2="179.6" stroke="#b5b4ae" stroke-width="1" stroke-linecap="butt"/>
+<text x="393.2" y="183.8" font-size="12" fill="#52514e" text-anchor="start">0.84 base, T = 0.4</text>
 </svg>
