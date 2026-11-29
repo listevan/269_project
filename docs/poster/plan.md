@@ -24,9 +24,14 @@ it keeps its refusals.
 | Column | Panels |
 |---|---|
 | 1 | 1 Background and research questions: what OPSA is and the gain its authors report, then each research question with its own reason, and the mechanism (f0). 2 Methods: the arms table and how to read the numbers. Limits and next, unnumbered. |
-| 2 and 3, top | 3 Study 1, the hidden rule, across both columns: the dot plot (f1) on the left, the table by base-rate group and the findings on the right. |
-| 2, below | 4 Study 2, refusals: mechanism and behavior (f2, f3). |
-| 3, below | 5 Study 3, token replay (f5a) and what OPSA selects (f5b). |
+| 2 and 3, top | 3 Study 1, the hidden rule, across both columns: the dot plot (f1) on the left; on the right a small table (change in the correct share per arm and base-rate group, no intervals) with what each arm did to the answers, and the findings. |
+| 2, below | 4 Study 2, refusals: which parts of a refusal OPSA punishes (f2, four bars) and what the released checkpoint does (f3). |
+| 3, below | 5 Study 3, token replay: usefulness by method (f5a, one chart) and what OPSA selects (f5b). |
+
+Panel 1 leads into the two questions with one sentence, names the sharpening tax under RQ1 and says what each
+ingredient of RQ2 is. A references line sits in the bottom margin: OPSA, the Sharpening Tax, and the SUM paper.
+What each arm did to the answers comes from `reports/2026-11-24_hidden_rule.md`; what the teacher punishes comes
+from `reports/2026-11-29_teacher_selected_tokens.md`.
 
 The banner under the title holds the one-line answer only; the takeaways it used to carry are the panel titles.
 Every results panel carries the tag of the research question it answers (RQ1 blue: panels 3 and 4; RQ2 purple:

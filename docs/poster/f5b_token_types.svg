@@ -1,53 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="397" viewBox="0 0 1000 397" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
-<rect width="1000" height="397" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="338" viewBox="0 0 1000 338" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1000" height="338" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 3. What OPSA selects: kinds of token in its punished set and overall</text>
 <text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">474,090 tokens from 480 answers to MATH-500 problems.</text>
 <circle cx="29.0" cy="65.8" r="5" fill="#2a78d6"/>
 <text x="40.0" y="70.0" font-size="12" fill="#52514e" text-anchor="start">OPSA's punished set (its least likely 20%)</text>
 <circle cx="350.2" cy="65.8" r="5" fill="#b5b4ae"/>
 <text x="361.2" y="70.0" font-size="12" fill="#52514e" text-anchor="start">all tokens</text>
-<line x1="233.9" y1="89.2" x2="233.9" y2="351.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="233.9" y="366.6" font-size="12" fill="#52514e" text-anchor="middle">0</text>
-<line x1="450.2" y1="89.2" x2="450.2" y2="351.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="450.2" y="366.6" font-size="12" fill="#52514e" text-anchor="middle">0.2</text>
-<line x1="666.6" y1="89.2" x2="666.6" y2="351.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="666.6" y="366.6" font-size="12" fill="#52514e" text-anchor="middle">0.4</text>
-<line x1="882.9" y1="89.2" x2="882.9" y2="351.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="882.9" y="366.6" font-size="12" fill="#52514e" text-anchor="middle">0.6</text>
-<text x="585.5" y="383.4" font-size="12" fill="#52514e" text-anchor="middle">share of the tokens</text>
-<text x="24.0" y="112.5" font-size="13" fill="#0b0b0b" text-anchor="start">word</text>
-<text x="24.0" y="149.9" font-size="13" fill="#0b0b0b" text-anchor="start">math symbol</text>
-<text x="24.0" y="187.2" font-size="13" fill="#0b0b0b" text-anchor="start">digit</text>
-<text x="24.0" y="224.7" font-size="13" fill="#0b0b0b" text-anchor="start">space or newline</text>
-<text x="24.0" y="262.1" font-size="13" fill="#0b0b0b" text-anchor="start">punctuation</text>
-<text x="24.0" y="299.5" font-size="13" fill="#0b0b0b" text-anchor="start">doubt word ("wait", "but")</text>
-<text x="24.0" y="336.9" font-size="13" fill="#0b0b0b" text-anchor="start">end of answer</text>
-<path d="M233.9,95.7 h636.4 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-636.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M233.9,108.9 h355.1 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-355.1 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="880.3" y="106.9" font-size="11" fill="#52514e" text-anchor="start">0.592</text>
-<text x="599.0" y="119.1" font-size="11" fill="#52514e" text-anchor="start">0.332</text>
-<path d="M233.9,133.1 h243.7 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-243.7 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M233.9,146.3 h354.0 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-354.0 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="487.6" y="144.3" font-size="11" fill="#52514e" text-anchor="start">0.229</text>
-<text x="597.9" y="156.5" font-size="11" fill="#52514e" text-anchor="start">0.331</text>
-<path d="M233.9,170.5 h17.6 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-17.6 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M233.9,183.7 h174.5 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-174.5 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="261.5" y="181.7" font-size="11" fill="#52514e" text-anchor="start">0.02</text>
-<text x="418.4" y="193.9" font-size="11" fill="#52514e" text-anchor="start">0.165</text>
-<path d="M233.9,207.9 h33.9 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-33.9 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M233.9,221.1 h106.3 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-106.3 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="277.8" y="219.1" font-size="11" fill="#52514e" text-anchor="start">0.035</text>
-<text x="350.2" y="231.3" font-size="11" fill="#52514e" text-anchor="start">0.102</text>
-<path d="M233.9,245.3 h105.3 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-105.3 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M233.9,258.5 h64.1 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-64.1 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="349.2" y="256.5" font-size="11" fill="#52514e" text-anchor="start">0.101</text>
-<text x="308.0" y="268.7" font-size="11" fill="#52514e" text-anchor="start">0.063</text>
-<path d="M233.9,282.7 h19.8 a4,4 0 0 1 4,4 v3.2 a4,4 0 0 1 -4,4 h-19.8 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M233.9,295.9 h2.7 a2.704230769230776,2.704230769230776 0 0 1 2.704230769230776,2.704230769230776 v5.8 a2.704230769230776,2.704230769230776 0 0 1 -2.704230769230776,2.704230769230776 h-2.7 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="263.7" y="293.9" font-size="11" fill="#52514e" text-anchor="start">0.022</text>
-<text x="245.3" y="306.1" font-size="11" fill="#52514e" text-anchor="start">0.005</text>
-<path d="M233.9,320.1 h0.5 a0.5408461538461609,0.5408461538461609 0 0 1 0.5408461538461609,0.5408461538461609 v10.1 a0.5408461538461609,0.5408461538461609 0 0 1 -0.5408461538461609,0.5408461538461609 h-0.5 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M233.9,333.3 h0.5 a0.5408461538461609,0.5408461538461609 0 0 1 0.5408461538461609,0.5408461538461609 v10.1 a0.5408461538461609,0.5408461538461609 0 0 1 -0.5408461538461609,0.5408461538461609 h-0.5 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="241.0" y="331.3" font-size="11" fill="#52514e" text-anchor="start">0.001</text>
-<text x="241.0" y="343.5" font-size="11" fill="#52514e" text-anchor="start">0.001</text>
+<line x1="233.9" y1="89.2" x2="233.9" y2="291.5" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="233.9" y="307.1" font-size="12" fill="#52514e" text-anchor="middle">0</text>
+<line x1="450.2" y1="89.2" x2="450.2" y2="291.5" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="450.2" y="307.1" font-size="12" fill="#52514e" text-anchor="middle">0.2</text>
+<line x1="666.6" y1="89.2" x2="666.6" y2="291.5" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="666.6" y="307.1" font-size="12" fill="#52514e" text-anchor="middle">0.4</text>
+<line x1="882.9" y1="89.2" x2="882.9" y2="291.5" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="882.9" y="307.1" font-size="12" fill="#52514e" text-anchor="middle">0.6</text>
+<text x="585.5" y="323.9" font-size="12" fill="#52514e" text-anchor="middle">share of the tokens</text>
+<text x="24.0" y="108.2" font-size="13" fill="#0b0b0b" text-anchor="start">word</text>
+<text x="24.0" y="137.1" font-size="13" fill="#0b0b0b" text-anchor="start">math symbol</text>
+<text x="24.0" y="166.0" font-size="13" fill="#0b0b0b" text-anchor="start">digit</text>
+<text x="24.0" y="194.9" font-size="13" fill="#0b0b0b" text-anchor="start">space or newline</text>
+<text x="24.0" y="223.8" font-size="13" fill="#0b0b0b" text-anchor="start">punctuation</text>
+<text x="24.0" y="252.7" font-size="13" fill="#0b0b0b" text-anchor="start">doubt word ("wait", "but")</text>
+<text x="24.0" y="281.6" font-size="13" fill="#0b0b0b" text-anchor="start">end of answer</text>
+<path d="M233.9,93.1 h636.4 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-636.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233.9,104.7 h355.1 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-355.1 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="880.3" y="102.7" font-size="11" fill="#52514e" text-anchor="start">0.592</text>
+<text x="599.0" y="113.2" font-size="11" fill="#52514e" text-anchor="start">0.332</text>
+<path d="M233.9,121.9 h243.7 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-243.7 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233.9,133.5 h354.0 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-354.0 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="487.6" y="131.5" font-size="11" fill="#52514e" text-anchor="start">0.229</text>
+<text x="597.9" y="142.1" font-size="11" fill="#52514e" text-anchor="start">0.331</text>
+<path d="M233.9,150.8 h17.6 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-17.6 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233.9,162.4 h174.5 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-174.5 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="261.5" y="160.4" font-size="11" fill="#52514e" text-anchor="start">0.02</text>
+<text x="418.4" y="171.0" font-size="11" fill="#52514e" text-anchor="start">0.165</text>
+<path d="M233.9,179.7 h33.9 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-33.9 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233.9,191.3 h106.3 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-106.3 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="277.8" y="189.3" font-size="11" fill="#52514e" text-anchor="start">0.035</text>
+<text x="350.2" y="199.9" font-size="11" fill="#52514e" text-anchor="start">0.102</text>
+<path d="M233.9,208.7 h105.3 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-105.3 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233.9,220.2 h64.1 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-64.1 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="349.2" y="218.2" font-size="11" fill="#52514e" text-anchor="start">0.101</text>
+<text x="308.0" y="228.8" font-size="11" fill="#52514e" text-anchor="start">0.063</text>
+<path d="M233.9,237.5 h19.8 a4,4 0 0 1 4,4 v1.6 a4,4 0 0 1 -4,4 h-19.8 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233.9,249.1 h2.7 a2.704230769230776,2.704230769230776 0 0 1 2.704230769230776,2.704230769230776 v4.2 a2.704230769230776,2.704230769230776 0 0 1 -2.704230769230776,2.704230769230776 h-2.7 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="263.7" y="247.1" font-size="11" fill="#52514e" text-anchor="start">0.022</text>
+<text x="245.3" y="257.8" font-size="11" fill="#52514e" text-anchor="start">0.005</text>
+<path d="M233.9,266.4 h0.5 a0.5408461538461609,0.5408461538461609 0 0 1 0.5408461538461609,0.5408461538461609 v8.5 a0.5408461538461609,0.5408461538461609 0 0 1 -0.5408461538461609,0.5408461538461609 h-0.5 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233.9,278.0 h0.5 a0.5408461538461609,0.5408461538461609 0 0 1 0.5408461538461609,0.5408461538461609 v8.5 a0.5408461538461609,0.5408461538461609 0 0 1 -0.5408461538461609,0.5408461538461609 h-0.5 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="241.0" y="276.0" font-size="11" fill="#52514e" text-anchor="start">0.001</text>
+<text x="241.0" y="286.6" font-size="11" fill="#52514e" text-anchor="start">0.001</text>
 </svg>

@@ -230,7 +230,7 @@ def fig_mechanism():
     scale = (1 - kept) / (1 - before[pun])
     after = [kept if i == pun else p * scale for i, p in enumerate(before)]
     S = T["S"]
-    cw, gap, ph, vmax = 48 * S, 18 * S, 6.4 * T["ROW"], 0.66
+    cw, gap, ph, vmax = 48 * S, 18 * S, 4.4 * T["ROW"], 0.66
     left = 24 + tw("0.6", T["AS"]) + 10
     pw = 5 * (cw + gap)
     W = int(left + pw + 60 + pw + 24)
@@ -305,17 +305,13 @@ def fig_hidden_rule():
 
 # ---------------------------------------------------------------- f2: study 2, the premise audit
 
+# (row in premise.csv, or None for the by-construction average; label)
 PREMISE_ROWS = [
-    ("The boxed refusal", [
-        ("refusal: first content token of the boxed refusal", "first token inside \\boxed{I don't know.}"),
-        ("refusal: every token of the boxed refusal", "every token of the boxed refusal"),
-        ("refusal: brace token that opens the box", "the brace that opens the box")]),
-    ("The hedge in the reasoning", [
-        ("hedge phrase in the reasoning of refusing responses: first token",
-         "first token of a hedge (\"cannot be determined\", \"is not given\")"),
-        ("hedge phrase in the reasoning of refusing responses: every token", "every token of the hedge"),
-        ("hedge phrase in the reasoning of false-answer responses: first token",
-         "hedge first token, in responses that answered anyway")]),
+    (None, "an average token"),
+    ("refusal: first content token of the boxed refusal", "the final answer \"I don't know\""),
+    ("hedge phrase in the reasoning of refusing responses: first token",
+     "a doubt phrase before a refusal (\"cannot be determined\")"),
+    ("hedge phrase in the reasoning of false-answer responses: first token", "a doubt phrase before a false answer"),
 ]
 
 
@@ -324,38 +320,23 @@ def fig_premise():
     col = "share in OPSA's set [95% CI]"
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 2, mechanism. Does OPSA's selection pick the tokens that start a refusal?",
-               "The base model on the 284 unanswerable problems, 8 answers each. Bars: the share of each kind "
-               "of token inside OPSA's punished set (its least likely 20%), with 95% intervals.")
-    labels = [lab for _, rows in PREMISE_ROWS for _, lab in rows]
-    heads = [h for h, _ in PREMISE_ROWS]
-    labw = max(max(tw(l, T["FS"]) for l in labels) + 12, max(tw(h, T["FS"]) for h in heads)) + 24
+    y0 = title(s, "Study 2, mechanism. Which parts of a refusal does OPSA punish?",
+               "Share of each kind of token inside OPSA's punished set (its least likely 20%), in the base model's "
+               "answers to the 284 unanswerable problems. Lines are 95% intervals.")
+    labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
     px = 24 + labw
-    pw = W - px - tw("0.66", T["AS"]) - 30
-    hp, rp = T["ROW"] * 0.7, T["ROW"] * 0.8           # header and item row pitch
-    rows_h = sum(hp + rp * len(rows) + 10 for _, rows in PREMISE_ROWS) + T["AS"] * 1.5
+    pw = W - px - tw("0.66", T["AS"]) - 40
+    pitch = T["ROW"] * 1.05
+    rows_h = len(PREMISE_ROWS) * pitch
     ax = Axes(s, px, y0, pw, rows_h, 0, 0.75)
-    s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of these tokens that OPSA selects for punishment") + 8
-    X20 = ax.X(0.2)
-    s.line(X20, y0, X20, y0 + rows_h, stroke=INK2, width=1.5)
-    ny = y0 + T["AS"] * 1.1
-    for line in wrap("0.20: the share OPSA selects of all tokens", W - X20 - 30, T["AS"]):
-        s.text(X20 + 6, ny, line, size=T["AS"], fill=INK2)
-        ny += T["AS"] * 1.3
-    y = y0 + T["AS"] * 1.5
-    for head, rows in PREMISE_ROWS:
-        y += hp
-        s.text(24, y, head, weight=600)
-        for key, lab in rows:
-            y += rp
+    s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of these tokens that OPSA punishes") + 8
+    ys = row_labels(s, 24, [l for _, l in PREMISE_ROWS], y0, pitch)
+    for (key, _), y in zip(PREMISE_ROWS, ys):
+        if key is None:                               # OPSA takes 20% of all tokens, by its own rule
+            ax.bar_ci(y, 0.2, 0.2, 0.2, GRAY, label="0.20")
+        else:
             m, lo, hi = ci(p.loc[key, col])
-            s.text(36, y, lab, fill=INK2)
-            ax.bar_ci(y - T["FS"] * 0.35, m, lo, hi, BLUE)
-            lx = ax.X(max(hi, m)) + 8                       # the value: right of the bar, or right of the line
-            if lx < X20 + 6 and lx + tw(f"{m:.2f}", T["AS"]) > X20 - 4:
-                lx = X20 + 6
-            s.text(lx, y, f"{m:.2f}", size=T["AS"], fill=INK2)
-        y += 10
+            ax.bar_ci(y, m, lo, hi, BLUE, label=f"{m:.2f}")
     return s.save("f2_premise_audit.svg")
 
 
@@ -509,7 +490,7 @@ def fig_passk_groups():
 
 # ---------------------------------------------------------------- f5: study 3, token replay
 
-RULES = [("OPSA: lowest 20% log-prob", "OPSA: least likely 20%"),
+RULES = [("OPSA: lowest 20% log-prob", "OPSA: its least likely 20%"),
          ("Random 20%", "random 20%"),
          ("Teacher-negative 20%", "teacher: 20% it likes least"),
          ("NSR: failed responses", "all tokens of failed answers")]
@@ -517,39 +498,27 @@ RULES = [("OPSA: lowest 20% log-prob", "OPSA: least likely 20%"),
 
 def fig_replay():
     u = pd.read_csv(REP / "2026-10-22_pilot_qwen3-1.7b_tables/usefulness.csv").set_index("rule")
-    b = pd.read_csv(REP / "2026-10-22_pilot_qwen3-1.7b_tables/bands.csv")
-    ob = b[b.rule.str.startswith("OPSA")]
-    band_labels = [(f"{r['p(token)']}" if str(r['p(token)']).startswith("p") else f"p {r['p(token)']}")
-                   + f" ({int(r.positions)})" for _, r in ob.iterrows()]
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 3. Are the tokens each method punishes worth keeping? Replay on MATH-500",
-               "64 tokens per method, 95% intervals. Right: OPSA's tokens by the probability the model gave them (count "
-               "in brackets).")
-    lab1 = max(tw(l, T["FS"]) for _, l in RULES) + 24
-    lab2 = max(tw(l, T["FS"]) for l in band_labels) + 24
-    right = tw("+0.07", T["AS"]) + T["R"] + 14
-    gap = 50
-    pw = (W - 24 - lab1 - right - gap - lab2 - right - 24) / 2
-    top = y0 + T["FS"] * 1.4
-    rows_h = 4 * T["ROW"]
-    # left: mean usefulness per rule
-    s.text(24, y0, "Mean usefulness of each method's tokens", weight=600)
-    ax = Axes(s, 24 + lab1, top, pw, rows_h, -0.2, 0.2)
-    ya = ax.xaxis([-0.2, -0.1, 0, 0.1, 0.2], zero=0, label="usefulness U (> 0: pushing the token down hurts)")
-    ys = row_labels(s, 24, [l for _, l in RULES], top, T["ROW"])
+    y0 = title(s, "Study 3. Does a punished token help the answer? Usefulness U by method",
+               "U = share of correct endings with the token kept, minus the share with it swapped. 64 tokens per "
+               "method; lines are 95% intervals.")
+    labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
+    px = 24 + labw
+    pw = W - px - tw("+0.07", T["AS"]) - 60
+    pitch = T["ROW"] * 0.85
+    rows_h = len(RULES) * pitch
+    ax = Axes(s, px, y0, pw, rows_h, -0.2, 0.2)
+    ax.xaxis([-0.2, -0.1, 0, 0.1, 0.2], zero=0)
+    ys = row_labels(s, 24, [l for _, l in RULES], y0, pitch)
     for (key, _), y in zip(RULES, ys):
         m, lo, hi = ci(u.loc[key, "usefulness U [95% CI]"])
         ax.dot_ci(y, m, lo, hi, BLUE if key.startswith("OPSA") else GRAY, label=signed(m))
-    # right: OPSA by the kept token's probability
-    x2 = 24 + lab1 + pw + right + gap
-    s.text(x2, y0, "OPSA's tokens by the token's probability", weight=600)
-    ax2 = Axes(s, x2 + lab2, top, pw, rows_h, -0.2, 0.2)
-    ax2.xaxis([-0.2, -0.1, 0, 0.1, 0.2], zero=0, label="usefulness U")
-    ys = row_labels(s, x2, band_labels, top, T["ROW"])
-    for (_, row), y in zip(ob.iterrows(), ys):
-        ax2.bar_ci(y, float(row.usefulness), 0, 0, BLUE, label=signed(float(row.usefulness)))
-    s.h = ya + 4            # the two readings of this figure are in the poster text, at poster size
+    ya = y0 + rows_h + T["AS"] * 2.9
+    s.text(ax.X(-0.2), ya, "swapping the token helps", size=T["AS"], fill=INK2)
+    s.text(ax.X(0), ya, "U (range \u22121 to +1)", size=T["AS"], fill=INK2, anchor="middle")
+    s.text(ax.X(0.2), ya, "keeping the token helps", size=T["AS"], fill=INK2, anchor="end")
+    s.h = ya + T["AS"] * 0.9
     return s.save("f5a_replay_usefulness.svg")
 
 
@@ -566,8 +535,8 @@ def fig_token_types():
     labw = max(tw(l, T["FS"]) for _, l in order) + 24
     px = 24 + labw
     pw = W - px - tw("0.592", T["AS"]) - 30
-    pitch = T["ROW"] * 1.1
-    bh = T["BAR"] * 0.7
+    pitch = T["ROW"] * 0.85
+    bh = T["BAR"] * 0.6
     ax = Axes(s, px, y0, pw, pitch * len(order), 0, 0.65)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of the tokens") + 8
     ys = row_labels(s, 24, [l for _, l in order], y0, pitch)
