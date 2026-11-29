@@ -287,10 +287,12 @@ const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f4c: INNER, f5a: INNER
 
 const GRAY = { color: C.text2 };
 
-const question = new Panel(1, "The question")
-  .text("Post-training usually rewards the behaviors we want. The authors of On-Policy Self-Adaptation (OPSA) report " +
-    "large gains from punishment alone. OPSA pushes down the least likely tokens in a model's own answers, with no " +
-    "teacher, reward or answer key.", 22, { name: "question intro" })
+const question = new Panel(1, "Background and research questions")
+  .text("Post-training, the fine-tuning of a pretrained language model, usually rewards the behaviors we want. " +
+    "On-Policy Self-Adaptation (OPSA; Ding and Zhang, 2026) only punishes: the model answers questions, and the " +
+    "least likely tokens in its own answers are pushed down, with no teacher, reward or answer key. Its authors " +
+    "report large gains, such as 13% to 49% on the AIME24 math benchmark for a 1.7B-parameter model.", 22,
+    { name: "question intro" })
   .question(1, [{ b: "Can punishment alone make a rare correct answer more common, and which rare good behaviors " +
     "does it suppress? " }, "A punished token's probability goes to what the model already favors (below), so " +
     "punishment should only reinforce habits. Yet the behaviors worth adding are rare ones, like following an " +
@@ -317,8 +319,9 @@ const armRows = [
     "worked examples (shows the task is learnable)"] },
 ];
 const methods = new Panel(2, "Methods: seven training arms, one model")
-  .text("Seven ways to train the same Qwen3-1.7B (the student) on Study 1's hidden-rule task. They answer RQ2: each " +
-    "changes OPSA in one or two ways. All but SFT change the probability of tokens in the student's own answers.", 22,
+  .text("Seven ways to train the same small language model, Qwen3-1.7B (the student), on Study 1a's hidden-rule " +
+    "task. They answer RQ2: each changes OPSA in one or two ways. All but SFT change the probability of tokens in " +
+    "the student's own answers.", 22,
     { name: "arms intro" })
   .table(armRows, [3.3, 5.6, INNER - 8.9], 22, "arms table", 0.13)
   .text([{ b: "Reading the numbers. " }, "Base model: Qwen3-1.7B before training. Every rate is a share of sampled " +
@@ -384,8 +387,8 @@ const study1 = new Panel(3, "Study 1a. A hidden rule: punishment alone never gre
 
 const checkpoint = new Panel(4, "Study 1b. OPSA's reported gains: mostly the same problems solved more reliably", { rq: [1] })
   .text([{ b: "Why. " }, "Study 1a finds nothing new, yet OPSA's paper reports large gains without showing on which " +
-    "problems. Does its released model (the checkpoint) solve new problems, or the same ones more reliably?"], 22,
-    { name: "checkpoint why" })
+    "problems. We take the model its authors released (the checkpoint) and 100 problems from MATH-500, a standard " +
+    "math benchmark: does it solve new problems, or the same ones more reliably?"], 22, { name: "checkpoint why" })
   .text([{ b: "pass@k. " }, "Correct in at least one of k tries. Reliability lifts pass@1 only, new solutions lift " +
     "pass@8."], 20, { ...GRAY, name: "checkpoint terms" })
   .fig("f4c_passk_groups.png", FIG.f4c)
@@ -419,7 +422,7 @@ const study2 = new Panel(5, "Study 2. Side effects on refusals: the mechanism is
 const study3 = new Panel(6, "Study 3. Token replay: no detectable use or harm in the tokens OPSA punishes", { rq: [2] })
   .text([{ b: "Why. " }, "An unlikely token is not a bad token, and OPSA cannot tell the difference. Is it pushing " +
     "down tokens that lead to correct answers?"], 22, { name: "study 3 why" })
-  .text([{ b: "Replay. " }, "Finish an answer 8 times with a token kept and 8 times with it swapped for another. " +
+  .text([{ b: "Replay. " }, "Finish an answer 8 times with a token kept and 8 times with it swapped for another token. " +
     "Usefulness U: share correct when kept minus share when swapped, so U > 0 means punishing the token hurts. " +
     "Teacher here: Qwen3-4B."], 20, { ...GRAY, name: "study 3 terms" })
   .fig("f5a_replay_usefulness.png", FIG.f5a)
