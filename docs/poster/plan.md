@@ -37,8 +37,10 @@ f4c and f5b are not on the poster (their numbers are in the text).
 
 Built as PowerPoint, 48 x 36 in landscape: `docs/poster/poster_48x36.pptx`, by `tools/poster_build.js` (pptxgenjs)
 from `docs/poster/png/` (poster-type renders of the figures). `tools/poster_make.sh` rebuilds everything from the
-tables. Type: Calibri; title 60 pt, panel titles 34 pt, body 22 pt, table and setup lines 19 to 20 pt; figure
-labels about 14 pt at print size. Text boxes and table rows are sized from Calibri's glyph widths with a 3% margin.
+tables. Type: Calibri; title 60 pt, panel titles 34 pt, body and the methods table 22 pt, terms and the results
+table 20 pt; figure labels about 15 pt at print size. Text boxes and table rows are sized from Calibri's glyph
+widths with a 3% margin. Each results panel keeps to four parts: one "Why" line, the terms it needs, the figure,
+and one to three findings. The figures take the rest of the column.
 
 ## Panel 1. Question and mechanism
 

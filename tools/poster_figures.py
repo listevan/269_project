@@ -279,8 +279,7 @@ def fig_hidden_rule():
     W = int(max(1040, 24 + labw + 2 * (270 + right) + 30 + 24))
     s = SVG(W)
     y0 = title(s, "Study 1. Change in the share of correct answers after 60 training steps",
-               "Each dot is one training arm, scored on number pairs not used in training; lines are 95% intervals. "
-               "Base rate: how often the untrained model already answers correctly.")
+               "One dot per training arm, with its 95% interval. Scored on number pairs not used in training.")
     pw = (W - 24 - labw - 2 * right - 30 - 24) / 2
     top = y0 + T["FS"] * 2.7
     rows_h = len(ARMS) * T["ROW"]
@@ -325,8 +324,8 @@ def fig_premise():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, mechanism. Does OPSA's rule select the tokens that start a refusal?",
-               "Untrained Qwen3-1.7B on 284 unanswerable problems and their solvable originals, 8 answers each. Bars: "
-               "the share of each kind of token inside OPSA's punished set (its least likely 20%); 95% intervals.")
+               "Untrained Qwen3-1.7B on the 284 unanswerable problems, 8 answers each. Bars: the share of each kind "
+               "of token inside OPSA's punished set (its least likely 20%), with 95% intervals.")
     labels = [lab for _, rows in PREMISE_ROWS for _, lab in rows]
     heads = [h for h, _ in PREMISE_ROWS]
     labw = max(max(tw(l, T["FS"]) for l in labels) + 12, max(tw(h, T["FS"]) for h in heads)) + 24
@@ -370,8 +369,7 @@ def fig_sum_behaviour():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, behaviour. Did punishment-only training remove refusals? Not detectably.",
-               "The released OPSA checkpoint against the untrained (base) model, paired over the same 284 problems; 95% "
-               "intervals.")
+               "The released OPSA checkpoint against the untrained (base) model on the same 284 problems.")
     y0 = legend(s, 24, y0, [(BLUE_LIGHT, "base model (2 seeds x 8 samples, limit 4,096 tokens)"),
                             (BLUE, "OPSA checkpoint (1 sample, limit 16,384 tokens)")], maxx=W - 24) + 6
     labw = max(tw(l, T["FS"]) for *_, l in SUM_ROWS) + 24
@@ -522,9 +520,8 @@ def fig_replay():
     W = 1060
     s = SVG(W)
     y0 = title(s, "Study 3. Are the tokens each rule punishes worth keeping? Usefulness by replay on MATH-500",
-               "U = share of correct endings with the token kept minus the share with it swapped. 64 tokens per rule; "
-               "95% intervals over problems. Right: OPSA's tokens split by the probability the model gave them, number "
-               "of tokens in brackets.")
+               "U: share of correct endings with the token kept minus the share with it swapped. 64 tokens per rule, "
+               "95% intervals. Right: OPSA's tokens by the probability the model gave them (count in brackets).")
     lab1 = max(tw(l, T["FS"]) for _, l in RULES) + 24
     lab2 = max(tw(l, T["FS"]) for l in band_labels) + 24
     right = tw("+0.07", T["AS"]) + T["R"] + 14

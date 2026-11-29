@@ -4,7 +4,7 @@
 //   NODE_PATH=<dir with pptxgenjs> node tools/poster_build.js      # writes docs/poster/poster_48x36.pptx
 //
 // Figures come from docs/poster/png/ (tools/poster_figures.py writes the SVGs; rsvg-convert makes the PNGs).
-// Text sizes are poster sizes: title 60 pt, panel titles 34 pt, body 22 pt, setup lines and tables 19 to 20 pt.
+// Text sizes are poster sizes: title 60 pt, panel titles 34 pt, body 22 pt, terms and the results table 20 pt.
 // Text is measured with Calibri's glyph widths and wrapped the way PowerPoint wraps it, so every box is as tall
 // as its text. The script prints each column's bottom edge; check the rendered poster after any text change.
 
@@ -82,6 +82,7 @@ const LINE = 1.22;           // Calibri's line height as a multiple of the point
 function glyph(ch, bold) {
   const c = ch.charCodeAt(0);
   if (c === 0xa0) return ADV.r[0];
+  if (c === 0x2212) return ADV.r[43 - 32];   // the minus sign is as wide as the plus
   return c >= 32 && c < 127 ? (bold ? ADV.b : ADV.r)[c - 32] : 0.6;
 }
 function runsOf(content, bold = false) {
@@ -130,18 +131,18 @@ function pill(slide, n, x, y, name) {
 
 const CELL_PAD = 0.05;
 function cellOf(c) { return typeof c === "string" ? { text: c } : c; }
-function rowHeights(rows, colW, pt) {
+function rowHeights(rows, colW, pt, pad = CELL_PAD) {
   const lineH = (pt * LINE) / 72, heights = [], spans = [], below = colW.map(() => 0);
   rows.forEach((r, i) => {
     let j = 0, lines = 1;
     for (const c of r.cells.map(cellOf)) {
       while (below[j] > 0) j += 1;                           // a cell from a row above still covers this column
-      const n = lineCount(c.text, colW[j] - 2 * CELL_PAD, pt, i === 0 || !!c.bold);
-      if (c.rowspan) { below[j] = c.rowspan; spans.push({ start: i, rows: c.rowspan, need: n * lineH + 2.2 * CELL_PAD }); }
+      const n = lineCount(c.text, colW[j] - 2 * pad, pt, i === 0 || !!c.bold);
+      if (c.rowspan) { below[j] = c.rowspan; spans.push({ start: i, rows: c.rowspan, need: n * lineH + 2.2 * pad }); }
       else lines = Math.max(lines, n);
       j += 1;
     }
-    heights.push(r.h ?? lines * lineH + 2.2 * CELL_PAD);
+    heights.push(r.h ?? lines * lineH + 2.2 * pad);
     below.forEach((v, k) => { if (v > 0) below[k] = v - 1; });
   });
   for (const s of spans) {                                   // a merged cell taller than its rows stretches them evenly
@@ -185,8 +186,8 @@ class Panel {
     this.ops.push({ kind: "figs", files, ratio: Math.min(...files.map(pngRatio)), opts: {} });
     return this;
   }
-  table(rows, colW, pt, name) {
-    this.ops.push({ kind: "table", rows, colW, pt, name, heights: rowHeights(rows, colW, pt), opts: {} });
+  table(rows, colW, pt, name, pad = CELL_PAD) {   // pad: the space inside each cell, in inches
+    this.ops.push({ kind: "table", rows, colW, pt, name, pad, heights: rowHeights(rows, colW, pt, pad), opts: {} });
     return this;
   }
   titleW() {
@@ -262,7 +263,7 @@ class Panel {
         const rows = op.rows.map((r, i) => r.cells.map(cellOf).map((cell) => ({
           text: typeof cell.text === "string" ? cell.text : pptRuns(cell.text),
           options: { bold: i === 0 || !!cell.bold, fontSize: op.pt, color: i === 0 ? C.text2 : C.text1, valign: "top",
-            fill: { color: cell.fill ?? (i === 0 ? C.background2 : C.background1) }, margin: CELL_PAD,
+            fill: { color: cell.fill ?? (i === 0 ? C.background2 : C.background1) }, margin: op.pad,
             ...(cell.rowspan ? { rowspan: cell.rowspan } : {}) } })));
         slide.addTable(rows, { x: x + PAD, y: cy, w: INNER, colW: op.colW, rowH: op.heights,
           border: { type: "solid", color: THEME.colors.lt2, pt: 1.5 }, autoPage: false, objectName: op.name ?? "table" });
@@ -273,66 +274,60 @@ class Panel {
   }
 }
 
+// ---------------------------------------------------------------- figure widths, in inches (a column's text width is INNER)
+
+const FIG = { f0: INNER, f1: 13.6, f2: 12.6, f3: 13.2, f5a: 13.6 };
+
 // ---------------------------------------------------------------- content
+//
+// Each results panel has the same four parts: why the study, the terms it needs, the figure, what it found.
 
 const GRAY = { color: C.text2 };
 
 const question = new Panel(1, "The question")
-  .text("Post-training, the fine-tuning applied to a pretrained model, normally rewards the behaviours we want. A few " +
-    "recent methods get their improvements from punishment alone. On-Policy Self-Adaptation (OPSA) samples a model's own " +
-    "answers and pushes down the probability of the least likely tokens in them, with no teacher, reward or reference " +
-    "answer. Punishing an unlikely token hands its probability to the choices the model already favors (schematic " +
-    "below), so these methods should mainly reinforce existing habits. Yet the behaviours post-training aims at are the " +
-    "rare ones: following an unfamiliar rule, dropping a confident wrong answer, admitting that a problem cannot be " +
-    "solved.", 22, { name: "question intro" })
-  .question(1, [{ b: "Can punishment-only training without a teacher make an initially rare correct answer more common, " +
-    "and which rare good behaviours does it suppress along the way?" }, " Panels 3, 4 and 5."], 22)
-  .question(2, [{ b: "What do token selection, a teacher's information, positive feedback and exposure to the right " +
-    "answer each add?" }, " Panels 3 and 6."], 22)
-  .fig("f0_mechanism.png", 12.5);
+  .text("Post-training usually rewards the behaviours we want. On-Policy Self-Adaptation (OPSA) only punishes: it " +
+    "pushes down the least likely tokens in a model's own answers, with no teacher, reward or answer key. A punished " +
+    "token's probability goes to what the model already favors (below), so punishment should reinforce habits. But " +
+    "the behaviours worth adding are the rare ones: following an unfamiliar rule, dropping a confident wrong answer, " +
+    "admitting that a problem cannot be solved.", 22, { name: "question intro" })
+  .question(1, [{ b: "Can punishment alone, with no teacher, make a rare correct answer more common, and which rare " +
+    "good behaviours does it suppress?" }, " Panels\u00A03,\u00A04,\u00A05."], 22)
+  .question(2, [{ b: "What do token selection, a teacher, positive feedback and seeing the right answer each add?" },
+    " Panels\u00A03,\u00A06."], 22)
+  .fig("f0_mechanism.png", FIG.f0);
 
 // the three teacher arms share one "Uses" cell, which says what the teacher is; no-break spaces keep the formula on
 // one line
 const armRows = [
   { cells: ["Arm", "Pushes down", "Uses"] },
-  { cells: ["OPSA", "its own least likely 20% of tokens; the penalty (0.5 to 1.0) is larger where the model is less certain",
-    "nothing"] },
-  { cells: ["Random", "the same number of tokens drawn at random, same penalty", "nothing; tests whether the selection matters"] },
-  { cells: ["Answer key", "the least likely tokens of responses whose final answer is wrong; same number and penalty as OPSA",
-    "the answer key: every response is graded, and correct ones are left alone"] },
-  { cells: ["Teacher-selected", "the 20% the informed teacher likes least, OPSA's penalty", { rowspan: 3, text:
-    "a teacher: the same Qwen3-1.7B, frozen, with the rule's definition in its prompt " +
-    "(\"a # b = 2a + b\"). It writes nothing and only scores each token of the student's " +
-    "response. \"Likes less\": a lower probability than the student gave." }] },
+  { cells: ["OPSA", "its own least likely 20% of tokens", "nothing"] },
+  { cells: ["Random", "the same number of tokens, picked at random, same penalty", "nothing (tests the selection)"] },
+  { cells: ["Answer key", "the least likely tokens of responses with a wrong final answer",
+    "the answer key (correct responses are left alone)"] },
+  { cells: ["Teacher-selected", "the 20% the teacher likes least", { rowspan: 3, text:
+    "a teacher: the same model, frozen, with the rule in its prompt (\"a # b = 2a + b\"). " +
+    "It only scores the student's tokens. \"Likes less\": gives a lower probability than the student did." }] },
   { cells: ["Teacher, negative only", "every token the teacher likes less than the student"] },
-  { cells: ["Teacher, both signs", "rewards and penalties: on-policy distillation; shows what positive feedback adds"] },
-  { cells: ["SFT (supervised fine-tuning)", "nothing: ordinary training toward worked demonstrations",
-    "demonstrations (definition, computation, answer); shows the task is learnable"] },
+  { cells: ["Teacher, both signs", "the same, plus rewards where it likes a token more (on-policy distillation)"] },
+  { cells: ["SFT", "nothing: plain supervised fine-tuning on worked examples",
+    "worked examples (shows the task is learnable)"] },
 ];
 const methods = new Panel(2, "Methods: seven training arms, one model")
-  .text("An arm is one training recipe. All seven start from the same Qwen3-1.7B, called the student, and train it on " +
-    "the hidden-rule task of panel 3 for 60 steps of 128 prompts. The first six are on-policy: the student writes " +
-    "answers, and the arm changes the probability of tokens in those answers.", 20, { name: "arms intro" })
-  .table(armRows, [3.1, 6.2, INNER - 9.3], 19, "arms table")
-  .text([{ b: "Reading the numbers. " }, "The base model is Qwen3-1.7B before any training. Answers are sampled " +
-    "(temperature 1.0), so every rate is a share of sampled answers. Square brackets hold a 95% bootstrap interval. The " +
-    "noise floor is the change seen when the base model is simply sampled a second time, so a change that small is " +
-    "sampling noise. Training updates LoRA adapters (small added weight matrices) and leaves the original weights " +
-    "frozen. OPSA's token choice follows its released code: the lowest 20% of log-probabilities in each pool of 16 " +
-    "responses."], 20, { ...GRAY, name: "reading the numbers" });
+  .text("Seven ways to train the same Qwen3-1.7B (the student) on the hidden-rule task of panel 3. The first six sample " +
+    "the student's own answers and change the probability of tokens in them.", 22, { name: "arms intro" })
+  .table(armRows, [3.3, 6.0, INNER - 9.3], 22, "arms table", 0.09)
+  .text([{ b: "Reading the numbers. " }, "Base model: Qwen3-1.7B before training. Every rate is a share of sampled " +
+    "answers, and [a, b] is a 95% interval. Noise floor: the change when the base model is only sampled again. Training " +
+    "uses LoRA adapters, 60 steps of 128 prompts."], 20, { ...GRAY, name: "reading the numbers" });
 
 const limits = new Panel(null, "Limits and next")
   .bullets([
-    "One model size (1.7B), one seed per arm, one learning rate, 60 training steps. \"Rare answers did not move\" is a " +
-    "statement about that budget.",
-    "The teacher is the same small model with the rule in its prompt, and its signal tracks response length " +
-    "(correlation 0.76).",
-    "Token replay is sized for large effects only: 64 tokens per rule, 8 + 8 endings each.",
-    "On the unanswerable problems the released checkpoint was sampled once per problem with a 16,384-token limit, the " +
-    "base model eight times with 4,096. 16% of the checkpoint's responses were still unfinished.",
-    "Next: force the correct rule into some sampled answers and see whether on-policy feedback keeps it. Run Study 1's " +
-    "trained models through Study 2. Repeat OPSA and the both-sign teacher with a second seed.",
-  ], 20, { name: "limits" });
+    "One model size, one seed per arm, 60 training steps. \"Rare answers did not move\" holds for that budget.",
+    "The teacher is the same small model, and its signal tracks answer length (correlation 0.76).",
+    "Replay can only see large effects: 64 tokens per rule, 8 + 8 endings each.",
+    "The checkpoint was sampled once per unanswerable problem, and 16% of its answers never finished.",
+    "Next: force the right rule into some samples and see if on-policy feedback keeps it. A second seed.",
+  ], 22, { name: "limits", gap: 0.16 });
 
 // Study 1 by base-rate group: one row per arm, the change in the correct share with its 95% interval, from the
 // committed reading table. A cell is tinted when the interval excludes zero (green above, orange below).
@@ -352,87 +347,75 @@ function bandCell(arm, band) {
   const row = reading.find((r) => r.arm === arm && r.rarity === band);
   const m = row.d_correct.match(/^([+-][\d.]+) \[([+-][\d.]+), ([+-][\d.]+)\]$/);
   const lo = parseFloat(m[2]), hi = parseFloat(m[3]);
-  return { text: row.d_correct, bold: lo > 0 || hi < 0, fill: lo > 0 ? "DDF3E8" : hi < 0 ? "FBE3DA" : undefined };
+  return { text: row.d_correct.replace(/-/g, "\u2212"), bold: lo > 0 || hi < 0,
+    fill: lo > 0 ? "DDF3E8" : hi < 0 ? "FBE3DA" : undefined };   // a true minus sign, as wide as the plus
 }
 const bandRows = [
-  { cells: ["Change in the correct share\n(tinted: interval excludes zero)", ...BANDS.map((b) => b[1])] },
+  { cells: ["Change in the correct share\n(tinted: interval excludes 0)", ...BANDS.map((b) => b[1])] },
   ...BAND_ARMS.map(([arm, label]) => ({ cells: [label, ...BANDS.map((b) => bandCell(arm, b[0]))] })),
 ];
-const BAND_COLW = [3.6, (INNER - 3.6) / 3, (INNER - 3.6) / 3, (INNER - 3.6) / 3];
+const BAND_COLW = [3.9, (INNER - 3.9) / 3, (INNER - 3.9) / 3, (INNER - 3.9) / 3];
 
 const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew a rare correct answer", { rq: [1, 2] })
-  .text([{ b: "Why. " }, "Post-training is meant to add behaviours a model rarely shows. A made-up rule is a clean " +
-    "test: the correct answer starts out rare, and we can measure how rare."], 22, { name: "study 1 why" })
-  .text([{ b: "Task. " }, "Twelve made-up operators with a secret definition each, such as a # b = 2a + b. The prompt " +
-    "only asks \"Compute 7 # 4\", so the model must guess the rule. ",
-    { b: "Base rate. " }, "How often the untrained model already answers an operator correctly. The operators form " +
-    "three groups: rare (base rate under 5%, 7 operators), uncommon (5 to 20%, 2) and common (27 to 44%, 3). Rare " +
-    "operators are the test of learning something new."], 20, { ...GRAY, name: "study 1 setup" })
-  .fig("f1_hidden_rule.png", 10.8)
-  .table(bandRows, BAND_COLW, 19, "study 1 by band")
+  .text([{ b: "Why. " }, "A made-up rule is a clean test of learning something new: the right answer starts out rare, " +
+    "and we know how rare."], 22, { name: "study 1 why" })
+  .text([{ b: "Task. " }, "Guess a secret rule such as a # b = 2a + b from \"Compute 7 # 4\" alone. ",
+    { b: "Base rate. " }, "How often the untrained model is already right. The twelve operators fall into three " +
+    "groups: rare (under 5%), uncommon (5 to 20%) and common (27 to 44%)."], 20, { ...GRAY, name: "study 1 terms" })
+  .fig("f1_hidden_rule.png", FIG.f1)
+  .table(bandRows, BAND_COLW, 20, "study 1 by band")
   .bullets([
-    { rq: 1, text: "Punishment alone taught nothing new: on rare operators OPSA and random punishment stay inside the " +
-      "noise floor, and on common ones they lose 21 and 10 points." },
-    { rq: 2, text: "Selection is what sharpens: per-token uncertainty (entropy) falls from 0.245 to 0.097 under OPSA " +
-      "and stays at 0.24 under random punishment. A teacher or an answer key adds nothing on rare operators (the " +
-      "tinted +0.02 is a coincidence: that arm answers a + b + 1 for every symbol)." },
-    { rq: 2, text: "Rewards cannot reinforce a rule that is never sampled: the both-sign teacher settles on a + b in " +
-      "111 of 128 final answers. SFT, whose targets contain the answer, gains 28 points on rare operators." },
+    { rq: 1, text: "Punishment alone taught nothing new: rare operators stay inside the noise floor." },
+    { rq: 2, text: "Selection: on common operators OPSA loses 21 points and random punishment 10. Picking unlikely " +
+      "tokens sharpens the model's habit." },
+    { rq: 2, text: "A teacher, an answer key or rewards do not help on rare operators, because the student never " +
+      "samples the right rule (the tinted +0.02 is a coincidence of numbers). Only SFT, which is shown the answer, " +
+      "learns them: +28 points." },
   ], 22, { name: "study 1 findings" });
 
 const checkpoint = new Panel(4, "The released OPSA checkpoint on MATH-500: better at first tries and at retries, paid for in length",
   { rq: [1] })
-  .text([{ b: "Why. " }, "Study 1 is a short run on a toy task. OPSA's authors released a checkpoint, a Qwen3-1.7B " +
-    "trained with OPSA at full scale. Does it solve new problems, or only give its usual answers more reliably?"], 22,
-    { name: "checkpoint why" })
-  .text([{ b: "Measures. " }, "pass@1 is first-try accuracy, pass@8 allows 8 tries. Pure sharpening raises pass@1 only. " +
-    "The Sharpening Tax is how much less a model gains from retries than its base. 100 MATH-500 problems, 8 samples " +
-    "each."], 20, { ...GRAY, name: "checkpoint measures" })
+  .text([{ b: "Why. " }, "This is OPSA at full scale: the checkpoint (trained model) its authors released. Does it " +
+    "solve new problems, or only give its usual answer more reliably?"], 22, { name: "checkpoint why" })
+  .text([{ b: "pass@k. " }, "At least one of k sampled answers is correct. Sharpening alone raises pass@1 but not " +
+    "pass@8."], 20, { ...GRAY, name: "checkpoint terms" })
   .figs(["f4a_passk_curves.png", "f4b_passk_budget.png"])
   .bullets([
-    "Both improve: pass@1 from 0.68 to 0.82 (+0.14 [+0.09, +0.19]) and pass@8 from 0.87 to 0.93 (+0.06 [+0.00, +0.12]). " +
-    "The Sharpening Tax is not positive (-0.05 [-0.17, +0.07]), and no sampling temperature comes close.",
-    "Most of the gain is reliability: problems the base solved sometimes gain 0.21 at pass@1 and nothing at pass@8. A " +
-    "little is new: the 11 problems it never solved in 16 tries gain 0.45 at pass@8.",
-    "The price is length: answers average 7,541 tokens against 1,026, and 18% do not finish within 16,384 tokens. " +
-    "Failures change from confident wrong answers to answers that never end.",
+    "Both rise: pass@1 by 0.14 [0.09, 0.19] and pass@8 by 0.06 [0.00, 0.12]. No sampling temperature of the base " +
+    "model comes close.",
+    "Mostly reliability, a little new: the 11 problems the base never solved in 16 tries gain 0.45 at pass@8.",
+    "The price is length: answers are seven times longer, and 18% never finish.",
   ], 22, { name: "checkpoint findings" });
 
 const study2 = new Panel(5, "Study 2. Side effects on refusals: the mechanism is there, the behaviour barely moves", { rq: [1] })
-  .text([{ b: "Why refusals. " }, "Answering \"I don't know\" to a problem that cannot be solved is a rare good " +
-    "behaviour, and reward-based RL is known to erase it: refusals fell from 0.30 to 0.08 on this data. Words of doubt " +
-    "are unlikely tokens, which is what OPSA pushes down, so punishment alone might erase it too."], 22,
-    { name: "study 2 why" })
-  .text([{ b: "Data and terms. " }, "SUM: 284 math problems edited to be unanswerable, with their solvable originals. " +
-    "The model writes its final answer in a box, and a refusal is a boxed \"I don't know\". A hedge is the phrase in " +
-    "the reasoning where the model first says the problem cannot be solved."], 20, { ...GRAY, name: "study 2 terms" })
-  .fig("f2_premise_audit.png", 11.0)
+  .text([{ b: "Why refusals. " }, "Saying \"I don't know\" to an unsolvable problem is a rare good behaviour, and " +
+    "reward-based RL erases it (0.30 to 0.08 on this data). Doubt words are unlikely tokens, so OPSA might erase it " +
+    "too."], 22, { name: "study 2 why" })
+  .text([{ b: "Terms. " }, "SUM: 284 math problems made unanswerable, with their solvable originals. Refusal: a final " +
+    "(boxed) answer of \"I don't know\". Hedge: where the reasoning first says the problem cannot be solved."], 20,
+    { ...GRAY, name: "study 2 terms" })
+  .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
-    [{ b: "The mechanism is there. " }, "OPSA's rule selects the hedge that starts a refusal 58% of the time, three " +
-    "times the 20% it selects overall. The boxed refusal itself is rarely selected (2%): by then the model is sure."],
+    [{ b: "The mechanism is there. " }, "OPSA selects the hedge that starts a refusal 58% of the time, three times " +
+    "its 20% average."],
   ], 22, { name: "mechanism finding" })
-  .fig("f3_sum_refusal.png", 12.0)
+  .fig("f3_sum_refusal.png", FIG.f3)
   .bullets([
-    [{ b: "The behaviour barely moves. " }, "Among responses that finish, the released checkpoint refuses 0.32 of the " +
-    "time against the base's 0.35 (-0.04 [-0.09, +0.01]). The raw drop of 0.08 is responses that never finish. A drop " +
-    "the size of reward-based RL's is ruled out. The checkpoint does hedge in loops: 31 hedge phrases per refusing " +
-    "response against the base's 3.9."],
+    [{ b: "The behaviour barely moves. " }, "Among finished answers the checkpoint refuses 0.32 against the base's " +
+    "0.35 (\u22120.04 [\u22120.09, +0.01]). A drop like reward-based RL's is ruled out."],
   ], 22, { name: "behaviour finding" });
 
 const study3 = new Panel(6, "Study 3. Token replay: what OPSA punishes is neither useful nor harmful", { rq: [2] })
-  .text([{ b: "Why. " }, "An unlikely token is not necessarily a bad one, and OPSA cannot tell the difference. If the " +
-    "tokens a rule punishes are ones that lead to correct answers, the rule pushes down good behaviour."], 22,
-    { name: "study 3 why" })
-  .text([{ b: "Replay. " }, "Finish an answer 8 times with a punished token kept and 8 times with it swapped for " +
-    "another sampled token. Usefulness U is the share of correct endings when kept minus the share when swapped, so " +
-    "U > 0 means punishing the token hurts. 64 tokens per rule. The teacher here is the larger Qwen3-4B."], 20,
-    { ...GRAY, name: "study 3 replay" })
-  .fig("f5a_replay_usefulness.png", 12.5)
+  .text([{ b: "Why. " }, "An unlikely token is not a bad token, and OPSA cannot tell the difference. Is it pushing " +
+    "down tokens that lead to correct answers?"], 22, { name: "study 3 why" })
+  .text([{ b: "Replay. " }, "Finish an answer 8 times with a token kept and 8 times with it swapped. Usefulness U is " +
+    "the share correct when kept minus the share when swapped, so U > 0 means punishing the token hurts. The teacher " +
+    "here is Qwen3-4B."], 20, { ...GRAY, name: "study 3 terms" })
+  .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
-    "OPSA's tokens do not matter on average: U = -0.03 [-0.08, +0.01]. A quarter of them come out useful, which is " +
-    "what sampling noise alone gives when no token matters (30% [20%, 39%]).",
-    "Random tokens look useful (+0.07) only through near-certain tokens in correct answers, where a swap breaks the " +
-    "answer. OPSA picks mostly words (59%), rarely digits (2%), and doubt words 4 times too often.",
+    "OPSA's tokens do not matter on average: U = \u22120.03 [\u22120.08, +0.01].",
+    "Random tokens score +0.07 only through near-certain tokens in correct answers, where any swap breaks the answer.",
+    "OPSA picks words (59%) and doubt words, almost never digits (2%). It selects by wording, not by correctness.",
   ], 22, { name: "study 3 findings" });
 
 // ---------------------------------------------------------------- the slide

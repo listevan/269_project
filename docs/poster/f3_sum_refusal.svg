@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="322" viewBox="0 0 1000 322" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1000" height="322" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 2, behaviour. Did punishment-only training remove refusals? Not detectably.</text>
-<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">The released OPSA checkpoint against the untrained (base) model, paired over the same 284 problems; 95% intervals.</text>
+<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">The released OPSA checkpoint against the untrained (base) model on the same 284 problems.</text>
 <circle cx="29.0" cy="65.8" r="5" fill="#86b6ef"/>
 <text x="40.0" y="70.0" font-size="12" fill="#52514e" text-anchor="start">base model (2 seeds x 8 samples, limit 4,096 tokens)</text>
 <circle cx="416.2" cy="65.8" r="5" fill="#2a78d6"/>

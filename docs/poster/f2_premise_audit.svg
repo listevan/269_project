@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="381" viewBox="0 0 1000 381" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1000" height="381" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 2, mechanism. Does OPSA's rule select the tokens that start a refusal?</text>
-<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Untrained Qwen3-1.7B on 284 unanswerable problems and their solvable originals, 8 answers each. Bars: the share of each kind of token inside</text>
-<text x="24.0" y="65.2" font-size="12" fill="#52514e" text-anchor="start">OPSA's punished set (its least likely 20%); 95% intervals.</text>
+<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Untrained Qwen3-1.7B on the 284 unanswerable problems, 8 answers each. Bars: the share of each kind of token inside OPSA's punished set (its</text>
+<text x="24.0" y="65.2" font-size="12" fill="#52514e" text-anchor="start">least likely 20%), with 95% intervals.</text>
 <line x1="584.2" y1="85.6" x2="584.2" y2="334.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
 <text x="584.2" y="350.0" font-size="12" fill="#52514e" text-anchor="middle">0</text>
 <line x1="680.1" y1="85.6" x2="680.1" y2="334.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
