@@ -276,24 +276,26 @@ class Panel {
 
 // ---------------------------------------------------------------- figure widths, in inches (a column's text width is INNER)
 
-const FIG = { f0: INNER, f1: 13.6, f2: 12.6, f3: 13.2, f5a: 13.6 };
+const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f5a: INNER };
 
 // ---------------------------------------------------------------- content
 //
 // Each results panel has the same four parts: why the study, the terms it needs, the figure, what it found.
+// Panel 4 is Study 1's question asked again of the model OPSA's authors trained in full.
 
 const GRAY = { color: C.text2 };
 
 const question = new Panel(1, "The question")
   .text("Post-training usually rewards the behaviours we want. On-Policy Self-Adaptation (OPSA) only punishes: it " +
-    "pushes down the least likely tokens in a model's own answers, with no teacher, reward or answer key. A punished " +
-    "token's probability goes to what the model already favors (below), so punishment should reinforce habits. But " +
-    "the behaviours worth adding are the rare ones: following an unfamiliar rule, dropping a confident wrong answer, " +
-    "admitting that a problem cannot be solved.", 22, { name: "question intro" })
+    "pushes down the least likely tokens in a model's own answers, with no teacher, reward or answer key.", 22,
+    { name: "question intro" })
   .question(1, [{ b: "Can punishment alone, with no teacher, make a rare correct answer more common, and which rare " +
-    "good behaviours does it suppress?" }, " Panels\u00A03,\u00A04,\u00A05."], 22)
-  .question(2, [{ b: "What do token selection, a teacher, positive feedback and seeing the right answer each add?" },
-    " Panels\u00A03,\u00A06."], 22)
+    "good behaviours does it suppress? " }, "A punished token's probability goes to what the model already favors " +
+    "(below), so punishment should only reinforce habits. Yet the behaviours worth adding are rare ones, like " +
+    "following an unfamiliar rule or admitting a problem cannot be solved."], 22)
+  .question(2, [{ b: "What do token selection, a teacher, positive feedback and seeing the right answer each add? " },
+    "OPSA differs from other training methods in all of these at once. Changing one at a time shows which one " +
+    "matters."], 22)
   .fig("f0_mechanism.png", FIG.f0);
 
 // the three teacher arms share one "Uses" cell, which says what the teacher is; no-break spaces keep the formula on
@@ -373,10 +375,11 @@ const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew
       "learns them: +28 points." },
   ], 22, { name: "study 1 findings" });
 
-const checkpoint = new Panel(4, "The released OPSA checkpoint on MATH-500: better at first tries and at retries, paid for in length",
+const checkpoint = new Panel(4, "Study 1 at full scale. OPSA's released checkpoint: more reliable, a little new, far longer",
   { rq: [1] })
-  .text([{ b: "Why. " }, "This is OPSA at full scale: the checkpoint (trained model) its authors released. Does it " +
-    "solve new problems, or only give its usual answer more reliably?"], 22, { name: "checkpoint why" })
+  .text([{ b: "Why. " }, "Study 1 finds nothing new after 60 steps on a toy task, yet OPSA's authors report large gains " +
+    "from a full training run. Their released checkpoint (the trained model) lets us ask the same question there: " +
+    "does it solve new problems, or only answer more reliably?"], 22, { name: "checkpoint why" })
   .text([{ b: "pass@k. " }, "At least one of k sampled answers is correct. Sharpening alone raises pass@1 but not " +
     "pass@8."], 20, { ...GRAY, name: "checkpoint terms" })
   .figs(["f4a_passk_curves.png", "f4b_passk_budget.png"])
@@ -425,25 +428,13 @@ slide.addText("Can Punishment Alone Teach a Model Something New, and What Does I
 slide.addText("Steven Li  ·  UCLA MSCS  ·  CS 269, Fall 2026  ·  negative-only post-training (OPSA and its relatives) on Qwen3-1.7B",
   { placeholder: "byline" });
 
-// the answer, with the four takeaways in panel order
-const calloutY = 2.4, calloutH = 2.25;
+// the answer, alone in its banner
+const calloutY = 2.4, calloutH = 1.15;
 slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MARGIN, y: calloutY, w: W - 2 * MARGIN, h: calloutH, rectRadius: 0.25,
   fill: { color: C.accent3, transparency: 75 }, line: { color: C.accent3, transparency: 75, width: 0 }, objectName: "answer card" });
 slide.addText("Punishment-only training cannot aim: it sharpens whatever the model already does most.", {
-  x: MARGIN + PAD, y: calloutY + 0.26, w: W - 2 * MARGIN - 2 * PAD, h: 0.6, fontSize: 30, bold: true, color: C.text1,
-  margin: 0, valign: "top", isTextBox: true, objectName: "the answer" });
-const takeaways = [
-  "1  It did not teach a hidden rule, with or without a teacher or an answer key. Ordinary supervised training on worked examples did. (Panel 3)",
-  "2  The checkpoint OPSA's authors released solves more math problems on the first try and within 8 tries, at seven times the answer length. (Panel 4)",
-  "3  OPSA's rule does punish the words of doubt that start a refusal, yet that checkpoint still refuses about as often as its base. (Panel 5)",
-  "4  The tokens OPSA punishes are neither useful nor harmful on average. Its selection follows words and doubt, not correctness. (Panel 6)",
-];
-const tkW = (W - 2 * MARGIN - 2 * PAD - 0.6) / 2;   // two columns of takeaways, 0.6 in apart
-takeaways.forEach((t, i) => {
-  if (lineCount(t, tkW, 22) > 1) throw new Error(`takeaway ${i + 1} does not fit on one line`);
-  slide.addText(t, { x: MARGIN + PAD + (i % 2) * (tkW + 0.6), y: calloutY + 0.98 + Math.floor(i / 2) * 0.6, w: tkW, h: 0.5,
-    fontSize: 22, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: `takeaway ${i + 1}` });
-});
+  x: MARGIN + PAD, y: calloutY, w: W - 2 * MARGIN - 2 * PAD, h: calloutH, fontSize: 32, bold: true, color: C.text1,
+  margin: 0, valign: "middle", isTextBox: true, objectName: "the answer" });
 
 // three columns; the numbers run down each column in turn
 const top = calloutY + calloutH + 0.45;
