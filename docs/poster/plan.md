@@ -280,10 +280,9 @@ task's and "invented rule" for the student's; "punish" as the verb; "wrong", not
 "refusal" for a response whose final answer is "I don't know"; "doubt phrase"; "finished" for a response that gives a
 final answer; "base model"; percentages in running text, proportions on figure axes.
 
-## Who trained what
+## Whose model
 
-Each study panel says it in a "Who trained." line. Study 1: we trained the seven arms (panel 2). Study 2: nobody for
-the mechanism chart (the base model's responses, OPSA's selection applied without training), and OPSA's authors for
-the behavior chart and the same-text check (their released checkpoint, trained on their own data, so which tokens
-that training punished is not known). Study 3: nobody (the base model), except the last finding, which uses the
-authors' checkpoint.
+The poster notes it only where the model is not ours. Study 2's behavior chart and same-text check, and Study 3's
+last finding, use the checkpoint OPSA's authors trained on their own data and released, so which tokens that training
+punished is not known. Everything else uses the base model or the seven arms we trained (Study 1). Study 2's
+mechanism chart applies OPSA's selection to the base model's responses, with no training.
