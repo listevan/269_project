@@ -366,13 +366,14 @@ const limits = new Panel(null, "Limits and next")
 // the dot plot beside it (f1), so the table carries no number columns.
 const ARM_DID = [
   ["Noise floor", "The base model sampled again. Changes this small are noise."],
-  ["OPSA", "More responses give no final answer (9% to 22%), and correct ones are punished most."],
+  ["OPSA", "More responses give no final answer (9% to 22%). Its rule also punishes more tokens in correct answers " +
+    "than in wrong ones (below)."],
   ["Random", "Mostly stops answering: 30% of responses give no final answer."],
   ["Answer key", "Answers shrink to one line asserting the usual reading (24 tokens, from 144). Helps only where " +
     "that reading is right."],
   ["Teacher-selected", "The teacher punishes the student's guessing words (\"the symbol represents a specific " +
     "binary operation\"), rarely its numbers. The student then states a made-up rule with confidence (a + b + 1 " +
-    "for every symbol). Its +0.02 on rare operators is that rule fitting a few items by chance."],
+    "for every symbol)."],
   ["Teacher, negative only", "The same: confident, made-up rules. Other wrong answers rise from 48% to 89%."],
   ["Teacher, both signs", "Stops guessing a rule per symbol: it reads almost every symbol as plain addition, " +
     "a\u00A0+\u00A0b (111 of 128 answers). Right for two common operators, wrong for the rest."],
