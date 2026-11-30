@@ -341,7 +341,7 @@ def fig_premise():
     labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
     px = 24 + labw
     pw = W - px - tw("0.66", T["AS"]) - 40
-    pitch = T["ROW"] * 0.8
+    pitch = T["ROW"] * 0.72
     rows_h = len(PREMISE_ROWS) * pitch
     ax = Axes(s, px, y0, pw, rows_h, 0, 0.75)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of these tokens that OPSA punishes") + 8
@@ -376,7 +376,7 @@ def fig_sum_behavior():
     dw = tw("OPSA minus base, 95% interval", T["AS"]) + 16
     px = 24 + labw
     pw = W - px - dw - 40
-    pitch = T["ROW"] * 0.85
+    pitch = T["ROW"] * 0.75
     rows_h = len(SUM_ROWS) * pitch
     ax = Axes(s, px, y0 + T["AS"] * 1.6, pw, rows_h, 0, 0.9)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6, 0.8], fmt=plain, label="share of responses") + 8
@@ -519,7 +519,7 @@ def fig_replay():
     labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
     px = 24 + labw
     pw = W - px - tw("+0.07", T["AS"]) - 60
-    pitch = T["ROW"] * 0.9
+    pitch = T["ROW"] * 0.82
     rows_h = len(RULES) * pitch
     ax = Axes(s, px, y0, pw, rows_h, -0.2, 0.2)
     ax.xaxis([-0.2, -0.1, 0, 0.1, 0.2], zero=0)
@@ -551,7 +551,8 @@ def fig_replay_method():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 3. How replay scores one token",
-               "Schematic with example numbers. The swap token is drawn from the model's other choices at that spot.")
+               "Schematic with example numbers. Each swap token is sampled from the base model's next-token "
+               "probabilities at that spot, with the original token removed: 8 draws, one ending each.")
     fs, a = T["FS"], T["AS"]
     bh = fs * 2.3
     y1, y2 = y0 + 6, y0 + 6 + bh + fs * 1.9             # the two branches

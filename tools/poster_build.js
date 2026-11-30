@@ -434,11 +434,13 @@ const study2 = new Panel(4, "Study 2. Refusals are punished but stay", { rq: [1]
   .bullets([
     [{ b: "Refusals stay: " }, "32% of finished responses refuse, against the base model's 35% " +
     "(−4 points [−9, +1]). The loss seen with reward training (30% to 8%) does not appear."],
-    [{ b: "The doubt stays, and the model is now decided. " }, "On the same 48 base-model responses, the checkpoint " +
-    "gives a doubt phrase about the same probability on average (0.52 against 0.59, change " +
-    "\u22120.07\u00A0[\u22120.16,\u00A0+0.01]), but only 14% get a probability between 0.1 and 0.9 (base 74%)."],
-    [{ b: "The cost is length. " }, "The checkpoint's responses are 9 times longer, 83% repeat a passage (base " +
-    "18%), 13% are unfinished (base 1%), and it writes 31 doubt phrases per refusal (base 3.9)."],
+    [{ b: "Punishing the doubt did not lower it. " }, "On the same 48 base-model responses, the checkpoint gives a " +
+    "doubt phrase a probability of 0.52 on average, the base model 0.59 (change " +
+    "\u22120.07\u00A0[\u22120.16,\u00A0+0.01]). It is only more decided: 14% of doubt phrases get a probability " +
+    "between 0.1 and 0.9 (base 74%)."],
+    [{ b: "It writes more doubt phrases because it writes more. " }, "Its responses are 9 times longer and 83% " +
+    "repeat a passage (base 18%), so the same doubt returns: 31 doubt phrases per refusal against 3.9. 13% of its " +
+    "responses are unfinished (base 1%)."],
   ], 22, { name: "behavior finding" });
 
 const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", { rq: [2] })
