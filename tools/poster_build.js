@@ -317,10 +317,9 @@ const question = new Panel(1, "Background and research questions")
     "does it suppress? " }, "Post-training is known to charge a \"sharpening tax\" [2], where the first try gets " +
     "better while answers the model reached only on some tries are lost. The rare behaviors we test are following " +
     "a hidden rule (Study 1) and admitting that a problem is unanswerable (Study 2)."], 22)
-  .question(2, [{ b: "What do token selection, an answer key, a teacher, rewards and worked examples each add? " },
-    "Token selection is the choice of which tokens to punish. An answer key marks wrong responses, a teacher is a " +
-    "copy of the model told the hidden rule, rewards also push tokens up, and worked examples show the right " +
-    "answer. Each is one arm of Study 1 (panel 2)."], 22)
+  .question(2, [{ b: "What has to be added to punishment before the model learns something new? " }, "OPSA uses " +
+    "no outside information. Study 1 adds it back one piece at a time, from a right-or-wrong grade up to worked " +
+    "examples, to find the least help that teaches the rule (panel 2)."], 22)
   .fig("f0_mechanism.png", FIG.f0);
 
 // the three teacher arms share one "Uses" cell, which says what the teacher is
@@ -340,8 +339,8 @@ const armRows = [
 ];
 const methods = new Panel(2, "Methods. Seven training arms, one model")
   .text("Seven ways to train the same small language model, Qwen3-1.7B (the student), on Study 1's hidden-rule " +
-    "task. They answer RQ2, since each changes OPSA in one or two ways. All but SFT change the probability of " +
-    "tokens in the student's own responses.", 22,
+    "task. Each changes OPSA in one or two ways. All but SFT change the probability of tokens in the student's own " +
+    "responses.", 22,
     { name: "arms intro" })
   .table(armRows, [3.3, 5.6, INNER - 8.9], 22, "arms table", 0.08)
   .text([{ b: "Reading the numbers. " }, "The base model is Qwen3-1.7B before training. A percentage is a share of " +
@@ -410,11 +409,9 @@ const study1 = new Panel(3, "Study 1. Punishment alone never grew a rare correct
     { rq: 1, text: "Punishment alone taught nothing new. No arm but SFT moves the rare operators by more than " +
       "0.03. Here punishment only moved probability among answers the student already gives, and the rare rules " +
       "are almost never among them." },
-    { rq: 2, text: "Nothing short of the rule itself taught it. Selecting unlikely tokens aims the punishment at " +
-      "correct responses, an answer key only says what is wrong so the student commits to its most common guess, " +
-      "and a teacher passes on its confident style but not the rule it knows. Rewards reinforce what the student " +
-      "already writes. Only SFT, whose training text contains the rule, teaches it, and on rare rules the " +
-      "update's sign did not matter." },
+    { rq: 2, text: "Only the rule itself taught the rule. Token selection, an answer key, a teacher and rewards " +
+      "each changed how the student answers without teaching it a rare rule. SFT, whose training text contains " +
+      "the rule, is the only arm that learned one." },
   ], 22, { name: "study 1 findings" });
 
 // Study 2's same-text numbers and the count of the checkpoint's own responses:
