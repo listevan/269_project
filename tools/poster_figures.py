@@ -232,17 +232,27 @@ def fig_mechanism():
     toks = ["the", "a", "wait", "we", "I don't"]
     before = [0.55, 0.25, 0.08, 0.07, 0.05]
     pun, kept = 2, 0.02
-    scale = (1 - kept) / (1 - before[pun])
-    after = [kept if i == pun else p * scale for i, p in enumerate(before)]
+
+    # One punished token y: every logit moves by -c (1[k = y] - p_k), the gradient step on A log p(y) with A < 0.
+    # c is the step size that takes the punished token from 0.08 to 0.02.
+    def step(c):
+        q = [p * math.exp(-c * ((i == pun) - p)) for i, p in enumerate(before)]
+        return [v / sum(q) for v in q]
+    lo, hi = 0.0, 20.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if step(mid)[pun] > kept else (lo, mid)
+    after = step(lo)
     S = T["S"]
-    cw, gap, ph, vmax = 48 * S, 18 * S, 3.2 * T["ROW"], 0.66
+    cw, gap, ph, vmax = 48 * S, 18 * S, 2.8 * T["ROW"], 0.74
     left = 24 + tw("0.6", T["AS"]) + 10
     pw = 5 * (cw + gap)
     W = int(left + pw + 60 + pw + 24)
     s = SVG(W)
-    y0 = title(s, "Punishing one token hands its probability to the model's top choices",
-               "This schematic is not data. The punished token's probability is shared out, and the top choice "
-               "gains most.")
+    y0 = title(s, "Punishing one token hands its probability to the model's top choice",
+               "This schematic is not data. Only the token the model wrote, y = \"wait\", is punished. Each logit "
+               "moves by \u0394z(k) = \u03b7\u00b7A\u00b7(1[k = y] \u2212 p(k)) with A < 0, so \"wait\" falls and "
+               "the top choice gains.")
     head_y = y0 + T["FS"]
     base_y = head_y + 16 + ph
     for px, vals, head in ((left, before, "next-token distribution before the update"),
@@ -259,7 +269,7 @@ def fig_mechanism():
             s.text(x + cw / 2, base_y + T["AS"] * 1.3, t, size=T["AS"], fill=INK2, anchor="middle")
             if i in (pun, 0):
                 s.text(x + cw / 2, base_y - v / vmax * ph - 6, plain(v), size=T["AS"], fill=INK2, anchor="middle")
-    s.h = legend(s, left, base_y + T["AS"] * 3.2, [(BLUE, "untouched tokens"), (ORANGE, "the punished token")]) - T["AS"] * 0.9
+    s.h = legend(s, left, base_y + T["AS"] * 3.2, [(BLUE, "tokens the model did not write"), (ORANGE, "the token it wrote, which is punished")]) - T["AS"] * 0.9
     return s.save("f0_mechanism.svg")
 
 

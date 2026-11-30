@@ -15,7 +15,7 @@ import poster_figures as pf  # noqa: E402
 out = Path(sys.argv[1])
 surface = sys.argv[2] if len(sys.argv) > 2 else "#ffffff"
 # (figure, row pitch factor)
-for fig, row in ((pf.fig_mechanism, 1.0), (pf.fig_hidden_rule, 0.66), (pf.fig_premise, 1.25),
+for fig, row in ((pf.fig_mechanism, 1.5), (pf.fig_hidden_rule, 0.66), (pf.fig_premise, 1.25),
                  (pf.fig_sum_behavior, 1.0), (pf.fig_replay_method, 1.0), (pf.fig_replay, 1.0),
                  (pf.fig_passk_budget, 1.0)):
     pf.configure(scale=1.3, surface=surface, out=out, titles=False, row=row)
