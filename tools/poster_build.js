@@ -310,7 +310,8 @@ const question = new Panel(1, "Background and research questions")
   .text("Post-training, the fine-tuning of a pretrained language model, usually rewards the behaviors we want. " +
     "On-Policy Self-Adaptation (OPSA) [1] only punishes. The model answers questions and the least likely tokens in " +
     "its own responses, right or wrong, are pushed down, with no teacher, reward or answer key. Its authors report a " +
-    "rise from 13% to 49% on the AIME24 math benchmark for a 1.7B-parameter model.", 22, { name: "question intro" })
+    "rise from 13% to 49% on the AIME24 math benchmark for a 1.7B-parameter model, in responses that grow from about " +
+    "4,500 to 23,000 tokens.", 22, { name: "question intro" })
   .text("Punishing a token hands its probability to what the model already favors (below). That should reinforce " +
     "habits, not add new ones, so we ask two questions.", 22, { name: "question bridge" })
   .question(1, [{ b: "Can punishment alone make a rare correct answer more common, and which rare good behaviors " +
@@ -465,7 +466,8 @@ const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", {
     "59% of them (33% of all tokens), and the 40 we replayed do not decide the answer."],
     [{ b: "The checkpoint OPSA's authors trained is more accurate, in far longer responses. " }, "Its first try is " +
     "right 82% of the time on 100 MATH-500 problems (base model 68%), and its responses are 7 times longer. Cut off " +
-    "at the base model's 4,096-token limit it scores 34%, so length may be a major factor in the gain."],
+    "at the base model's 4,096-token limit it scores 34%, so length may be a major factor in the gain. The authors " +
+    "also say that longer reasoning appears to be a major source of the improvement [1]."],
   ], 22, { name: "study 3 findings" });
 
 // ---------------------------------------------------------------- the slide

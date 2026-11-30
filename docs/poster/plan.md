@@ -299,8 +299,10 @@ sentences per arm plus the mean response length.
 
 ## Length, and the talk
 
-The banner keeps its original sentence. The poster mentions length once, briefly and without a causal claim, in
-Study 3's last finding: the authors' checkpoint is more accurate in responses 7 times longer, and scores 34% when cut
+The banner keeps its original sentence. The poster mentions length in two places, without a causal claim. Panel 1
+gives the paper's own numbers beside its accuracy claim (responses grow from about 4,500 to 23,000 tokens). Study
+3's last finding ends with the paper's own hedged statement that longer reasoning appears to be a major source of
+the improvement, after our result: the authors' checkpoint is more accurate in responses 7 times longer, and scores 34% when cut
 off at the base model's 4,096-token limit, so length may be a major factor in the gain. The OPSA paper itself reports
 responses growing from about 4,500 to 23,000 tokens on AIME24 and calls longer, more reflective reasoning a major
 source of its improvement (Section 5.3.1), while arguing that length alone does not explain it.
