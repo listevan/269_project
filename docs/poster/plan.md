@@ -290,3 +290,9 @@ mechanism chart applies OPSA's selection to the base model's responses, with no 
 Sentences, not labels with lists. The poster text has no colon followed by a list or a gloss: definitions are written
 as sentences ("A refusal has a final answer box that says ..."), findings lead with a bold sentence that ends in a
 period, and the banner is two sentences.
+
+Full sentences. Running text, table cells that describe a result, limits and chart captions are complete sentences
+with a subject and a verb. Only labels stay as phrases: titles, axis and row labels, legends, and the Methods table's
+"Punishes" and "Uses" cells, which complete their column heading. Study 1 names its pre-training experiment (2,304
+base-model responses ranked by OPSA's punishment per token) beside the table, which is cut to one or two short
+sentences per arm plus the mean response length.

@@ -237,7 +237,7 @@ def fig_mechanism():
     W = int(left + pw + 60 + pw + 24)
     s = SVG(W)
     y0 = title(s, "Punishing one token hands its probability to the model's top choices",
-               "Schematic, not data. The punished token's probability is shared in proportion, so the top choice "
+               "This schematic is not data. The punished token's probability is shared out, and the top choice "
                "gains most.")
     head_y = y0 + T["FS"]
     base_y = head_y + 16 + ph
@@ -284,15 +284,15 @@ def fig_hidden_rule():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 1. Change in the share of correct answers after 60 training steps",
-               "One dot per training arm with its 95% interval. The number is the change, bold when the interval "
-               "excludes zero. Scored on number pairs not used in training.")
+               "Each dot is one training arm with its 95% interval. The number is the change, in bold when the "
+               "interval excludes zero. Scoring uses number pairs not seen in training.")
     a = T["AS"]
     labw = max(tw(l, T["FS"]) for _, l in ARMS) + 20
     numw = tw("+0.47", a) + 12                     # the number column beside each plot
     gap = 22
     pw = (W - 48 - labw - 3 * numw - 2 * gap) / 3
     top = y0 + T["FS"] * 2.7
-    pitch = T["ROW"] * 0.85
+    pitch = T["ROW"] * 1.0
     rows_h = len(ARMS) * pitch
     ys = row_labels(s, 24, [l for _, l in ARMS], top, pitch)
     fmt = lambda v: "0.00" if abs(v) < 0.005 else f"{v:+.2f}".replace("-", "\u2212")
@@ -342,7 +342,7 @@ def fig_premise():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, mechanism. The parts of a refusal OPSA would punish",
-               "Before any training. The base model answers the 284 unanswerable problems, and we mark the tokens "
+               "Before any training, the base model answers the 284 unanswerable problems and we mark the tokens "
                "OPSA would punish at its first step (the least likely 20%). Lines are 95% intervals.")
     labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
     px = 24 + labw
@@ -375,7 +375,7 @@ def fig_sum_behavior():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, behavior. Finished responses refuse as often after OPSA training",
-               "After training. The checkpoint OPSA's authors released, against the base model, on the same 284 "
+               "After training, the authors' checkpoint is compared with the base model on the same 284 "
                "problems.")
     y0 = legend(s, 24, y0, [(BLUE_LIGHT, "base model (2 seeds \u00d7 8 samples, limit 4,096 tokens)"),
                             (BLUE, "OPSA checkpoint (1 sample, limit 16,384 tokens)")], maxx=W - 24) + 6
@@ -522,7 +522,7 @@ def fig_replay():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 3. Usefulness U of the tokens each selection would punish",
-               "64 tokens per selection. Lines are 95% intervals. The teacher here is Qwen3-4B.")
+               "Each selection has 64 tokens. Lines are 95% intervals. The teacher here is Qwen3-4B.")
     labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
     px = 24 + labw
     pw = W - px - tw("+0.07", T["AS"]) - 60
@@ -558,8 +558,8 @@ def fig_replay_method():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 3. How replay scores one token",
-               "Example numbers. Swap tokens are sampled from the base model's next-token probabilities, original "
-               "removed.")
+               "The numbers are examples. A swap token is sampled from the base model's probabilities without the "
+               "original.")
     fs, a = T["FS"], T["AS"]
     bh = fs * 2.3
     y1, y2 = y0 + 6, y0 + 6 + bh + fs * 1.9             # the two branches

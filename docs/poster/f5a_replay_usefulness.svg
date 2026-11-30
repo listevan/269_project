@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="227" viewBox="0 0 1000 227" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1000" height="227" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 3. Usefulness U of the tokens each selection would punish</text>
-<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">64 tokens per selection. Lines are 95% intervals. The teacher here is Qwen3-4B.</text>
+<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Each selection has 64 tokens. Lines are 95% intervals. The teacher here is Qwen3-4B.</text>
 <line x1="269.6" y1="70.0" x2="269.6" y2="181.5" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
 <text x="269.6" y="197.1" font-size="12" fill="#52514e" text-anchor="middle">−0.2</text>
 <line x1="429.0" y1="70.0" x2="429.0" y2="181.5" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
