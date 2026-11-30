@@ -309,7 +309,7 @@ const GRAY = { color: C.text2 };
 const question = new Panel(1, "Background and research questions")
   .text("Post-training, the fine-tuning of a pretrained language model, usually rewards the behaviors we want. " +
     "On-Policy Self-Adaptation (OPSA) [1] only punishes. The model answers questions and the least likely tokens in " +
-    "its own responses are pushed down, with no teacher, reward or answer key. Its authors report a rise from 13% " +
+    "its own responses, right or wrong, are pushed down, with no teacher, reward or answer key. Its authors report a rise from 13% " +
     "to 49% on the AIME24 math benchmark for a 1.7B-parameter model.", 22, { name: "question intro" })
   .text("Punishing a token hands its probability to what the model already favors (below). That should reinforce " +
     "habits, not add new ones, so we ask two questions.", 22, { name: "question bridge" })
