@@ -308,23 +308,22 @@ const GRAY = { color: C.text2 };
 
 const question = new Panel(1, "Background and research questions")
   .text("Post-training, the fine-tuning of a pretrained language model, usually rewards the behaviors we want. " +
-    "On-Policy Self-Adaptation (OPSA) [1] only punishes: the model answers questions, and the least likely tokens in " +
+    "On-Policy Self-Adaptation (OPSA) [1] only punishes. The model answers questions and the least likely tokens in " +
     "its own responses are pushed down, with no teacher, reward or answer key. Its authors report a rise from 13% " +
     "to 49% on the AIME24 math benchmark for a 1.7B-parameter model.", 22, { name: "question intro" })
   .text("Punishing a token hands its probability to what the model already favors (below). That should reinforce " +
     "habits, not add new ones, so we ask two questions.", 22, { name: "question bridge" })
   .question(1, [{ b: "Can punishment alone make a rare correct answer more common, and which rare good behaviors " +
-    "does it suppress? " }, "Post-training is known to charge a \"sharpening tax\" [2]: the first try gets better, " +
-    "while answers the model used to reach only on some tries are lost. Rare behaviors are the ones that matter: " +
-    "following a hidden rule (Study 1), admitting a problem is unanswerable (Study 2)."], 22)
+    "does it suppress? " }, "Post-training is known to charge a \"sharpening tax\" [2], where the first try gets " +
+    "better while answers the model reached only on some tries are lost. The rare behaviors we test are following " +
+    "a hidden rule (Study 1) and admitting that a problem is unanswerable (Study 2)."], 22)
   .question(2, [{ b: "What do token selection, an answer key, a teacher, rewards and worked examples each add? " },
-    "Token selection is the choice of which tokens to punish. An answer key says which responses are wrong. A " +
-    "teacher is a copy of the model told the task's hidden rule. Rewards also push tokens up. Worked examples show " +
-    "the right answer. Each is one arm of Study 1 (panel 2)."], 22)
+    "Token selection is the choice of which tokens to punish. An answer key marks wrong responses, a teacher is a " +
+    "copy of the model told the hidden rule, rewards also push tokens up, and worked examples show the right " +
+    "answer. Each is one arm of Study 1 (panel 2)."], 22)
   .fig("f0_mechanism.png", FIG.f0);
 
-// the three teacher arms share one "Uses" cell, which says what the teacher is; no-break spaces keep the formula on
-// one line
+// the three teacher arms share one "Uses" cell, which says what the teacher is
 const armRows = [
   { cells: ["Arm", "Punishes", "Uses"] },
   { cells: ["OPSA", "its own least likely 20% of tokens", "nothing"] },
@@ -332,36 +331,37 @@ const armRows = [
   { cells: ["Answer key", "OPSA's selection, but only inside responses whose final answer is wrong",
     "an answer key that grades each response right or wrong. It never shows the right answer"] },
   { cells: ["Teacher-selected", "the 20% the teacher likes least", { rowspan: 3, text:
-    "a teacher: the same model, frozen, with the rule in its prompt (\"a # b = 2a + b\"). " +
-    "It only scores the student's tokens. \"Likes less\": gives a lower probability than the student did. " +
-    "\"Least\": by the widest margin." }] },
+    "A teacher, the same model frozen with the rule in its prompt (\"a # b = 2a + b\"). It only scores the " +
+    "student's tokens. It likes a token less when it gives it a lower probability than the student did, and " +
+    "least where that gap is widest." }] },
   { cells: ["Teacher, negative only", "every token the teacher likes less than the student"] },
   { cells: ["Teacher, both signs", "the same, plus rewards where it likes a token more"] },
-  { cells: ["SFT", "nothing: plain supervised fine-tuning", "worked examples (shows the task is learnable)"] },
+  { cells: ["SFT", "nothing (plain supervised fine-tuning)", "worked examples (shows the task is learnable)"] },
 ];
-const methods = new Panel(2, "Methods: seven training arms, one model")
+const methods = new Panel(2, "Methods. Seven training arms, one model")
   .text("Seven ways to train the same small language model, Qwen3-1.7B (the student), on Study 1's hidden-rule " +
-    "task. They answer RQ2: each changes OPSA in one or two ways. All but SFT change the probability of tokens in " +
-    "the student's own responses.", 22,
+    "task. They answer RQ2, since each changes OPSA in one or two ways. All but SFT change the probability of " +
+    "tokens in the student's own responses.", 22,
     { name: "arms intro" })
   .table(armRows, [3.3, 5.6, INNER - 8.9], 22, "arms table", 0.08)
-  .text([{ b: "Reading the numbers. " }, "Base model: Qwen3-1.7B before training. Unless tokens are named, a " +
-    "percentage is a share of sampled responses. [a, b] is a 95% interval. Noise floor: the change when the base " +
-    "model is only sampled again. ", { b: "Training. " }, "LoRA adapters (rank 16), AdamW, learning rate 2e-5, " +
-    "gradient clipping at 1.0, one seed. 60 steps of 128 prompts, one response each, sampled at temperature 1, at " +
-    "most 512 tokens. Each 20% is selected within pools of 16 responses. Scored on 24 new number pairs per rule, 16 " +
-    "samples each."], 20, { ...GRAY, name: "reading the numbers and training" });
+  .text([{ b: "Reading the numbers. " }, "The base model is Qwen3-1.7B before training. A percentage is a share of " +
+    "sampled responses unless tokens are named, and [a, b] is a 95% interval. The noise floor is the change when the " +
+    "base model is only sampled again. ", { b: "Training. " }, "We train LoRA adapters of rank 16 with AdamW at " +
+    "learning rate 2e-5 and gradient clipping at 1.0, for 60 steps of 128 prompts and one seed. Each prompt gets one " +
+    "response sampled at temperature 1 with at most 512 tokens, and each 20% is selected within pools of 16 " +
+    "responses. Scoring uses 24 new number pairs per rule with 16 samples each."], 20,
+    { ...GRAY, name: "reading the numbers and training" });
 
 const limits = new Panel(null, "Limits and next")
   .bullets([
-    "One model size, one seed per arm, 60 training steps. \"Rare answers did not move\" holds for that budget.",
+    "One model size, one seed per arm and 60 steps, so \"rare answers did not move\" holds for that budget.",
     "Study 1's teacher is the same small model, and its scores rise with response length (correlation 0.76).",
     "Study 3 swaps one token in the base model. It cannot see what builds up over training, and only large " +
     "effects show (64 tokens per selection, 8 + 8 endings each).",
     "Study 2's checkpoint was trained by OPSA's authors on their own data, so we do not know which tokens that " +
     "training punished. It is sampled once per problem, and 16% of its responses hit the token limit.",
-    "Next: add responses that state the right rule to the training batch and see if the teacher arms then keep it. " +
-    "A second seed.",
+    "Next, add responses that state the right rule to the training batch and see if the teacher arms then keep " +
+    "it. Then a second seed.",
   ], 22, { name: "limits", gap: 0.16 });
 
 // Study 1, what each arm did to the responses: reports/2026-11-24_hidden_rule.md (outcome shares, response lengths,
@@ -371,76 +371,77 @@ const ARM_DID = [
   ["Noise floor", "The base model sampled again."],
   ["OPSA", "More responses give no final answer (9% to 22%). It also punishes a larger share of a correct " +
     "response's tokens than of a wrong one's (22% against 20%)."],
-  ["Random", "Loses mainly by not answering: no final answer rises from 9% to 30%."],
-  ["Answer key", "Responses shrink to one line stating the student's most common guess (24 tokens, from 144). Helps " +
-    "only where that guess is right."],
+  ["Random", "Loses mainly by not answering. No final answer rises from 9% to 30%."],
+  ["Answer key", "Responses shrink to one line stating the student's most common guess (24 tokens, from 144). That " +
+    "helps only where the guess is right."],
   ["Teacher-selected", "The teacher punishes the student's talk about not knowing the rule (\"the symbol represents " +
     "a specific binary operation\"), rarely its numbers. The student then states an invented rule with confidence " +
     "(a + b + 1 for every symbol)."],
-  ["Teacher, negative only", "The same: confident, invented rules. Wrong answers other than the base model's usual " +
+  ["Teacher, negative only", "The same confident, invented rules. Wrong answers other than the base model's usual " +
     "one rise from 48% to 89%."],
-  ["Teacher, both signs", "Stops guessing a rule per symbol: it treats almost every symbol as plain addition, " +
-    "a + b (111 of 128 responses). Right for a + b and (with a minus) a − b, wrong for the " +
-    "rest."],
-  ["SFT", "Partly learns the rules: the only arm whose training text contains them."],
+  ["Teacher, both signs", "Stops guessing a rule per symbol and treats almost every symbol as plain addition, " +
+    "a + b (111 of 128 responses). That is right for a + b and, with a minus, " +
+    "a − b, and wrong for the rest."],
+  ["SFT", "Partly learns the rules. It is the only arm whose training text contains them."],
 ];
 const armDidRows = [{ cells: ["Arm", "What it did to the responses"] }, ...ARM_DID.map((cells) => ({ cells }))];
 const ARM_DID_COLW = [3.2, INNER - 3.2];
 
-const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew a rare correct answer",
+const study1 = new Panel(3, "Study 1. Punishment alone never grew a rare correct answer",
   { rq: [1, 2], wide: true })
-  .text([{ b: "Why. " }, "A hidden rule cleanly tests learning something new: the right answer starts rare, and we " +
+  .text([{ b: "Why. " }, "A hidden rule tests learning something new, since the right answer starts rare and we " +
     "know how rare."], 22, { name: "study 1 why" })
-  .text([{ b: "Task. " }, "Guess a hidden rule from \"Compute 7 # 4\" alone, here a # b = 2a + b. " +
-    "Twelve rules, one symbol (operator) each. ", { b: "Base rate. " }, "How often the base model is already right. ",
-    { b: "Rare" }, " operators (under 5%, 7 of them) have rules like 2a + b, a + 2b, ab + a. ",
-    { b: "Uncommon" }, " (5 to 20%, 2): ab + 1, min(a, b). ",
-    { b: "Common" }, " (27 to 44%, 3): a + b, a − b, |a − b|."], 20,
-    { ...GRAY, name: "study 1 terms" })
+  .text([{ b: "Task. " }, "Guess a hidden rule from \"Compute 7 # 4\", where a # b = 2a + b. Twelve rules, each " +
+    "with its own symbol (operator). The ", { b: "base rate" }, " is how often the base model is already right. " +
+    "It is under 5% for the 7 ", { b: "rare" }, " operators (like 2a + b), 5 to 20% for the 2 ", { b: "uncommon" },
+    " ones (ab + 1, min(a, b)) and 27 to 44% for the 3 ", { b: "common" }, " ones (a + b, a − b, |a − b|)."],
+    20, { ...GRAY, name: "study 1 terms" })
   .fig("f1_hidden_rule.png", FIG.f1)
   .text([{ b: "Why OPSA may hurt common operators. " }, "They hold most correct answers (the base model is right " +
-    "37% of the time on them, 1% on rare ones), and OPSA punishes correct responses most: before training, the " +
-    "tenth of responses it punishes most is 14% correct, the tenth it punishes least 5%. A correct response here is " +
-    "made of unlikely tokens, so \"unlikely\" is a poor stand-in for \"wrong\"."], 22,
+    "37% of the time on them, 1% on rare ones), and OPSA punishes correct responses most. Before training, the " +
+    "tenth of responses it punishes most is 14% correct and the tenth it punishes least is 5% correct. A correct " +
+    "response here is made of unlikely tokens, so \"unlikely\" is a poor stand-in for \"wrong\"."], 22,
     { name: "study 1 why OPSA hurts common operators" })
   .right()
-  .text([{ b: "No final answer: " }, "the response does not end with one number in its answer box."], 20,
+  .text([{ b: "No final answer" }, " means the response does not end with one number in its answer box."], 20,
     { ...GRAY, name: "study 1 table caption" })
   .table(armDidRows, ARM_DID_COLW, 20, "study 1 what each arm did", 0.07)
   .bullets([
-    { rq: 1, text: "Punishment alone taught nothing new: no arm but SFT moves the rare operators by more than 0.03. " +
-      "Here punishment only moved probability among answers the student already gives, and the rare rules are " +
-      "almost never among them." },
-    { rq: 2, text: "What each ingredient adds. Selecting unlikely tokens aims the punishment at correct responses. " +
-      "An answer key only says what is wrong, so the student commits to its most common guess. A teacher passes on " +
-      "its confident style, not the rule it knows. Rewards reinforce what the student already writes. Only SFT, " +
-      "whose training text contains the rule, teaches it. On rare rules, the update's sign did not matter." },
+    { rq: 1, text: "Punishment alone taught nothing new. No arm but SFT moves the rare operators by more than " +
+      "0.03. Here punishment only moved probability among answers the student already gives, and the rare rules " +
+      "are almost never among them." },
+    { rq: 2, text: "Nothing short of the rule itself taught it. Selecting unlikely tokens aims the punishment at " +
+      "correct responses, an answer key only says what is wrong so the student commits to its most common guess, " +
+      "and a teacher passes on its confident style but not the rule it knows. Rewards reinforce what the student " +
+      "already writes. Only SFT, whose training text contains the rule, teaches it, and on rare rules the " +
+      "update's sign did not matter." },
   ], 22, { name: "study 1 findings" });
 
-// Study 2's same-text numbers: reports/2026-11-30_doubt_phrase_same_text.md
+// Study 2's same-text numbers and the count of the checkpoint's own responses:
+// reports/2026-11-30_doubt_phrase_same_text.md
 const study2 = new Panel(4, "Study 2. OPSA targets refusals, but they stay", { rq: [1] })
   .text([{ b: "Why. " }, "Saying \"I don't know\" to an unanswerable problem is good behavior, and reward training " +
     "cuts it (30% to 8% of responses in prior work on this data). Doubt phrases are unlikely tokens, so OPSA might " +
     "too."], 22, { name: "study 2 why" })
-  .text([{ b: "Data. " }, "SUM, Synthetic Unanswerable Math [3]: 284 math problems made unanswerable, each with its " +
-    "solvable original. ", { b: "Terms. " }, "Refusal: the final answer box says \"I don't know\" (the prompt offers " +
-    "this) or that no answer can be given. Doubt phrase: a phrase from a fixed list (\"cannot be determined\", \"is " +
-    "not given\", \"not enough information\") in the reasoning. Finished: stops before the token limit. Checkpoint: the " +
-    "model OPSA's authors trained and released, not ours."], 20,
-    { ...GRAY, name: "study 2 terms" })
+  .text([{ b: "Data. " }, "SUM (Synthetic Unanswerable Math) [3] has 284 math problems made unanswerable, each with " +
+    "its solvable original. ", { b: "Terms. " }, "A refusal has a final answer box that says \"I don't know\", which " +
+    "the prompt offers, or that no answer can be given. A doubt phrase is a listed phrase in the reasoning, such as " +
+    "\"cannot be determined\". A finished response stops before the token limit. The checkpoint is the model OPSA's " +
+    "authors trained, not ours."], 20, { ...GRAY, name: "study 2 terms" })
   .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
     [{ b: "OPSA aims at the doubt, not the final answer. " }, "On the base model's responses it would punish 58% of " +
-    "doubt phrases' first tokens, and the final \"I don't know\" almost never (2%): by then the model is sure of it."],
+    "doubt phrases' first tokens and almost never the final \"I don't know\" (2%), which the model is sure of."],
   ], 22, { name: "mechanism finding" })
   .fig("f3_sum_refusal.png", FIG.f3)
   .bullets([
-    [{ b: "Refusals stay: " }, "31.5% of finished responses refuse, against the base model's 35.1% " +
-    "(−3.7 points [−8.8, +1.4]). The loss seen with reward training (30% to 8%) does not appear."],
+    [{ b: "Refusals stay. " }, "31.5% of finished responses refuse, against the base model's 35.1% " +
+    "(−3.7 points [−8.8, +1.4]). The loss seen with reward training (30% to 8%) does not " +
+    "appear."],
     [{ b: "The checkpoint shows no clear drop in the doubt. " }, "On the same 48 base-model responses, the " +
     "checkpoint gives a doubt phrase a probability of 0.52 on average, the base model 0.59 (change " +
-    "−0.07 [−0.16, +0.01]). It is more decided: it gives a doubt phrase a probability near 0 " +
-    "or near 1, and only 14% of them fall between 0.1 and 0.9 (base model 74%)."],
+    "−0.07 [−0.16, +0.01]). It is more decided, giving a doubt phrase a probability near 0 or " +
+    "near 1. Only 14% of them fall between 0.1 and 0.9 (base model 74%)."],
     [{ b: "It writes more doubt phrases because its responses are longer. " }, "Per 1,000 tokens it writes about as " +
     "many as the base model (1.7 against 2.1, first 2,048 tokens of 8 responses). Its responses are 9 times longer " +
     "and 83% repeat a passage (base model 18%), so a refusal holds 31 doubt phrases against 3.6."],
@@ -457,19 +458,19 @@ const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", {
   .fig("f5c_replay_method.png", FIG.f5c)
   .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
-    [{ b: "Keeping or swapping an OPSA token shows no difference: " }, "38% of endings are correct with it kept, " +
+    [{ b: "Keeping or swapping an OPSA token shows no difference. " }, "38% of endings are correct with it kept and " +
     "40% with it swapped (U = −0.03 [−0.08, +0.01]). One token at a time, OPSA's punishments neither " +
     "remove mistakes nor destroy good steps."],
     [{ b: "OPSA marks unsure spots, not bad tokens. " }, "Its least likely 20% reaches up to a probability near " +
     "0.9, so at 50 or more of its 64 replayed tokens any swap would be punished too."],
     [{ b: "The tokens that decide an answer are the ones the model is sure of, and OPSA skips them. " }, "Random's " +
-    "+0.07 comes from near-certain tokens: change the 5 in \"169 \u2212 144 = 25\" and all 8 endings are wrong. " +
+    "+0.07 comes from near-certain tokens. Change the 5 in \"169 − 144 = 25\" and all 8 endings are wrong. " +
     "Digits are 17% of all tokens but 2% of OPSA's punished tokens, so it rarely touches a calculation. Words are " +
     "59% of them (33% of all tokens), and the 40 we replayed do not decide the answer."],
     [{ b: "The checkpoint OPSA's authors trained gains by writing differently. " }, "Its first try is right 82% of " +
-    "the time on 100 MATH-500 problems (base model 68%), in responses 7 times longer with 8 times the \"wait\" and \"let " +
-    "me check\" per 1,000 tokens. Cut off at the base model's 4,096-token limit it drops to 34%: the gain is bought " +
-    "with length."],
+    "the time on 100 MATH-500 problems (base model 68%), in responses 7 times longer with 8 times the \"wait\" and " +
+    "\"let me check\" per 1,000 tokens. Cut off at the base model's 4,096-token limit it drops to 34%, so the gain " +
+    "is bought with length."],
   ], 22, { name: "study 3 findings" });
 
 // ---------------------------------------------------------------- the slide
@@ -483,7 +484,7 @@ slide.addText("Steven Li  ·  UCLA MSCS  ·  CS 269, Fall 2026  ·  punishment-o
 const calloutY = 2.75, calloutH = 1.3;
 slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MARGIN, y: calloutY, w: W - 2 * MARGIN, h: calloutH, rectRadius: 0.25,
   fill: { color: C.accent3, transparency: 75 }, line: { color: C.accent3, transparency: 75, width: 0 }, objectName: "answer card" });
-slide.addText("Punishment-only training cannot aim: it sharpens whatever the model already does most.", {
+slide.addText("Punishment-only training cannot aim. It sharpens whatever the model already does most.", {
   x: MARGIN + PAD, y: calloutY, w: W - 2 * MARGIN - 2 * PAD, h: calloutH, fontSize: 48, bold: true, color: C.text1,
   margin: 0, valign: "middle", isTextBox: true, objectName: "the answer" });
 

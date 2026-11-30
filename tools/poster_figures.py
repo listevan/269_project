@@ -511,9 +511,9 @@ def fig_passk_groups():
 
 # ---------------------------------------------------------------- f5: study 3, token replay
 
-RULES = [("OPSA: lowest 20% log-prob", "OPSA: its least likely 20%"),
+RULES = [("OPSA: lowest 20% log-prob", "OPSA, its least likely 20%"),
          ("Random 20%", "random 20%"),
-         ("Teacher-negative 20%", "teacher: 20% it likes least"),
+         ("Teacher-negative 20%", "teacher, the 20% it likes least"),
          ("NSR: failed responses", "every token of a wrong response")]
 
 
@@ -578,10 +578,10 @@ def fig_replay_method():
         s.text(450 + 126, mid(y), label, anchor="middle")
         _arrow(s, 706, y + bh / 2, 740, y + bh / 2)
     # 3. grade the endings
-    s.text(748, mid(y1), "finish 8 times: 6 correct")
-    s.text(748, mid(y2), "finish 8 times: 4 correct")
+    s.text(748, mid(y1), "finish 8 times, 6 correct")
+    s.text(748, mid(y2), "finish 8 times, 4 correct")
     yu = y2 + bh + fs * 1.9
-    s.text(450, yu, "U = 6/8 \u2212 4/8 = +0.25: this token helps, so punishing it would hurt", weight=600)
+    s.text(450, yu, "U = 6/8 \u2212 4/8 = +0.25. This token helps, so punishing it would hurt.", weight=600)
     s.h = yu + a * 0.9
     return s.save("f5c_replay_method.svg")
 

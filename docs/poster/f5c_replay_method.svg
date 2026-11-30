@@ -19,7 +19,7 @@
 <text x="576.0" y="150.1" font-size="13" fill="#0b0b0b" text-anchor="middle">swap it for another token</text>
 <line x1="706.0" y1="145.5" x2="736.0" y2="145.5" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
 <path d="M740.0,145.5 L731.0,149.9 L731.0,141.2 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="748.0" y="95.5" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times: 6 correct</text>
-<text x="748.0" y="150.1" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times: 4 correct</text>
-<text x="450.0" y="185.2" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">U = 6/8 − 4/8 = +0.25: this token helps, so punishing it would hurt</text>
+<text x="748.0" y="95.5" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times, 6 correct</text>
+<text x="748.0" y="150.1" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times, 4 correct</text>
+<text x="450.0" y="185.2" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">U = 6/8 − 4/8 = +0.25. This token helps, so punishing it would hurt.</text>
 </svg>

@@ -286,3 +286,7 @@ The poster notes it only where the model is not ours. Study 2's behavior chart a
 last finding, use the checkpoint OPSA's authors trained on their own data and released, so which tokens that training
 punished is not known. Everything else uses the base model or the seven arms we trained (Study 1). Study 2's
 mechanism chart applies OPSA's selection to the base model's responses, with no training.
+
+Sentences, not labels with lists. The poster text has no colon followed by a list or a gloss: definitions are written
+as sentences ("A refusal has a final answer box that says ..."), findings lead with a bold sentence that ends in a
+period, and the banner is two sentences.
