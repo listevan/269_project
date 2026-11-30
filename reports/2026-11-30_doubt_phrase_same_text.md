@@ -85,22 +85,26 @@ git.
 # Addendum: doubt phrases in the checkpoint's own responses
 
 The same-text check says what the checkpoint would write on the base model's text. This addendum counts what it
-does write. `tools/doubt_own_responses.py generate` samples the checkpoint's own responses to the first problems of
-the same 48 (one each, T = 1.0, at most 2,048 new tokens, CPU), and `count` finds the doubt phrases with the same
-pattern. A doubt phrase is a repeat when the 12 tokens ending at its first token already occurred earlier in the
-response. The base model's numbers come from the 48 responses of the same-text check (cap 1,024).
+does write. `tools/doubt_own_responses.py generate` samples the checkpoint's own responses to the first 16 problems
+of the same 48 (one each, T = 1.0, at most 2,048 new tokens, CPU, 70 minutes), and `count` finds the doubt phrases
+with the same pattern. A doubt phrase is a repeat when the 12 tokens ending at its first token already occurred
+earlier in the response. The base model's responses are those of the same-text check (cap 1,024).
 
-| own responses | responses | tokens | doubt phrases | per 1,000 tokens | repeats |
-|---|---|---|---|---|---|
-| base model | 48 | 33,307 | 70 | 2.10 | 1 |
-| checkpoint, first 8 problems | 8 | 16,384 | 28 | 1.71 | 0 |
-| checkpoint, tokens 0 to 1,024 | 8 | 8,192 | 16 | 1.95 | 0 |
-| checkpoint, tokens 1,024 to 2,048 | 8 | 8,192 | 12 | 1.46 | 0 |
+| own responses | responses | tokens | doubt phrases | per 1,000 tokens | with a doubt phrase | repeats |
+|---|---|---|---|---|---|---|
+| base model, all 48 problems | 48 | 33,307 | 70 | 2.10 | 19 | 1 |
+| base model, the same 16 problems | 16 | 12,080 | 20 | 1.66 | 5 | |
+| checkpoint, 16 problems | 16 | 29,791 | 79 | 2.65 | 11 | 0 |
+| checkpoint, tokens 0 to 1,024 | 16 | 15,455 | 52 | 3.36 | | 0 |
+| checkpoint, tokens 1,024 to 2,048 | 16 | 14,336 | 27 | 1.88 | | 0 |
 
-At the start of its responses the checkpoint writes doubt phrases at about the base model's rate per token, and
-none of the 28 is an exact repeat. So the larger count per response (31 per refusal against 3.6 in the premise
-audit's 4,096-token run) goes with length, at least over the first 2,048 tokens.
+On the same 16 problems the checkpoint writes 2.65 doubt phrases per 1,000 tokens against the base model's 1.66. The
+difference is +1.00 [-0.73, +2.69] (bootstrap over problems), a ratio of 1.6 [0.7, 5.3], so a higher rate per token
+is possible and not shown. None of the checkpoint's 79 doubt phrases is an exact repeat. The premise audit counted
+31 doubt phrases per refusal against 3.6, a ratio of 8.6, in responses about nine times longer. A rate per token
+between 1 and 1.6 times the base model's leaves length as the main reason for the larger count.
 
-Limits of this count: 8 responses, all cut at 2,048 tokens while the checkpoint's mean response is about 8,000, so
-loops that start later are not seen; the repeat test is strict (an exact 12-token match); and the audit's 31 is
-counted on finished refusals, which this count cannot identify because none of the 8 responses finished.
+Limits of this count: 16 responses, 14 of them cut at 2,048 tokens while the checkpoint's mean response is about
+8,000, so loops that start later are not seen; the repeat test is strict (an exact 12-token match); the base model's
+responses were cut at 1,024 tokens; and the audit's 31 is counted on finished refusals, which this count cannot
+identify.

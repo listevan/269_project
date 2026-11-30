@@ -439,9 +439,9 @@ const study2 = new Panel(4, "Study 2. OPSA targets refusals, but they stay", { r
     "checkpoint gives a doubt phrase a probability of 0.52 on average, the base model 0.59 (change " +
     "−0.07 [−0.16, +0.01]). It is more decided, giving a doubt phrase a probability near 0 or " +
     "near 1. Only 14% of them fall between 0.1 and 0.9 (base model 74%)."],
-    [{ b: "It writes more doubt phrases because its responses are longer. " }, "Per 1,000 tokens it writes about as " +
-    "many as the base model (1.7 against 2.1, first 2,048 tokens of 8 responses). Its responses are 9 times longer " +
-    "and 83% repeat a passage (base model 18%), so a refusal holds 31 doubt phrases against 3.6."],
+    [{ b: "It writes more doubt phrases mainly because its responses are longer. " }, "Per 1,000 tokens it writes " +
+    "2.7 against the base model's 1.7 on the same 16 problems (+1.0 [−0.7, +2.7]), with no exact " +
+    "repeats. Its responses are 9 times longer, so a refusal holds 31 doubt phrases against 3.6."],
   ], 22, { name: "behavior finding" });
 
 const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", { rq: [2] })
