@@ -335,7 +335,7 @@ const armRows = [
     "student's tokens. It likes a token less when it gives it a lower probability than the student did, and " +
     "least where that gap is widest." }] },
   { cells: ["Teacher, negative only", "every token the teacher likes less than the student"] },
-  { cells: ["Teacher, both signs", "the same, plus rewards where it likes a token more"] },
+  { cells: ["Teacher, both signs", "the same, plus rewards where it likes a token more (on-policy self-distillation)"] },
   { cells: ["SFT", "nothing (plain supervised fine-tuning)", "worked examples, which show the task can be learned"] },
 ];
 const methods = new Panel(2, "Methods. Seven training arms, one model")

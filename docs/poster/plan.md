@@ -79,7 +79,7 @@ Figure: `f0_mechanism.svg` (schematic, labelled as such).
 | Answer key (NSR-style) | the least likely tokens of responses whose final answer is wrong; same number and penalty as OPSA | the answer key: every response is graded, and correct ones are left alone |
 | Teacher-selected | the 20% the informed teacher likes least, OPSA's penalty | the teacher |
 | Teacher, negative only | every token the teacher likes less than the student | the teacher |
-| Teacher, both signs | on-policy distillation: rewards and penalties | the teacher; shows what positive feedback adds |
+| Teacher, both signs | on-policy self-distillation (OPSD): rewards and penalties | the teacher; shows what positive feedback adds |
 | SFT | (positive only) worked demonstrations | demonstrations; shows the task is learnable |
 
 The three teacher arms share one "Uses" cell that says what the teacher is: the same Qwen3-1.7B, frozen, with
