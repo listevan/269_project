@@ -336,15 +336,15 @@ def fig_premise():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, mechanism. Which parts of a refusal does OPSA punish?",
-               "How often each kind of token falls in OPSA's punished set (its least likely 20%), in the base "
-               "model's responses to the 284 unanswerable problems. No training is involved. Lines are 95% intervals.")
+               "Before any training. The base model answers the 284 unanswerable problems, and we mark the tokens "
+               "OPSA would punish at its first step (the least likely 20%). Lines are 95% intervals.")
     labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
     px = 24 + labw
     pw = W - px - tw("0.66", T["AS"]) - 40
-    pitch = T["ROW"] * 0.72
+    pitch = T["ROW"] * 0.66
     rows_h = len(PREMISE_ROWS) * pitch
     ax = Axes(s, px, y0, pw, rows_h, 0, 0.75)
-    s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of these tokens OPSA would punish") + 8
+    s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of these tokens that are marked") + 8
     ys = row_labels(s, 24, [l for _, l in PREMISE_ROWS], y0, pitch)
     for (key, _), y in zip(PREMISE_ROWS, ys):
         if key is None:                               # OPSA takes 20% of all tokens, by its own rule
@@ -369,14 +369,15 @@ def fig_sum_behavior():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, behavior. Did OPSA training remove refusals? Not in finished responses.",
-               "The checkpoint OPSA's authors trained and released, against the base model, on the same 284 problems.")
+               "After training. The final checkpoint OPSA's authors released, against the base model, on the same 284 "
+               "problems.")
     y0 = legend(s, 24, y0, [(BLUE_LIGHT, "base model (2 seeds \u00d7 8 samples, limit 4,096 tokens)"),
                             (BLUE, "OPSA checkpoint (1 sample, limit 16,384 tokens)")], maxx=W - 24) + 6
     labw = max(tw(l, T["FS"]) for *_, l in SUM_ROWS) + 24
     dw = tw("OPSA minus base, 95% interval", T["AS"]) + 16
     px = 24 + labw
     pw = W - px - dw - 40
-    pitch = T["ROW"] * 0.7
+    pitch = T["ROW"] * 0.64
     rows_h = len(SUM_ROWS) * pitch
     ax = Axes(s, px, y0 + T["AS"] * 1.6, pw, rows_h, 0, 0.9)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6, 0.8], fmt=plain, label="share of responses") + 8

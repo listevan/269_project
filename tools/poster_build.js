@@ -422,9 +422,10 @@ const study2 = new Panel(4, "Study 2. OPSA targets refusals, but they stay", { r
     "cuts it (30% to 8% of responses in prior work on this data). Doubt phrases are unlikely tokens, so OPSA might " +
     "too."], 22, { name: "study 2 why" })
   .text([{ b: "Data. " }, "SUM, Synthetic Unanswerable Math [3]: 284 math problems made unanswerable, each with its " +
-    "solvable original. ", { b: "Terms. " }, "Refusal: a response whose final answer is \"I don't know\". Doubt " +
-    "phrase: words in the reasoning saying the problem cannot be solved. Finished: gives a final answer. " +
-    "Checkpoint: a model we did not train. OPSA's authors trained it on their own data and released it."], 20,
+    "solvable original. ", { b: "Terms. " }, "Refusal: the final answer box says \"I don't know\" (the prompt offers " +
+    "this) or that no answer can be given. Doubt phrase: a phrase from a fixed list (\"cannot be determined\", \"is " +
+    "not given\", \"not enough information\") in the reasoning. Finished: gives a final answer. Checkpoint: the " +
+    "model OPSA's authors trained on their own data and released, not ours."], 20,
     { ...GRAY, name: "study 2 terms" })
   .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
@@ -437,8 +438,8 @@ const study2 = new Panel(4, "Study 2. OPSA targets refusals, but they stay", { r
     "(−4 points [−9, +1]). The loss seen with reward training (30% to 8%) does not appear."],
     [{ b: "The authors' OPSA training did not lower the doubt. " }, "On the same 48 base-model responses, the " +
     "checkpoint gives a doubt phrase a probability of 0.52 on average, the base model 0.59 (change " +
-    "\u22120.07\u00A0[\u22120.16,\u00A0+0.01]). It is only more decided: 14% of doubt phrases get a probability " +
-    "between 0.1 and 0.9 (base 74%)."],
+    "\u22120.07\u00A0[\u22120.16,\u00A0+0.01]). It is more decided: it gives a doubt phrase a probability near 0 " +
+    "or near 1, and only 14% fall between 0.1 and 0.9 (base model 74%)."],
     [{ b: "It writes more doubt phrases because it writes more. " }, "Its responses are 9 times longer and 83% " +
     "repeat a passage (base 18%), so the same doubt returns: 31 doubt phrases per refusal against 3.9."],
   ], 22, { name: "behavior finding" });
