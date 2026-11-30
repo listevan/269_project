@@ -6,7 +6,7 @@
 <text x="155.0" y="122.8" font-size="13" fill="#0b0b0b" text-anchor="middle">the model's response so far</text>
 <path d="M292.0,103.3 h96.0 v29.9 h-96.0 z" fill="#eb6834" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="340.0" y="122.8" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">a token</text>
-<text x="388.0" y="151.2" font-size="12" fill="#52514e" text-anchor="end">one a selection would punish</text>
+<text x="388.0" y="151.2" font-size="12" fill="#52514e" text-anchor="end">one that a selection would punish</text>
 <line x1="392.0" y1="118.2" x2="442.4" y2="92.8" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
 <path d="M446.0,91.0 L439.9,98.9 L436.0,91.1 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M450.0,76.0 h252.0 v29.9 h-252.0 z" fill="#ffffff" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>

@@ -231,13 +231,13 @@ def fig_mechanism():
     scale = (1 - kept) / (1 - before[pun])
     after = [kept if i == pun else p * scale for i, p in enumerate(before)]
     S = T["S"]
-    cw, gap, ph, vmax = 48 * S, 18 * S, 3.2 * T["ROW"], 0.66
+    cw, gap, ph, vmax = 48 * S, 18 * S, 3.4 * T["ROW"], 0.66
     left = 24 + tw("0.6", T["AS"]) + 10
     pw = 5 * (cw + gap)
     W = int(left + pw + 60 + pw + 24)
     s = SVG(W)
     y0 = title(s, "Punishing one token hands its probability to the model's top choices",
-               "Schematic, not data. The punished token's probability is shared out in proportion, so the top choice "
+               "Schematic, not data. The punished token's probability is shared in proportion, so the top choice "
                "gains most.")
     head_y = y0 + T["FS"]
     base_y = head_y + 16 + ph
@@ -275,6 +275,9 @@ def fig_hidden_rule():
     """Three groups of operators side by side; every dot carries its number, bold when the interval excludes zero,
     so the poster needs no table of the same values."""
     r = pd.read_csv(REP / "2026-11-24_hidden_rule_tables/reading.csv")
+    c = pd.read_csv(REP / "2026-11-24_hidden_rule_tables/correct_new_numbers.csv")
+    c = c[c.sym != "mean"]
+    count = lambda col, m: (c[col].astype(float) * 384).round()[m].sum()       # 24 items x 16 samples per operator
     bands = [("rare (<5%)", "Rare operators (7)", "base rate under 5%"),
              ("uncommon (5-20%)", "Uncommon operators (2)", "base rate 5 to 20%"),
              ("common (>=20%)", "Common operators (3)", "base rate 27 to 44%")]
@@ -308,11 +311,14 @@ def fig_hidden_rule():
             s.line(ax.X(lo), y, ax.X(hi), y, stroke=color, width=T["LW"])
             s.circle(ax.X(m), y, T["R"] * 0.75, color)
             sure = lo > 0 or hi < 0
-            s.text(px + pw + numw, y + a * 0.35, fmt(m), size=a, fill=INK if sure else INK2, anchor="end",
+            ops = c.sym.isin(list(row.syms))       # the printed change comes from the counts, not the rounded table
+            exact = (count(key, ops) - count("base_A", ops)) / (384 * ops.sum())
+            assert abs(exact - m) < 0.0006, (band, key, exact, m)
+            s.text(px + pw + numw, y + a * 0.35, fmt(exact), size=a, fill=INK if sure else INK2, anchor="end",
                    weight=600 if sure else None)
     yb = top + rows_h
     s.text(24 + labw + (3 * (pw + numw) + 2 * gap) / 2, yb + a * 2.7,
-           "change in the share of correct answers (0.10 = 10 points), trained minus base", size=a, fill=INK2,
+           "change in the share of correct answers (0.10 = 10 points), trained minus base model", size=a, fill=INK2,
            anchor="middle")
     s.h = yb + a * 3.2 + 8
     return s.save("f1_hidden_rule.svg")
@@ -335,7 +341,7 @@ def fig_premise():
     col = "share in OPSA's set [95% CI]"
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 2, mechanism. Which parts of a refusal does OPSA punish?",
+    y0 = title(s, "Study 2, mechanism. The parts of a refusal OPSA would punish",
                "Before any training. The base model answers the 284 unanswerable problems, and we mark the tokens "
                "OPSA would punish at its first step (the least likely 20%). Lines are 95% intervals.")
     labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
@@ -368,20 +374,20 @@ def fig_sum_behavior():
     cb, co, cd = d.columns[3], d.columns[4], d.columns[5]
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 2, behavior. Did OPSA training remove refusals? Not in finished responses.",
-               "After training. The final checkpoint OPSA's authors released, against the base model, on the same 284 "
+    y0 = title(s, "Study 2, behavior. Finished responses refuse as often after OPSA training",
+               "After training. The checkpoint OPSA's authors released, against the base model, on the same 284 "
                "problems.")
     y0 = legend(s, 24, y0, [(BLUE_LIGHT, "base model (2 seeds \u00d7 8 samples, limit 4,096 tokens)"),
                             (BLUE, "OPSA checkpoint (1 sample, limit 16,384 tokens)")], maxx=W - 24) + 6
     labw = max(tw(l, T["FS"]) for *_, l in SUM_ROWS) + 24
-    dw = tw("OPSA minus base, 95% interval", T["AS"]) + 16
+    dw = tw("checkpoint minus base model", T["AS"]) + 16
     px = 24 + labw
     pw = W - px - dw - 40
     pitch = T["ROW"] * 0.64
     rows_h = len(SUM_ROWS) * pitch
     ax = Axes(s, px, y0 + T["AS"] * 1.6, pw, rows_h, 0, 0.9)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6, 0.8], fmt=plain, label="share of responses") + 8
-    s.text(px + pw + 40, y0 + T["AS"] * 1.1, "OPSA minus base, 95% interval", size=T["AS"], fill=INK2)
+    s.text(px + pw + 40, y0 + T["AS"] * 1.1, "checkpoint minus base model", size=T["AS"], fill=INK2)
     ys = row_labels(s, 24, [l for *_, l in SUM_ROWS], y0 + T["AS"] * 1.6, pitch)
     for (resp, var, out, _), y in zip(SUM_ROWS, ys):
         row = d[(d.responses == resp) & (d.variant == var) & (d.outcome == out)].iloc[0]
@@ -515,8 +521,8 @@ def fig_replay():
     u = pd.read_csv(REP / "2026-10-22_pilot_qwen3-1.7b_tables/usefulness.csv").set_index("rule")
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 3. Does a punished token help the answer? Usefulness U by selection",
-               "64 tokens per selection; lines are 95% intervals. The teacher here is Qwen3-4B.")
+    y0 = title(s, "Study 3. Usefulness U of the tokens each selection would punish",
+               "64 tokens per selection. Lines are 95% intervals. The teacher here is Qwen3-4B.")
     labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
     px = 24 + labw
     pw = W - px - tw("+0.07", T["AS"]) - 60
@@ -564,7 +570,7 @@ def fig_replay_method():
     s.text(24 + 131, mid(yc), "the model's response so far", anchor="middle")
     _box(s, 292, yc, 96, bh, ORANGE)
     s.text(292 + 48, mid(yc), "a token", fill="#ffffff", anchor="middle", weight=600)
-    s.text(388, yc + bh + a * 1.5, "one a selection would punish", size=a, fill=INK2, anchor="end")
+    s.text(388, yc + bh + a * 1.5, "one that a selection would punish", size=a, fill=INK2, anchor="end")
     # 2. two ways to go on from that point
     for y, label in ((y1, "keep the token"), (y2, "swap it for another token")):
         _arrow(s, 392, yc + bh / 2, 446, y + bh / 2)

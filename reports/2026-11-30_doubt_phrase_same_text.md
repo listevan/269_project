@@ -81,3 +81,26 @@ model drift under any other, so the raw change alone would mislead.
 models' log-probabilities, each model's top choice). The run is seeded and can be stopped after any round of 16.
 `tools/doubt_shift_summary.py <rows.jsonl> [doubt_phrases.csv]` prints the summary. The rows file (1.6 MB) is not in
 git.
+
+# Addendum: doubt phrases in the checkpoint's own responses
+
+The same-text check says what the checkpoint would write on the base model's text. This addendum counts what it
+does write. `tools/doubt_own_responses.py generate` samples the checkpoint's own responses to the first problems of
+the same 48 (one each, T = 1.0, at most 2,048 new tokens, CPU), and `count` finds the doubt phrases with the same
+pattern. A doubt phrase is a repeat when the 12 tokens ending at its first token already occurred earlier in the
+response. The base model's numbers come from the 48 responses of the same-text check (cap 1,024).
+
+| own responses | responses | tokens | doubt phrases | per 1,000 tokens | repeats |
+|---|---|---|---|---|---|
+| base model | 48 | 33,307 | 70 | 2.10 | 1 |
+| checkpoint, first 8 problems | 8 | 16,384 | 28 | 1.71 | 0 |
+| checkpoint, tokens 0 to 1,024 | 8 | 8,192 | 16 | 1.95 | 0 |
+| checkpoint, tokens 1,024 to 2,048 | 8 | 8,192 | 12 | 1.46 | 0 |
+
+At the start of its responses the checkpoint writes doubt phrases at about the base model's rate per token, and
+none of the 28 is an exact repeat. So the larger count per response (31 per refusal against 3.6 in the premise
+audit's 4,096-token run) goes with length, at least over the first 2,048 tokens.
+
+Limits of this count: 8 responses, all cut at 2,048 tokens while the checkpoint's mean response is about 8,000, so
+loops that start later are not seen; the repeat test is strict (an exact 12-token match); and the audit's 31 is
+counted on finished refusals, which this count cannot identify because none of the 8 responses finished.
