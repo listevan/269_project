@@ -340,9 +340,9 @@ const armRows = [
   { cells: ["SFT", "nothing: plain supervised fine-tuning", "worked examples (shows the task is learnable)"] },
 ];
 const methods = new Panel(2, "Methods: seven training arms, one model")
-  .text("Seven ways to train the same small language model, Qwen3-1.7B (the student), on Study 1's hidden-rule " +
-    "task. They answer RQ2: each changes OPSA in one or two ways. All but SFT change the probability of tokens in " +
-    "the student's own responses.", 22,
+  .text("We trained seven arms ourselves, all from the same small language model, Qwen3-1.7B (the student), on " +
+    "Study 1's hidden-rule task. They answer RQ2: each changes OPSA in one or two ways. All but SFT change the " +
+    "probability of tokens in the student's own responses.", 22,
     { name: "arms intro" })
   .table(armRows, [3.3, 5.6, INNER - 8.9], 22, "arms table", 0.08)
   .text([{ b: "Reading the numbers. " }, "Base model: Qwen3-1.7B before training. Unless tokens are named, a " +
@@ -358,8 +358,8 @@ const limits = new Panel(null, "Limits and next")
     "Study 1's teacher is the same small model, and its scores rise with response length (correlation 0.76).",
     "Study 3 swaps one token in the base model. It cannot see what builds up over training, and only large " +
     "effects show (64 tokens per selection, 8 + 8 endings each).",
-    "Study 2 compares a fully trained checkpoint, sampled once per problem, and 16% of its responses hit the token " +
-    "limit. It does not isolate what punishing doubt phrases does.",
+    "Study 2's checkpoint was trained by OPSA's authors on their own data, so we do not know which tokens that " +
+    "training punished. It is sampled once per problem, and 16% of its responses hit the token limit.",
     "Next: add responses that state the right rule to the training batch and see if the teacher arms then keep it. " +
     "A second seed.",
   ], 22, { name: "limits", gap: 0.16 });
@@ -403,7 +403,8 @@ const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew
     "made of unlikely tokens, so \"unlikely\" is a poor stand-in for \"wrong\"."], 22,
     { name: "study 1 why OPSA hurts common operators" })
   .right()
-  .text([{ b: "No final answer: " }, "the response does not end with one number in its answer box."], 20,
+  .text([{ b: "Who trained. " }, "We did: the seven arms of panel 2, each compared with the base model. ",
+    { b: "No final answer: " }, "the response does not end with one number in its answer box."], 20,
     { ...GRAY, name: "study 1 table caption" })
   .table(armDidRows, ARM_DID_COLW, 20, "study 1 what each arm did", 0.07)
   .bullets([
@@ -417,40 +418,41 @@ const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew
   ], 22, { name: "study 1 findings" });
 
 // Study 2's same-text numbers: reports/2026-11-30_doubt_phrase_same_text.md
-const study2 = new Panel(4, "Study 2. Refusals are punished but stay", { rq: [1] })
+const study2 = new Panel(4, "Study 2. OPSA targets refusals, but they stay", { rq: [1] })
   .text([{ b: "Why. " }, "Saying \"I don't know\" to an unanswerable problem is good behavior, and reward training " +
     "cuts it (30% to 8% of responses in prior work on this data). Doubt phrases are unlikely tokens, so OPSA might " +
     "too."], 22, { name: "study 2 why" })
   .text([{ b: "Data. " }, "SUM, Synthetic Unanswerable Math [3]: 284 math problems made unanswerable, each with its " +
-    "solvable original. ", { b: "Terms. " }, "Refusal: a response whose final answer is \"I don't know\". Doubt " +
-    "phrase: words in the reasoning saying the problem cannot be solved. Finished: gives a final answer. " +
-    "Checkpoint: the model OPSA's authors released."], 20, { ...GRAY, name: "study 2 terms" })
+    "solvable original. ", { b: "Who trained. " }, "Nobody for the mechanism chart: it uses the base model. OPSA's " +
+    "authors for the behavior chart: the checkpoint is the model they trained on their own data and released. ",
+    { b: "Terms. " }, "Refusal: a response whose final answer is \"I don't know\". Doubt phrase: words in the " +
+    "reasoning saying the problem cannot be solved. Finished: gives a final answer."], 20,
+    { ...GRAY, name: "study 2 terms" })
   .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
-    [{ b: "OPSA aims at the doubt, not at the final answer. " }, "It punishes 58% of doubt phrases' first tokens, " +
-    "against 20% of all tokens, and the final \"I don't know\" almost never (2%): by then the model is sure of it."],
+    [{ b: "OPSA aims at the doubt, not the final answer. " }, "On the base model's responses it would punish 58% of " +
+    "doubt phrases' first tokens, and the final \"I don't know\" almost never (2%): by then the model is sure of it."],
   ], 22, { name: "mechanism finding" })
   .fig("f3_sum_refusal.png", FIG.f3)
   .bullets([
     [{ b: "Refusals stay: " }, "32% of finished responses refuse, against the base model's 35% " +
     "(−4 points [−9, +1]). The loss seen with reward training (30% to 8%) does not appear."],
-    [{ b: "Punishing the doubt did not lower it. " }, "On the same 48 base-model responses, the checkpoint gives a " +
-    "doubt phrase a probability of 0.52 on average, the base model 0.59 (change " +
+    [{ b: "The authors' OPSA training did not lower the doubt. " }, "On the same 48 base-model responses, the " +
+    "checkpoint gives a doubt phrase a probability of 0.52 on average, the base model 0.59 (change " +
     "\u22120.07\u00A0[\u22120.16,\u00A0+0.01]). It is only more decided: 14% of doubt phrases get a probability " +
     "between 0.1 and 0.9 (base 74%)."],
     [{ b: "It writes more doubt phrases because it writes more. " }, "Its responses are 9 times longer and 83% " +
-    "repeat a passage (base 18%), so the same doubt returns: 31 doubt phrases per refusal against 3.9. 13% of its " +
-    "responses are unfinished (base 1%)."],
+    "repeat a passage (base 18%), so the same doubt returns: 31 doubt phrases per refusal against 3.9."],
   ], 22, { name: "behavior finding" });
 
 const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", { rq: [2] })
   .text([{ b: "Why. " }, "An unlikely token need not be a harmful one, and OPSA cannot tell the two apart. We test " +
     "whether it pushes down tokens that lead to correct answers."], 22, { name: "study 3 why" })
-  .text([{ b: "Method. " }, "Token replay. The base model answers MATH-500 benchmark problems. Four selections " +
-    "(OPSA, random, a teacher, every token of a wrong response) each mark the tokens they would punish, and 64 from " +
-    "each are replayed as below. ", { b: "Usefulness U" },
-    " is the share of correct endings with the token kept minus the share with it swapped."], 20,
-    { ...GRAY, name: "study 3 terms" })
+  .text([{ b: "Who trained. " }, "Nobody: this study uses the base model. ", { b: "Method. " }, "Token replay. The " +
+    "base model answers MATH-500 benchmark problems. Four selections (OPSA, random, a teacher, every token of a wrong " +
+    "response) each mark the tokens they would punish, and 64 from each are replayed as below. ",
+    { b: "Usefulness U" }, " is the share of correct endings with the token kept minus the share with it swapped."],
+    20, { ...GRAY, name: "study 3 terms" })
   .fig("f5c_replay_method.png", FIG.f5c)
   .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
@@ -463,7 +465,7 @@ const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", {
     "+0.07 comes from near-certain tokens: change the 5 in \"169 \u2212 144 = 25\" and all 8 endings are wrong. " +
     "Digits are 17% of all tokens but 2% of OPSA's punished tokens, so it cannot correct a calculation. Words are " +
     "59% of them (33% of all tokens), and the 45 we replayed do not decide the answer."],
-    [{ b: "The checkpoint OPSA's authors released gains by writing differently. " }, "Its first try is right 82% of " +
+    [{ b: "The checkpoint OPSA's authors trained gains by writing differently. " }, "Its first try is right 82% of " +
     "the time on 100 MATH-500 problems (base 68%), in responses 7 times longer with 8 times the \"wait\" and \"let " +
     "me check\" per 1,000 tokens. Cut off at the base model's 4,096-token limit it drops to 34%: the gain is bought " +
     "with length."],

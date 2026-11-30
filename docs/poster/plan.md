@@ -279,3 +279,11 @@ result; "rule" only for the hidden task rule, "selection" for a choice of tokens
 task's and "invented rule" for the student's; "punish" as the verb; "wrong", not "false" or "failed"; "unanswerable";
 "refusal" for a response whose final answer is "I don't know"; "doubt phrase"; "finished" for a response that gives a
 final answer; "base model"; percentages in running text, proportions on figure axes.
+
+## Who trained what
+
+Each study panel says it in a "Who trained." line. Study 1: we trained the seven arms (panel 2). Study 2: nobody for
+the mechanism chart (the base model's responses, OPSA's selection applied without training), and OPSA's authors for
+the behavior chart and the same-text check (their released checkpoint, trained on their own data, so which tokens
+that training punished is not known). Study 3: nobody (the base model), except the last finding, which uses the
+authors' checkpoint.

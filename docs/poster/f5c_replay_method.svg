@@ -1,26 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="212" viewBox="0 0 1000 212" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
-<rect width="1000" height="212" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="196" viewBox="0 0 1000 196" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1000" height="196" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 3. How replay scores one token</text>
-<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Schematic with example numbers. Each swap token is sampled from the base model's next-token probabilities at that spot, with the original token</text>
-<text x="24.0" y="65.2" font-size="12" fill="#52514e" text-anchor="start">removed: 8 draws, one ending each.</text>
-<path d="M24.0,118.9 h262.0 v29.9 h-262.0 z" fill="#e6e5e1" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="155.0" y="138.4" font-size="13" fill="#0b0b0b" text-anchor="middle">the model's response so far</text>
-<path d="M292.0,118.9 h96.0 v29.9 h-96.0 z" fill="#eb6834" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="340.0" y="138.4" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">a token</text>
-<text x="388.0" y="166.8" font-size="12" fill="#52514e" text-anchor="end">one a selection would punish</text>
-<line x1="392.0" y1="133.8" x2="442.4" y2="108.4" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
-<path d="M446.0,106.5 L439.9,114.5 L436.0,106.7 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M450.0,91.6 h252.0 v29.9 h-252.0 z" fill="#ffffff" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="576.0" y="111.1" font-size="13" fill="#0b0b0b" text-anchor="middle">keep the token</text>
-<line x1="706.0" y1="106.5" x2="736.0" y2="106.5" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
-<path d="M740.0,106.5 L731.0,110.9 L731.0,102.2 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="392.0" y1="133.8" x2="442.4" y2="159.3" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
-<path d="M446.0,161.1 L436.0,161.0 L439.9,153.2 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M450.0,146.2 h252.0 v29.9 h-252.0 z" fill="#ffffff" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="576.0" y="165.7" font-size="13" fill="#0b0b0b" text-anchor="middle">swap it for another token</text>
-<line x1="706.0" y1="161.1" x2="736.0" y2="161.1" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
-<path d="M740.0,161.1 L731.0,165.5 L731.0,156.8 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="748.0" y="111.1" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times: 6 correct</text>
-<text x="748.0" y="165.7" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times: 4 correct</text>
-<text x="450.0" y="200.8" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">U = 6/8 − 4/8 = +0.25: this token helps, so punishing it would hurt</text>
+<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Example numbers. Swap tokens are sampled from the base model's next-token probabilities, original removed.</text>
+<path d="M24.0,103.3 h262.0 v29.9 h-262.0 z" fill="#e6e5e1" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155.0" y="122.8" font-size="13" fill="#0b0b0b" text-anchor="middle">the model's response so far</text>
+<path d="M292.0,103.3 h96.0 v29.9 h-96.0 z" fill="#eb6834" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340.0" y="122.8" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">a token</text>
+<text x="388.0" y="151.2" font-size="12" fill="#52514e" text-anchor="end">one a selection would punish</text>
+<line x1="392.0" y1="118.2" x2="442.4" y2="92.8" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
+<path d="M446.0,91.0 L439.9,98.9 L436.0,91.1 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450.0,76.0 h252.0 v29.9 h-252.0 z" fill="#ffffff" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="576.0" y="95.5" font-size="13" fill="#0b0b0b" text-anchor="middle">keep the token</text>
+<line x1="706.0" y1="91.0" x2="736.0" y2="91.0" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
+<path d="M740.0,91.0 L731.0,95.3 L731.0,86.6 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="392.0" y1="118.2" x2="442.4" y2="143.7" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
+<path d="M446.0,145.5 L436.0,145.4 L439.9,137.6 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450.0,130.6 h252.0 v29.9 h-252.0 z" fill="#ffffff" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="576.0" y="150.1" font-size="13" fill="#0b0b0b" text-anchor="middle">swap it for another token</text>
+<line x1="706.0" y1="145.5" x2="736.0" y2="145.5" stroke="#52514e" stroke-width="2" stroke-linecap="butt"/>
+<path d="M740.0,145.5 L731.0,149.9 L731.0,141.2 z" fill="#52514e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="748.0" y="95.5" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times: 6 correct</text>
+<text x="748.0" y="150.1" font-size="13" fill="#0b0b0b" text-anchor="start">finish 8 times: 4 correct</text>
+<text x="450.0" y="185.2" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">U = 6/8 − 4/8 = +0.25: this token helps, so punishing it would hurt</text>
 </svg>
