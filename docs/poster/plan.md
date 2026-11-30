@@ -296,3 +296,15 @@ with a subject and a verb. Only labels stay as phrases: titles, axis and row lab
 "Punishes" and "Uses" cells, which complete their column heading. Study 1 names its pre-training experiment (2,304
 base-model responses ranked by OPSA's punishment per token) beside the table, which is cut to one or two short
 sentences per arm plus the mean response length.
+
+## Length, and the talk
+
+The poster says three times that the reported gain comes with length: the banner's second clause, panel 1 (the
+paper's own numbers, responses growing from about 4,500 to 23,000 tokens on AIME24 for Qwen3-1.7B), and Study 3's last
+finding (82% against 68% on the first try, 34% when cut off at the base model's 4,096-token limit, and the paper's own
+statement that longer, more reflective reasoning is a major source of the improvement, Section 5.3.1). The paper
+also argues that length alone does not explain the gain, since extra tokens did not help its baselines (Appendix
+C.5), so the poster says the gain is bought with length, not that length causes it.
+
+`tools/talk_figures.py <out dir> [surface]` draws the charts at slide proportions for the talk deck, without their
+titles. The deck itself is kept outside the repository.

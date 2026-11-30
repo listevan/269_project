@@ -32,13 +32,15 @@ SURFACE = "#ffffff"    # the figure background; the poster passes its card colou
 OUT = ROOT / "docs" / "poster"
 
 
-def configure(scale=1.0, surface="#ffffff", out=None):
+def configure(scale=1.0, surface="#ffffff", out=None, titles=True, row=1.0):
+    """titles=False leaves the title and subtitle off (a slide has its own heading); row stretches or tightens the
+    row pitch of the row charts without changing the type."""
     global SURFACE, OUT
     SURFACE = surface
     OUT = Path(out) if out else ROOT / "docs" / "poster"
     T.update(FS=round(13 * scale), TS=round(16 * scale), SS=round(12.5 * scale), AS=round(12 * scale),
-             ROW=round(34 * scale), R=round(5 * scale), BAR=round(16 * scale), LW=max(2, round(2 * scale)),
-             S=scale)
+             ROW=round(34 * scale * row), R=round(5 * scale), BAR=round(16 * scale), LW=max(2, round(2 * scale)),
+             S=scale, TITLES=titles)
 
 
 def esc(s):
@@ -186,6 +188,8 @@ class Axes:
 
 def title(svg, t, sub=None, x=24):
     """Wrapped title and subtitle; returns the y where content starts."""
+    if not T.get("TITLES", True):
+        return 12 + T["SS"] * 0.6
     y = 12
     for line in wrap(t, svg.w - 2 * x, T["TS"]):
         y += T["TS"]
@@ -231,7 +235,7 @@ def fig_mechanism():
     scale = (1 - kept) / (1 - before[pun])
     after = [kept if i == pun else p * scale for i, p in enumerate(before)]
     S = T["S"]
-    cw, gap, ph, vmax = 48 * S, 18 * S, 4.0 * T["ROW"], 0.66
+    cw, gap, ph, vmax = 48 * S, 18 * S, 3.0 * T["ROW"], 0.66
     left = 24 + tw("0.6", T["AS"]) + 10
     pw = 5 * (cw + gap)
     W = int(left + pw + 60 + pw + 24)
@@ -458,13 +462,13 @@ def fig_passk_curves():
 
 def fig_passk_budget():
     b = pd.read_csv(REP / "2026-11-24_passk_tables/budgets.csv")
-    series = [("trained", "OPSA", BLUE), ("base B (scoring)", "base", ORANGE)]
+    series = [("trained", "checkpoint", BLUE), ("base B (scoring)", "base model", ORANGE)]
     budgets = [1024, 2048, 4096, 8192, 16384]
     s = SVG(PAIR_W)
     y0 = title(s, "The price of the gain is length: pass@1 against the token budget",
                "A response counts only if it finished within the budget. The base gains little past 2,048 tokens.")
     X, Y, (x0, py, pw, ph) = _line_chart(s, y0, budgets, "response budget, tokens (log scale)", "pass@1",
-                                         0, 1.0, (0, 0.2, 0.4, 0.6, 0.8, 1.0), lambda t: f"{t:,}", "0.82 OPSA")
+                                         0, 1.0, (0, 0.2, 0.4, 0.6, 0.8, 1.0), lambda t: f"{t:,}", "0.82 checkpoint")
     for key, lab, color in series:
         rows = b[b.arm == key].sort_values("budget (tokens)")
         pts = [(budgets.index(int(r["budget (tokens)"])), float(r["pass@1"])) for _, r in rows.iterrows()]
@@ -477,7 +481,7 @@ def fig_passk_budget():
         else:
             s.text(X(k) - 10, Y(v) - T["AS"], f"{v:.2f} {lab}", size=T["AS"], fill=INK2, anchor="end")
     s.line(X(2), py, X(2), py + ph, stroke=GRID)
-    s.text(X(2) + 8, Y(0.24), "same budget, 4,096:", size=T["AS"], fill=INK2)       # in the empty lower right
+    s.text(X(2) + 8, Y(0.24), "at 4,096 tokens,", size=T["AS"], fill=INK2)       # in the empty lower right
     s.text(X(2) + 8, Y(0.24) + T["AS"] * 1.25, "0.34 against 0.68", size=T["AS"], fill=INK2)
     return s.save("f4b_passk_budget.svg")
 

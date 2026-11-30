@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="797" height="282" viewBox="0 0 797 282" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
-<rect width="797" height="282" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="797" height="248" viewBox="0 0 797 248" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="797" height="248" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Punishing one token hands its probability to the model's top choices</text>
 <text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">This schematic is not data. The punished token's probability is shared out, and the top choice gains most.</text>
 <text x="53.8" y="83.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">next-token distribution before the update</text>
-<line x1="53.8" y1="193.8" x2="383.8" y2="193.8" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="198.0" font-size="12" fill="#52514e" text-anchor="end">0.2</text>
-<line x1="53.8" y1="152.6" x2="383.8" y2="152.6" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="156.8" font-size="12" fill="#52514e" text-anchor="end">0.4</text>
-<line x1="53.8" y1="111.4" x2="383.8" y2="111.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="47.8" y="115.6" font-size="12" fill="#52514e" text-anchor="end">0.6</text>
-<line x1="53.8" y1="235.0" x2="383.8" y2="235.0" stroke="#52514e" stroke-width="1" stroke-linecap="butt"/>
-<path d="M53.8,235.0 v-109.3 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v109.3 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="77.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">the</text>
-<text x="77.8" y="115.7" font-size="12" fill="#52514e" text-anchor="middle">0.55</text>
-<path d="M119.8,235.0 v-47.5 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v47.5 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="143.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">a</text>
-<path d="M185.8,235.0 v-12.5 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v12.5 z" fill="#eb6834" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="209.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">wait</text>
-<text x="209.8" y="212.5" font-size="12" fill="#52514e" text-anchor="middle">0.08</text>
-<path d="M251.8,235.0 v-10.4 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v10.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="275.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">we</text>
-<path d="M317.8,235.0 v-6.3 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v6.3 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="341.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">I don't</text>
+<line x1="53.8" y1="170.1" x2="383.8" y2="170.1" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="174.3" font-size="12" fill="#52514e" text-anchor="end">0.2</text>
+<line x1="53.8" y1="139.2" x2="383.8" y2="139.2" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="143.4" font-size="12" fill="#52514e" text-anchor="end">0.4</text>
+<line x1="53.8" y1="108.3" x2="383.8" y2="108.3" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="47.8" y="112.5" font-size="12" fill="#52514e" text-anchor="end">0.6</text>
+<line x1="53.8" y1="201.0" x2="383.8" y2="201.0" stroke="#52514e" stroke-width="1" stroke-linecap="butt"/>
+<path d="M53.8,201.0 v-81.0 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v81.0 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="77.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">the</text>
+<text x="77.8" y="110.0" font-size="12" fill="#52514e" text-anchor="middle">0.55</text>
+<path d="M119.8,201.0 v-34.6 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v34.6 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="143.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">a</text>
+<path d="M185.8,201.0 v-8.4 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v8.4 z" fill="#eb6834" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="209.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">wait</text>
+<text x="209.8" y="182.6" font-size="12" fill="#52514e" text-anchor="middle">0.08</text>
+<path d="M251.8,201.0 v-6.8 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v6.8 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="275.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">we</text>
+<path d="M317.8,201.0 v-3.9 a3.8636363636363638,3.8636363636363638 0 0 1 3.8636363636363638,-3.8636363636363638 h40.3 a3.8636363636363638,3.8636363636363638 0 0 1 3.8636363636363638,3.8636363636363638 v3.9 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="341.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">I don't</text>
 <text x="443.8" y="83.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">after punishing 'wait'</text>
-<line x1="443.8" y1="193.8" x2="773.8" y2="193.8" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="437.8" y="198.0" font-size="12" fill="#52514e" text-anchor="end">0.2</text>
-<line x1="443.8" y1="152.6" x2="773.8" y2="152.6" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="437.8" y="156.8" font-size="12" fill="#52514e" text-anchor="end">0.4</text>
-<line x1="443.8" y1="111.4" x2="773.8" y2="111.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="437.8" y="115.6" font-size="12" fill="#52514e" text-anchor="end">0.6</text>
-<line x1="443.8" y1="235.0" x2="773.8" y2="235.0" stroke="#52514e" stroke-width="1" stroke-linecap="butt"/>
-<path d="M443.8,235.0 v-116.7 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v116.7 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="467.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">the</text>
-<text x="467.8" y="108.3" font-size="12" fill="#52514e" text-anchor="middle">0.59</text>
-<path d="M509.8,235.0 v-50.9 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v50.9 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="533.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">a</text>
-<path d="M575.8,235.0 v-2.1 a2.0606060606060606,2.0606060606060606 0 0 1 2.0606060606060606,-2.0606060606060606 h43.9 a2.0606060606060606,2.0606060606060606 0 0 1 2.0606060606060606,2.0606060606060606 v2.1 z" fill="#eb6834" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="599.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">wait</text>
-<text x="599.8" y="224.9" font-size="12" fill="#52514e" text-anchor="middle">0.02</text>
-<path d="M641.8,235.0 v-11.4 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v11.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="665.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">we</text>
-<path d="M707.8,235.0 v-7.0 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v7.0 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="731.8" y="250.6" font-size="12" fill="#52514e" text-anchor="middle">I don't</text>
-<circle cx="58.8" cy="269.2" r="5" fill="#2a78d6"/>
-<text x="69.8" y="273.4" font-size="12" fill="#52514e" text-anchor="start">untouched tokens</text>
-<circle cx="208.4" cy="269.2" r="5" fill="#eb6834"/>
-<text x="219.4" y="273.4" font-size="12" fill="#52514e" text-anchor="start">the punished token</text>
+<line x1="443.8" y1="170.1" x2="773.8" y2="170.1" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="437.8" y="174.3" font-size="12" fill="#52514e" text-anchor="end">0.2</text>
+<line x1="443.8" y1="139.2" x2="773.8" y2="139.2" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="437.8" y="143.4" font-size="12" fill="#52514e" text-anchor="end">0.4</text>
+<line x1="443.8" y1="108.3" x2="773.8" y2="108.3" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="437.8" y="112.5" font-size="12" fill="#52514e" text-anchor="end">0.6</text>
+<line x1="443.8" y1="201.0" x2="773.8" y2="201.0" stroke="#52514e" stroke-width="1" stroke-linecap="butt"/>
+<path d="M443.8,201.0 v-86.5 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v86.5 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="467.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">the</text>
+<text x="467.8" y="104.5" font-size="12" fill="#52514e" text-anchor="middle">0.59</text>
+<path d="M509.8,201.0 v-37.2 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v37.2 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="533.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">a</text>
+<path d="M575.8,201.0 v-1.5 a1.5454545454545454,1.5454545454545454 0 0 1 1.5454545454545454,-1.5454545454545454 h44.9 a1.5454545454545454,1.5454545454545454 0 0 1 1.5454545454545454,1.5454545454545454 v1.5 z" fill="#eb6834" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="599.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">wait</text>
+<text x="599.8" y="191.9" font-size="12" fill="#52514e" text-anchor="middle">0.02</text>
+<path d="M641.8,201.0 v-7.5 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v7.5 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="665.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">we</text>
+<path d="M707.8,201.0 v-4.2 a4,4 0 0 1 4,-4 h40.0 a4,4 0 0 1 4,4 v4.2 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="731.8" y="216.6" font-size="12" fill="#52514e" text-anchor="middle">I don't</text>
+<circle cx="58.8" cy="235.2" r="5" fill="#2a78d6"/>
+<text x="69.8" y="239.4" font-size="12" fill="#52514e" text-anchor="start">untouched tokens</text>
+<circle cx="208.4" cy="235.2" r="5" fill="#eb6834"/>
+<text x="219.4" y="239.4" font-size="12" fill="#52514e" text-anchor="start">the punished token</text>
 </svg>
