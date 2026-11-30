@@ -501,8 +501,7 @@ def fig_replay():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 3. Does a punished token help the answer? Usefulness U by method",
-               "U = share of correct endings with the token kept, minus the share with it swapped. 64 tokens per "
-               "method; lines are 95% intervals.")
+               "64 tokens per method; lines are 95% intervals. The teacher here is Qwen3-4B.")
     labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
     px = 24 + labw
     pw = W - px - tw("+0.07", T["AS"]) - 60
