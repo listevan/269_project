@@ -347,7 +347,10 @@ const methods = new Panel(2, "Methods: seven training arms, one model")
   .table(armRows, [3.3, 5.6, INNER - 8.9], 22, "arms table", 0.08)
   .text([{ b: "Reading the numbers. " }, "Base model: Qwen3-1.7B before training. Unless tokens are named, a " +
     "percentage is a share of sampled responses. [a, b] is a 95% interval. Noise floor: the change when the base " +
-    "model is only sampled again."], 20, { ...GRAY, name: "reading the numbers" });
+    "model is only sampled again. ", { b: "Training. " }, "LoRA adapters (rank 16), AdamW, learning rate 2e-5, " +
+    "gradient clipping at 1.0, one seed. 60 steps of 128 prompts, one response each, sampled at temperature 1, at " +
+    "most 512 tokens. Each 20% is selected within pools of 16 responses. Scored on 24 new number pairs per rule, 16 " +
+    "samples each."], 20, { ...GRAY, name: "reading the numbers and training" });
 
 const limits = new Panel(null, "Limits and next")
   .bullets([
