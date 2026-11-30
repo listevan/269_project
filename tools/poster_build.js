@@ -361,46 +361,25 @@ const limits = new Panel(null, "Limits and next")
     "second seed.",
   ], 22, { name: "limits", gap: 0.16 });
 
-// Study 1 by base-rate group: one row per arm, the change in the correct share (from the committed reading table;
-// a cell is tinted when its 95% interval excludes zero, green above, orange below), and what the arm did to the
-// answers. The intervals themselves are in the dot plot beside the table.
-function readCsv(file) {
-  const lines = fs.readFileSync(file, "utf8").trim().split("\n");
-  const split = (line) => [...line.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].slice(0, -1).map((m) => m[2] ?? m[1]);
-  const head = split(lines[0]);
-  return lines.slice(1).map((l) => Object.fromEntries(split(l).map((v, i) => [head[i], v])));
-}
-const reading = readCsv(path.join(ROOT, "reports", "2026-11-24_hidden_rule_tables", "reading.csv"));
-const BANDS = ["rare (<5%)", "uncommon (5-20%)", "common (>=20%)"];
-function bandCell(arm, band) {
-  const row = reading.find((r) => r.arm === arm && r.rarity === band);
-  const m = row.d_correct.match(/^([+-][\d.]+) \[([+-][\d.]+), ([+-][\d.]+)\]$/);
-  const v = parseFloat(m[1]), lo = parseFloat(m[2]), hi = parseFloat(m[3]);
-  const text = Math.abs(v) < 0.005 ? "0.00" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(2);
-  return { text, bold: lo > 0 || hi < 0, fill: lo > 0 ? "DDF3E8" : hi < 0 ? "FBE3DA" : undefined };
-}
-// what each arm did to the answers: reports/2026-11-24_hidden_rule.md (outcome shares, answer lengths, final
-// rollouts), its audit of OPSA's rule, and reports/2026-11-29_teacher_selected_tokens.md for the teacher's tokens
-const BAND_ARMS = [
-  ["base_B", "Noise floor", "The base model sampled again. Changes this small are noise."],
-  ["opsa", "OPSA", "More responses give no final answer (9% to 22%), and correct ones are punished most (left)."],
-  ["random", "Random", "Mostly stops answering: 30% of responses give no final answer."],
-  ["answer_key", "Answer key", "Answers shrink to one line asserting the usual reading (24 tokens, from 144). Helps " +
-    "only where that reading is right."],
-  ["teacher_sel", "Teacher-selected", "The teacher punishes the student's guessing words (\"the symbol represents a " +
-    "specific binary operation\"), rarely its numbers. The student then states a made-up rule with confidence " +
-    "(a + b + 1 for every symbol)."],
-  ["teacher_neg", "Teacher, negative only", "The same: confident, made-up rules. Other wrong answers rise from 48% " +
-    "to 89%."],
-  ["teacher_both", "Teacher, both signs", "Stops guessing a rule per symbol: it reads almost every symbol as plain " +
-    "addition, a\u00A0+\u00A0b (111 of 128 answers). Right for two common operators, wrong for the rest."],
-  ["sft", "SFT", "Learns the rules: the only arm whose training text contains them."],
+// Study 1, what each arm did to the answers: reports/2026-11-24_hidden_rule.md (outcome shares, answer lengths,
+// final rollouts) and reports/2026-11-29_teacher_selected_tokens.md for the teacher's tokens. The numbers are in
+// the dot plot beside it (f1), so the table carries no number columns.
+const ARM_DID = [
+  ["Noise floor", "The base model sampled again. Changes this small are noise."],
+  ["OPSA", "More responses give no final answer (9% to 22%), and correct ones are punished most."],
+  ["Random", "Mostly stops answering: 30% of responses give no final answer."],
+  ["Answer key", "Answers shrink to one line asserting the usual reading (24 tokens, from 144). Helps only where " +
+    "that reading is right."],
+  ["Teacher-selected", "The teacher punishes the student's guessing words (\"the symbol represents a specific " +
+    "binary operation\"), rarely its numbers. The student then states a made-up rule with confidence (a + b + 1 " +
+    "for every symbol). Its +0.02 on rare operators is that rule fitting a few items by chance."],
+  ["Teacher, negative only", "The same: confident, made-up rules. Other wrong answers rise from 48% to 89%."],
+  ["Teacher, both signs", "Stops guessing a rule per symbol: it reads almost every symbol as plain addition, " +
+    "a\u00A0+\u00A0b (111 of 128 answers). Right for two common operators, wrong for the rest."],
+  ["SFT", "Learns the rules: the only arm whose training text contains them."],
 ];
-const bandRows = [
-  { cells: ["Arm", "Rare", "Uncommon", "Common", "What it did to the answers"] },
-  ...BAND_ARMS.map(([arm, label, did]) => ({ cells: [label, ...BANDS.map((b) => bandCell(arm, b)), did] })),
-];
-const BAND_COLW = [2.3, 1.0, 1.75, 1.45, INNER - 6.5];
+const armDidRows = [{ cells: ["Arm", "What it did to the answers"] }, ...ARM_DID.map((cells) => ({ cells }))];
+const ARM_DID_COLW = [3.2, INNER - 3.2];
 
 const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew a rare correct answer",
   { rq: [1, 2], wide: true })
@@ -413,17 +392,15 @@ const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew
     { b: "Common" }, " (27 to 44%, 3): a + b, a − b, |a − b|."], 20,
     { ...GRAY, name: "study 1 terms" })
   .fig("f1_hidden_rule.png", FIG.f1)
+  .right()
+  .text([{ b: "No final answer: " }, "the response does not end with one number in its answer box."], 20,
+    { ...GRAY, name: "study 1 table caption" })
+  .table(armDidRows, ARM_DID_COLW, 20, "study 1 what each arm did", 0.07)
   .text([{ b: "Why common operators lose. " }, "They hold the correct answers there are to lose (the base model is " +
     "right on 37% of them, 1% of rare ones), and OPSA's rule falls hardest on correct answers: before training, the " +
     "tenth of answers it punishes most is 14% correct, the tenth it punishes least 5%. A correct guess here is an " +
     "uncommon one, so \"unlikely\" is a poor stand-in for \"wrong\"."], 22,
     { name: "study 1 why common operators lose" })
-  .right()
-  .text([{ b: "Change in the share of correct answers, " }, "tinted when its interval excludes zero. \"No final " +
-    "answer\": the response does not end with one number in its answer box. The tinted +0.02 is a made-up rule " +
-    "that fits a few items by chance."], 20,
-    { ...GRAY, name: "study 1 table caption" })
-  .table(bandRows, BAND_COLW, 20, "study 1 by band", 0.07)
   .bullets([
     { rq: 1, text: "Punishment alone taught nothing new: rare operators stay inside the noise floor. It can only " +
       "move probability among answers the student already gives, and the rare rules are almost never among them." },
@@ -451,10 +428,9 @@ const study2 = new Panel(4, "Study 2. Refusals are punished but stay", { rq: [1]
     [{ b: "Refusals stay: " }, "0.32 against the base's 0.35 among finished answers " +
     "(\u22120.04\u00A0[\u22120.09,\u00A0+0.01]). Being punished did not remove them, and the loss seen with reward " +
     "training (0.30 to 0.08) does not appear."],
-    [{ b: "What changed is certainty and length. " }, "The checkpoint writes 31 doubt phrases per refusing answer " +
-    "against 3.9, each near certain (median probability 1.0 against 0.64). Its answers are 9 times longer, 83% " +
-    "repeat a passage (base 18%), and 13% never reach a final answer (base 1%). So the cost of punishment here is " +
-    "answers that do not end, not lost refusals."],
+    [{ b: "What changed is length. " }, "The checkpoint's answers are 9 times longer, 83% repeat a passage (base " +
+    "18%), and 13% never reach a final answer (base 1%). It writes 31 doubt phrases per refusing answer against " +
+    "3.9. So the cost of punishment here is answers that do not end, not lost refusals."],
   ], 22, { name: "behavior finding" });
 
 const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", { rq: [2] })

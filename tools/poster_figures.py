@@ -272,35 +272,49 @@ ARMS = [("base_B", "Noise floor (base model)"),
 
 
 def fig_hidden_rule():
+    """Three groups of operators side by side; every dot carries its number, bold when the interval excludes zero,
+    so the poster needs no table of the same values."""
     r = pd.read_csv(REP / "2026-11-24_hidden_rule_tables/reading.csv")
-    bands = [("rare (<5%)", "Rare operators", "base rate under 5% (7 operators)"),
-             ("common (>=20%)", "Common operators", "base rate 27 to 44% (3 operators)")]
-    labw = max(tw(l, T["FS"]) for _, l in ARMS) + 24
-    right = tw("+0.41", T["AS"]) + T["R"] + 14
-    W = int(max(1000, 24 + labw + 2 * (270 + right) + 30 + 24))
+    bands = [("rare (<5%)", "Rare operators (7)", "base rate under 5%"),
+             ("uncommon (5-20%)", "Uncommon operators (2)", "base rate 5 to 20%"),
+             ("common (>=20%)", "Common operators (3)", "base rate 27 to 44%")]
+    W = 1000
     s = SVG(W)
     y0 = title(s, "Study 1. Change in the share of correct answers after 60 training steps",
-               "One dot per training arm, with its 95% interval. Scored on number pairs not used in training.")
-    pw = (W - 24 - labw - 2 * right - 30 - 24) / 2
+               "One dot per training arm with its 95% interval. The number is the change, bold when the interval "
+               "excludes zero. Base rate: how often the base model is already right. Scored on number pairs not "
+               "used in training.")
+    a = T["AS"]
+    labw = max(tw(l, T["FS"]) for _, l in ARMS) + 20
+    numw = tw("+0.47", a) + 12                     # the number column beside each plot
+    gap = 22
+    pw = (W - 48 - labw - 3 * numw - 2 * gap) / 3
     top = y0 + T["FS"] * 2.7
-    pitch = T["ROW"] * 0.82
+    pitch = T["ROW"] * 1.0
     rows_h = len(ARMS) * pitch
     ys = row_labels(s, 24, [l for _, l in ARMS], top, pitch)
-    for (band, head, desc), k in zip(bands, (0, 1)):
-        px = 24 + labw + k * (pw + right + 30)
-        ax = Axes(s, px, top, pw, rows_h, -0.4, 0.5)
+    fmt = lambda v: "0.00" if abs(v) < 0.005 else f"{v:+.2f}".replace("-", "\u2212")
+    for k, (band, head, desc) in enumerate(bands):
+        px = 24 + labw + k * (pw + numw + gap)
+        ax = Axes(s, px, top, pw, rows_h, -0.4, 0.55)
         s.text(px, y0 + T["FS"] * 0.2, head, weight=600)
-        s.text(px, y0 + T["FS"] * 0.2 + T["AS"] * 1.3, desc, size=T["AS"], fill=INK2)
-        ax.xaxis([-0.4, -0.2, 0, 0.2, 0.4], zero=0)
+        s.text(px, y0 + T["FS"] * 0.2 + a * 1.3, desc, size=a, fill=INK2)
+        for g in (-0.2, 0.2):                      # unlabelled gridlines between the labelled ticks
+            s.line(ax.X(g), top, ax.X(g), top + rows_h, stroke=GRID)
+        ax.xaxis([-0.4, 0, 0.4], zero=0)
         for (key, lab), y in zip(ARMS, ys):
             row = r[(r.rarity == band) & (r.arm == key)].iloc[0]
             m, lo, hi = ci(row.d_correct)
-            ax.dot_ci(y, m, lo, hi, GRAY if key == "base_B" else BLUE,
-                      label=signed(m) if key in ("sft", "opsa") else None, left=hi < -0.05)
+            color = GRAY if key == "base_B" else BLUE          # a smaller dot here, so short intervals still show
+            s.line(ax.X(lo), y, ax.X(hi), y, stroke=color, width=T["LW"])
+            s.circle(ax.X(m), y, T["R"] * 0.75, color)
+            sure = lo > 0 or hi < 0
+            s.text(px + pw + numw, y + a * 0.35, fmt(m), size=a, fill=INK if sure else INK2, anchor="end",
+                   weight=600 if sure else None)
     yb = top + rows_h
-    s.text(24 + labw + (2 * pw + 2 * right + 30) / 2, yb + T["AS"] * 2.7,
-           "change in the correct share, trained minus base", size=T["AS"], fill=INK2, anchor="middle")
-    s.h = yb + T["AS"] * 3.2 + 8
+    s.text(24 + labw + (3 * (pw + numw) + 2 * gap) / 2, yb + a * 2.7,
+           "change in the correct share, trained minus base", size=a, fill=INK2, anchor="middle")
+    s.h = yb + a * 3.2 + 8
     return s.save("f1_hidden_rule.svg")
 
 
