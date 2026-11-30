@@ -297,7 +297,7 @@ class Panel {
 
 // ---------------------------------------------------------------- figure widths, in inches (a column's text width is INNER)
 
-const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f5a: INNER, f5b: INNER };
+const FIG = { f0: INNER, f1: INNER, f2: INNER, f3: INNER, f5a: INNER, f5c: INNER };
 
 // ---------------------------------------------------------------- content
 //
@@ -354,8 +354,8 @@ const limits = new Panel(null, "Limits and next")
     "One model size, one seed per arm, 60 training steps. \"Rare answers did not move\" holds for that budget.",
     "Study 1's teacher is the same small model, and its scores favor long answers (correlation 0.76).",
     "Study 3 can only see large effects: 64 tokens per method, 8 + 8 endings each.",
-    "Study 2's checkpoint was sampled once per problem, 16% of its responses hit the token limit, and its exact " +
-    "starting model is unconfirmed.",
+    "Study 2 compares a fully trained checkpoint, sampled once per problem. It does not isolate what punishing " +
+    "doubt phrases does, and 16% of the checkpoint's responses hit the token limit.",
     "Next: force the right rule into some samples and see if feedback on the student's own answers keeps it. A " +
     "second seed.",
   ], 22, { name: "limits", gap: 0.16 });
@@ -382,9 +382,9 @@ function bandCell(arm, band) {
 // rollouts), its audit of OPSA's rule, and reports/2026-11-29_teacher_selected_tokens.md for the teacher's tokens
 const BAND_ARMS = [
   ["base_B", "Noise floor", "The base model sampled again. Changes this small are noise."],
-  ["opsa", "OPSA", "More answers end with no final answer (9% to 22%). Its rule hits correct answers hardest: a " +
+  ["opsa", "OPSA", "More responses give no final answer (9% to 22%). Its rule also hits correct answers hardest: a " +
     "correct guess is built from less likely tokens."],
-  ["random", "Random", "Mostly stops answering: 30% of answers have no final answer."],
+  ["random", "Random", "Mostly stops answering: 30% of responses give no final answer."],
   ["answer_key", "Answer key", "Answers shrink to one line asserting the usual reading (24 tokens, from 144). Helps " +
     "only where that reading is right."],
   ["teacher_sel", "Teacher-selected", "The teacher punishes the student's guessing words (\"the symbol represents a " +
@@ -392,8 +392,8 @@ const BAND_ARMS = [
     "(a + b + 1 for every symbol)."],
   ["teacher_neg", "Teacher, negative only", "The same: confident, made-up rules. Other wrong answers rise from 48% " +
     "to 89%."],
-  ["teacher_both", "Teacher, both signs", "Settles on one rule, a\u00A0+\u00A0b, in 111 of 128 answers: right for " +
-    "one common operator, wrong for every rare one."],
+  ["teacher_both", "Teacher, both signs", "Stops guessing a rule per symbol: it reads almost every symbol as plain " +
+    "addition, a\u00A0+\u00A0b (111 of 128 answers). Right for two common operators, wrong for the rest."],
   ["sft", "SFT", "Learns the rules: the only arm whose training text contains them."],
 ];
 const bandRows = [
@@ -414,8 +414,10 @@ const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew
     { ...GRAY, name: "study 1 terms" })
   .fig("f1_hidden_rule.png", FIG.f1)
   .right()
-  .text([{ b: "Change in the share of correct answers, " }, "tinted when its interval excludes zero. The tinted +0.02 " +
-    "is a made-up rule that fits a few items by chance."], 20, { ...GRAY, name: "study 1 table caption" })
+  .text([{ b: "Change in the share of correct answers, " }, "tinted when its interval excludes zero. \"No final " +
+    "answer\": the response does not end with one number in its answer box (it boxes a fraction, a formula or " +
+    "nothing). The tinted +0.02 is a made-up rule that fits a few items by chance."], 20,
+    { ...GRAY, name: "study 1 table caption" })
   .table(bandRows, BAND_COLW, 20, "study 1 by band", 0.07)
   .bullets([
     { rq: 1, text: "Punishment alone taught nothing new: rare operators stay inside the noise floor." },
@@ -434,34 +436,35 @@ const study2 = new Panel(4, "Study 2. Side effects on refusals: the mechanism is
     "authors released."], 20, { ...GRAY, name: "study 2 terms" })
   .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
-    [{ b: "The mechanism is there. " }, "OPSA punishes a doubt phrase 58% of the time, three times its 20% average. " +
-    "It almost never punishes the final \"I don't know\" (2%): by then the model is sure."],
+    [{ b: "The mechanism is there. " }, "OPSA punishes a doubt phrase 58% of the time, three times its 20% average, " +
+    "and the final \"I don't know\" almost never (2%). So OPSA training should leave fewer doubt phrases and fewer " +
+    "refusals."],
   ], 22, { name: "mechanism finding" })
   .fig("f3_sum_refusal.png", FIG.f3)
   .bullets([
-    [{ b: "The behavior barely moves. " }, "Among finished answers the checkpoint refuses 0.32 against the base's " +
-    "0.35 (−0.04 [−0.09, +0.01]). A drop like the one from training with rewards is ruled out."],
+    [{ b: "Neither happened. " }, "Among finished answers the checkpoint refuses 0.32 against the base's 0.35 " +
+    "(\u22120.04\u00A0[\u22120.09,\u00A0+0.01]), and it writes more doubt phrases, not fewer: 31 per refusing answer " +
+    "against 3.9. A drop like the one from training with rewards is ruled out."],
   ], 22, { name: "behavior finding" });
 
 const study3 = new Panel(5, "Study 3. Token replay: no sign that the tokens OPSA punishes decide the answer", { rq: [2] })
   .text([{ b: "Why. " }, "An unlikely token is not a bad token, and OPSA cannot tell the difference. Is it pushing " +
     "down tokens that lead to correct answers?"], 22, { name: "study 3 why" })
-  .text([{ b: "Replay. " }, "Take a token a method would punish, then finish the answer 8 times with it kept and 8 " +
-    "times with it swapped for another token. ", { b: "Usefulness U" }, " is the share of correct endings when kept " +
-    "minus the share when swapped: above 0 the token helps, near 0 it does not decide the answer. 64 tokens per " +
-    "method. Teacher here: Qwen3-4B."], 20, { ...GRAY, name: "study 3 terms" })
+  .text([{ b: "Method. " }, "The base model answers MATH-500 benchmark problems. Each method marks the tokens it " +
+    "would punish in those answers, and 64 per method are replayed as below. ", { b: "Usefulness U" },
+    " is the share of correct endings with the token kept minus the share with it swapped. Above 0, the token " +
+    "helps. Near 0, it does not decide the answer. Teacher here: Qwen3-4B."], 20, { ...GRAY, name: "study 3 terms" })
+  .fig("f5c_replay_method.png", FIG.f5c)
   .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
     [{ b: "OPSA's tokens do not decide the answer. " }, "With the token kept, 38% of endings are correct. With it " +
     "swapped, 40% (U = −0.03 [−0.08, +0.01])."],
     [{ b: "Random tokens look useful (+0.07), " }, "mostly through near-certain tokens in correct answers, where a " +
     "swap often breaks the answer."],
-  ], 22, { name: "study 3 findings" })
-  .fig("f5b_token_types.png", FIG.f5b)
-  .bullets([
-    [{ b: "OPSA follows predictability, not correctness. " }, "It picks words (59%, against 33% of all tokens), " +
-    "rarely digits (2%). And the 45 words replayed do not decide the answer: 36% correct kept, 38% swapped."],
-  ], 22, { name: "study 3 selection finding" });
+    [{ b: "OPSA follows predictability, not correctness. " }, "It picks words (59% of its tokens, against 33% of all " +
+    "tokens), rarely digits (2%). The 45 words replayed do not decide the answer either: 36% correct kept, 38% " +
+    "swapped."],
+  ], 22, { name: "study 3 findings" });
 
 // ---------------------------------------------------------------- the slide
 

@@ -13,6 +13,7 @@ The layout adapts to the type size: label columns are measured from the text, pl
 Every number comes from reports/*_tables/*.csv; nothing is typed in by hand except the schematic in f0.
 """
 import argparse
+import math
 import re
 from pathlib import Path
 
@@ -326,7 +327,7 @@ def fig_premise():
     labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
     px = 24 + labw
     pw = W - px - tw("0.66", T["AS"]) - 40
-    pitch = T["ROW"] * 1.05
+    pitch = T["ROW"] * 0.9
     rows_h = len(PREMISE_ROWS) * pitch
     ax = Axes(s, px, y0, pw, rows_h, 0, 0.75)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of these tokens that OPSA punishes") + 8
@@ -362,7 +363,7 @@ def fig_sum_behavior():
     dw = tw("OPSA minus base, 95% interval", T["AS"]) + 16
     px = 24 + labw
     pw = W - px - dw - 40
-    pitch = T["ROW"] * 0.95
+    pitch = T["ROW"] * 0.85
     rows_h = len(SUM_ROWS) * pitch
     ax = Axes(s, px, y0 + T["AS"] * 1.6, pw, rows_h, 0, 0.9)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6, 0.8], fmt=plain, label="share of responses") + 8
@@ -506,7 +507,7 @@ def fig_replay():
     labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
     px = 24 + labw
     pw = W - px - tw("+0.07", T["AS"]) - 60
-    pitch = T["ROW"] * 0.85
+    pitch = T["ROW"] * 1.0
     rows_h = len(RULES) * pitch
     ax = Axes(s, px, y0, pw, rows_h, -0.2, 0.2)
     ax.xaxis([-0.2, -0.1, 0, 0.1, 0.2], zero=0)
@@ -520,6 +521,49 @@ def fig_replay():
     s.text(ax.X(0.2), ya, "keeping the token helps", size=T["AS"], fill=INK2, anchor="end")
     s.h = ya + T["AS"] * 0.9
     return s.save("f5a_replay_usefulness.svg")
+
+
+def _box(svg, x, y, w, h, fill, stroke="none"):
+    svg.path(f"M{x:.1f},{y:.1f} h{w:.1f} v{h:.1f} h-{w:.1f} z", stroke, 2 if stroke != "none" else 0, fill)
+
+
+def _arrow(svg, x1, y1, x2, y2, color=INK2):
+    ang, L = math.atan2(y2 - y1, x2 - x1), 10
+    svg.line(x1, y1, x2 - 4 * math.cos(ang), y2 - 4 * math.sin(ang), stroke=color, width=2)
+    pts = [(x2 - L * math.cos(ang + d), y2 - L * math.sin(ang + d)) for d in (-0.45, 0.45)]
+    svg.path(f"M{x2:.1f},{y2:.1f} L{pts[0][0]:.1f},{pts[0][1]:.1f} L{pts[1][0]:.1f},{pts[1][1]:.1f} z", "none", 0, color)
+
+
+def fig_replay_method():
+    """How one token is scored by replay: a schematic, with example numbers."""
+    W = 1000
+    s = SVG(W)
+    y0 = title(s, "Study 3. How replay scores one token",
+               "Schematic with example numbers. Each method's 64 tokens are scored this way.")
+    fs, a = T["FS"], T["AS"]
+    bh = fs * 2.3
+    y1, y2 = y0 + 6, y0 + 6 + bh + fs * 2.8             # the two branches
+    yc = (y1 + y2) / 2                                  # the answer strip sits between them
+    mid = lambda y: y + bh / 2 + fs * 0.35              # text baseline centred in a box
+    # 1. the answer so far, and the token a method would punish
+    _box(s, 24, yc, 262, bh, GRID)
+    s.text(24 + 131, mid(yc), "the model's answer so far", anchor="middle")
+    _box(s, 292, yc, 96, bh, ORANGE)
+    s.text(292 + 48, mid(yc), "a token", fill="#ffffff", anchor="middle", weight=600)
+    s.text(388, yc + bh + a * 1.5, "one the method would punish", size=a, fill=INK2, anchor="end")
+    # 2. two ways to go on from that point
+    for y, label in ((y1, "keep the token"), (y2, "swap it for another token")):
+        _arrow(s, 392, yc + bh / 2, 446, y + bh / 2)
+        _box(s, 450, y, 252, bh, SURFACE, stroke=BLUE)
+        s.text(450 + 126, mid(y), label, anchor="middle")
+        _arrow(s, 706, y + bh / 2, 740, y + bh / 2)
+    # 3. grade the endings
+    s.text(748, mid(y1), "finish 8 times: 6 correct")
+    s.text(748, mid(y2), "finish 8 times: 4 correct")
+    yu = y2 + bh + fs * 1.9
+    s.text(450, yu, "U = 6/8 \u2212 4/8 = +0.25: this token helps, so punishing it would hurt", weight=600)
+    s.h = yu + a * 0.9
+    return s.save("f5c_replay_method.svg")
 
 
 def fig_token_types():
@@ -557,7 +601,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     configure(args.scale, args.surface, args.out)
     for f in (fig_mechanism, fig_hidden_rule, fig_premise, fig_sum_behavior, fig_passk_curves,
-              fig_passk_budget, fig_passk_groups, fig_replay, fig_token_types):
+              fig_passk_budget, fig_passk_groups, fig_replay, fig_replay_method, fig_token_types):
         print(f())
 
 
