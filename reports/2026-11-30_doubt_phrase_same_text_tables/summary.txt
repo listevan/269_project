@@ -1,0 +1,44 @@
+48 responses, 33307 tokens; finished 31, with an answer box 32, with a doubt phrase 19, doubt phrases 70
+all tokens: n = 33307 in 48 responses
+    probability, median: base 0.999, checkpoint 1.000; mean: base 0.843, checkpoint 0.824
+    mean change -0.019 [-0.024, -0.015]; over matched tokens +0.000 [-0.005, +0.005]
+    checkpoint gives it more than the base: 0.43; top choice of the base 0.89, of the checkpoint 0.83; in OPSA's punished set 0.20
+    how decided each model is there: top choice's probability, mean base 0.886, checkpoint 0.974, change +0.088 [+0.076, +0.101]
+    written token between 0.1 and 0.9: base 0.26, checkpoint 0.05, change -0.21 [-0.24, -0.19]; above 0.9: base 0.70, checkpoint 0.80; below 0.1: base 0.04, checkpoint 0.15
+tokens in OPSA's punished set: n = 6661 in 48 responses
+    probability, median: base 0.341, checkpoint 0.005; mean: base 0.346, checkpoint 0.327
+    mean change -0.019 [-0.031, -0.008]; over matched tokens -0.004 [-0.016, +0.009]
+    checkpoint gives it more than the base: 0.35; top choice of the base 0.43, of the checkpoint 0.33; in OPSA's punished set 1.00
+    how decided each model is there: top choice's probability, mean base 0.559, checkpoint 0.911, change +0.352 [+0.341, +0.362]
+    written token between 0.1 and 0.9: base 0.81, checkpoint 0.14, change -0.68 [-0.70, -0.66]; above 0.9: base 0.00, checkpoint 0.26; below 0.1: base 0.19, checkpoint 0.60
+tokens outside it: n = 26646 in 48 responses
+    probability, median: base 1.000, checkpoint 1.000; mean: base 0.967, checkpoint 0.949
+    mean change -0.019 [-0.024, -0.014]; over matched tokens +0.001 [-0.005, +0.006]
+    checkpoint gives it more than the base: 0.45; top choice of the base 1.00, of the checkpoint 0.95; in OPSA's punished set 0.00
+    how decided each model is there: top choice's probability, mean base 0.967, checkpoint 0.990, change +0.022 [+0.017, +0.027]
+    written token between 0.1 and 0.9: base 0.12, checkpoint 0.03, change -0.10 [-0.12, -0.08]; above 0.9: base 0.88, checkpoint 0.94; below 0.1: base 0.00, checkpoint 0.04
+doubt phrase, first token: n = 70 in 19 responses
+    probability, median: base 0.662, checkpoint 0.592; mean: base 0.587, checkpoint 0.516
+    mean change -0.071 [-0.155, +0.009]; over matched tokens -0.037 [-0.126, +0.045]
+    checkpoint gives it more than the base: 0.49; top choice of the base 0.71, of the checkpoint 0.54; in OPSA's punished set 0.54
+    how decided each model is there: top choice's probability, mean base 0.682, checkpoint 0.905, change +0.224 [+0.161, +0.292]
+    written token between 0.1 and 0.9: base 0.74, checkpoint 0.14, change -0.60 [-0.71, -0.49]; above 0.9: base 0.19, checkpoint 0.44; below 0.1: base 0.07, checkpoint 0.41
+doubt phrase in OPSA's punished set: n = 38 in 16 responses
+    probability, median: base 0.320, checkpoint 0.028; mean: base 0.364, checkpoint 0.295
+    mean change -0.069 [-0.207, +0.075]; over matched tokens -0.051 [-0.191, +0.085]
+    checkpoint gives it more than the base: 0.37; top choice of the base 0.47, of the checkpoint 0.32; in OPSA's punished set 1.00
+    how decided each model is there: top choice's probability, mean base 0.539, checkpoint 0.892, change +0.354 [+0.265, +0.437]
+    written token between 0.1 and 0.9: base 0.87, checkpoint 0.13, change -0.74 [-0.86, -0.58]; above 0.9: base 0.00, checkpoint 0.21; below 0.1: base 0.13, checkpoint 0.66
+doubt phrase outside it: n = 32 in 15 responses
+    probability, median: base 0.846, checkpoint 0.996; mean: base 0.852, checkpoint 0.779
+    mean change -0.073 [-0.169, +0.045]; over matched tokens -0.021 [-0.121, +0.097]
+    checkpoint gives it more than the base: 0.62; top choice of the base 1.00, of the checkpoint 0.81; in OPSA's punished set 0.00
+    how decided each model is there: top choice's probability, mean base 0.852, checkpoint 0.920, change +0.069 [-0.023, +0.134]
+    written token between 0.1 and 0.9: base 0.59, checkpoint 0.16, change -0.44 [-0.58, -0.28]; above 0.9: base 0.41, checkpoint 0.72; below 0.1: base 0.00, checkpoint 0.12
+spots where the base model's top choice is under 0.9: n = 9753 in 48 responses
+    probability, median: base 0.531, checkpoint 0.276; mean: base 0.501, checkpoint 0.470
+    mean change -0.031 [-0.044, -0.020]; over matched tokens -0.000 [-0.012, +0.011]
+    checkpoint gives it more than the base: 0.47; top choice of the base 0.63, of the checkpoint 0.47; in OPSA's punished set 0.66
+    how decided each model is there: top choice's probability, mean base 0.629, checkpoint 0.923, change +0.293 [+0.287, +0.299]
+    written token between 0.1 and 0.9: base 0.89, checkpoint 0.13, change -0.76 [-0.78, -0.74]; above 0.9: base 0.00, checkpoint 0.40; below 0.1: base 0.11, checkpoint 0.46
+change by base probability (all tokens): 0.00-0.05: +0.008 (n 717), 0.05-0.10: +0.025 (n 520), 0.10-0.20: +0.014 (n 901), 0.20-0.35: -0.009 (n 1277), 0.35-0.50: -0.032 (n 1344), 0.50-0.65: -0.032 (n 1488), 0.65-0.80: -0.062 (n 1874), 0.80-0.90: -0.061 (n 1822), 0.90-0.99: -0.049 (n 3908), 0.99-1.00: -0.007 (n 19456)

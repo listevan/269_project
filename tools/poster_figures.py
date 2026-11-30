@@ -282,15 +282,14 @@ def fig_hidden_rule():
     s = SVG(W)
     y0 = title(s, "Study 1. Change in the share of correct answers after 60 training steps",
                "One dot per training arm with its 95% interval. The number is the change, bold when the interval "
-               "excludes zero. Base rate: how often the base model is already right. Scored on number pairs not "
-               "used in training.")
+               "excludes zero. Scored on number pairs not used in training.")
     a = T["AS"]
     labw = max(tw(l, T["FS"]) for _, l in ARMS) + 20
     numw = tw("+0.47", a) + 12                     # the number column beside each plot
     gap = 22
     pw = (W - 48 - labw - 3 * numw - 2 * gap) / 3
     top = y0 + T["FS"] * 2.7
-    pitch = T["ROW"] * 1.0
+    pitch = T["ROW"] * 0.85
     rows_h = len(ARMS) * pitch
     ys = row_labels(s, 24, [l for _, l in ARMS], top, pitch)
     fmt = lambda v: "0.00" if abs(v) < 0.005 else f"{v:+.2f}".replace("-", "\u2212")
@@ -313,7 +312,8 @@ def fig_hidden_rule():
                    weight=600 if sure else None)
     yb = top + rows_h
     s.text(24 + labw + (3 * (pw + numw) + 2 * gap) / 2, yb + a * 2.7,
-           "change in the correct share, trained minus base", size=a, fill=INK2, anchor="middle")
+           "change in the share of correct answers (0.10 = 10 points), trained minus base", size=a, fill=INK2,
+           anchor="middle")
     s.h = yb + a * 3.2 + 8
     return s.save("f1_hidden_rule.svg")
 
@@ -325,8 +325,8 @@ PREMISE_ROWS = [
     (None, "an average token"),
     ("refusal: first content token of the boxed refusal", "the final answer \"I don't know\""),
     ("hedge phrase in the reasoning of refusing responses: first token",
-     "a doubt phrase before a refusal (\"cannot be determined\")"),
-    ("hedge phrase in the reasoning of false-answer responses: first token", "a doubt phrase before a false answer"),
+     "a doubt phrase in a refusal (\"cannot be determined\")"),
+    ("hedge phrase in the reasoning of false-answer responses: first token", "a doubt phrase in a response that answers anyway"),
 ]
 
 
@@ -336,8 +336,8 @@ def fig_premise():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 2, mechanism. Which parts of a refusal does OPSA punish?",
-               "Share of each kind of token inside OPSA's punished set (its least likely 20%), in the base model's "
-               "answers to the 284 unanswerable problems. Lines are 95% intervals.")
+               "How often each kind of token falls in OPSA's punished set (its least likely 20%), in the base "
+               "model's responses to the 284 unanswerable problems. Lines are 95% intervals.")
     labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
     px = 24 + labw
     pw = W - px - tw("0.66", T["AS"]) - 40
@@ -368,7 +368,7 @@ def fig_sum_behavior():
     cb, co, cd = d.columns[3], d.columns[4], d.columns[5]
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 2, behavior. Did OPSA training remove refusals? Not in finished answers.",
+    y0 = title(s, "Study 2, behavior. Did OPSA training remove refusals? Not in finished responses.",
                "The released OPSA checkpoint against the base model on the same 284 problems.")
     y0 = legend(s, 24, y0, [(BLUE_LIGHT, "base model (2 seeds \u00d7 8 samples, limit 4,096 tokens)"),
                             (BLUE, "OPSA checkpoint (1 sample, limit 16,384 tokens)")], maxx=W - 24) + 6
@@ -507,15 +507,15 @@ def fig_passk_groups():
 RULES = [("OPSA: lowest 20% log-prob", "OPSA: its least likely 20%"),
          ("Random 20%", "random 20%"),
          ("Teacher-negative 20%", "teacher: 20% it likes least"),
-         ("NSR: failed responses", "all tokens of failed answers")]
+         ("NSR: failed responses", "every token of a wrong response")]
 
 
 def fig_replay():
     u = pd.read_csv(REP / "2026-10-22_pilot_qwen3-1.7b_tables/usefulness.csv").set_index("rule")
     W = 1000
     s = SVG(W)
-    y0 = title(s, "Study 3. Does a punished token help the answer? Usefulness U by method",
-               "64 tokens per method; lines are 95% intervals. The teacher here is Qwen3-4B.")
+    y0 = title(s, "Study 3. Does a punished token help the answer? Usefulness U by selection",
+               "64 tokens per selection; lines are 95% intervals. The teacher here is Qwen3-4B.")
     labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
     px = 24 + labw
     pw = W - px - tw("+0.07", T["AS"]) - 60
@@ -559,10 +559,10 @@ def fig_replay_method():
     mid = lambda y: y + bh / 2 + fs * 0.35              # text baseline centred in a box
     # 1. the answer so far, and the token a method would punish
     _box(s, 24, yc, 262, bh, GRID)
-    s.text(24 + 131, mid(yc), "the model's answer so far", anchor="middle")
+    s.text(24 + 131, mid(yc), "the model's response so far", anchor="middle")
     _box(s, 292, yc, 96, bh, ORANGE)
     s.text(292 + 48, mid(yc), "a token", fill="#ffffff", anchor="middle", weight=600)
-    s.text(388, yc + bh + a * 1.5, "one the method would punish", size=a, fill=INK2, anchor="end")
+    s.text(388, yc + bh + a * 1.5, "one a selection would punish", size=a, fill=INK2, anchor="end")
     # 2. two ways to go on from that point
     for y, label in ((y1, "keep the token"), (y2, "swap it for another token")):
         _arrow(s, 392, yc + bh / 2, 446, y + bh / 2)

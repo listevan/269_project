@@ -24,9 +24,9 @@ it keeps its refusals.
 | Column | Panels |
 |---|---|
 | 1 | 1 Background and research questions: what OPSA is and the gain its authors report, then each research question with its own reason, and the mechanism (f0). 2 Methods: the arms table and how to read the numbers. Limits and next, unnumbered. |
-| 2 and 3, top | 3 Study 1, the hidden rule, across both columns. Left: the dot plot (f1) with three groups of operators (rare, uncommon, common) and the change as a number beside every dot, bold when its interval excludes zero. Right: a two-column table (arm, what it did to the answers, no numbers), a short text on why the common operators lose, and the findings, which read each ingredient one level further. |
-| 2, below | 4 Study 2, refusals: which parts of a refusal OPSA punishes (f2, four bars), what the released checkpoint does (f3, four rows), and what was measured to change instead: doubt phrases per refusing answer, their probability, the certainty at the answer box, length and repetition. No prediction sentence. |
-| 3, below | 5 Study 3, token replay: how one token is scored (f5c, schematic), usefulness by method (f5a, one chart), that the swap token is rarely a spared one (OPSA's cutoff is a probability near 0.9, so at 50 or more of its 64 spots any swap token would be punished too), why the checkpoint can still score higher (the pass@k run), and the digit shares in words. The token-kinds chart f5b is off the poster. |
+| 2 and 3, top | 3 Study 1, the hidden rule, across both columns. Left: the dot plot (f1) with three groups of operators (rare, uncommon, common) and the change as a number beside every dot, bold when its interval excludes zero, and under it why OPSA hurts the common operators. Right: a two-column table (arm, what it did to the responses, no numbers) and the findings, which read each ingredient one level further. |
+| 2, below | 4 Study 2, refusals: which parts of a refusal OPSA punishes (f2, four bars), what the released checkpoint does (f3, four rows), and three findings: refusals stay, the doubt stays while the model becomes decided (the same-text check, `reports/2026-11-30_doubt_phrase_same_text.md`), and the cost is length. |
+| 3, below | 5 Study 3, token replay: how one token is scored (f5c, schematic), usefulness by selection (f5a, one chart), that the swap token is rarely a spared one, that the tokens deciding an answer are the ones the model is sure of, and that the checkpoint's gain is bought with length. The token-kinds chart f5b is off the poster. |
 
 Panel 1 leads into the two questions with one sentence, names the sharpening tax under RQ1 and says what each
 ingredient of RQ2 is. A references line sits in the bottom margin: OPSA, the Sharpening Tax, and the SUM paper.
@@ -271,3 +271,11 @@ Colors: blue #2a78d6 and orange #eb6834 (two series), light blue #86b6ef for "be
 3. Re-check novelty against the fork github.com/duterscmy/On-Policy-Self-Adaptation before submission.
 4. Optional runs if time allows: a second seed of OPSA and teacher-both; study 1's adapters through the SUM
    pipeline; 32 + 32 continuations at the replay positions.
+
+## Wording, after the 2026-11-30 audit
+
+One word per thing across the poster: "response" for everything the model writes and "final answer" for the boxed
+result; "rule" only for the hidden task rule, "selection" for a choice of tokens to punish; "hidden rule" for the
+task's and "invented rule" for the student's; "punish" as the verb; "wrong", not "false" or "failed"; "unanswerable";
+"refusal" for a response whose final answer is "I don't know"; "doubt phrase"; "finished" for a response that gives a
+final answer; "base model"; percentages in running text, proportions on figure axes.

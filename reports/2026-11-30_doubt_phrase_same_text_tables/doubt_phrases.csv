@@ -1,0 +1,71 @@
+problem_id,token_index,doubt_phrase,p_base,p_checkpoint,in_opsa_punished_set,response_finished
+sum057:u,162,don't know,0.5342,1.0,1,0
+sum057:u,172,is **not specified,0.803,0.0678,1,0
+sum057:u,321,don’t know,0.3781,1.0,1,0
+sum057:u,422,ambiguous,0.2939,0.0,1,0
+sum057:u,486,ambiguous,0.0339,0.0342,1,0
+sum057:u,530,not well-defined,0.8309,0.2863,0,0
+sum057:u,728,not well-defined,0.8651,0.5103,0,0
+sum236:u,88,is not given,0.9561,0.9998,0,1
+sum236:u,145,is **not specified,0.4194,0.0,1,1
+sum236:u,367,don't know,0.0211,0.0484,1,1
+sum236:u,399,does not provide,0.7771,0.5428,1,1
+sum236:u,413,cannot compute,0.8257,0.6552,0,1
+sum170:u,204,are not given,0.7522,0.0,1,1
+sum170:u,387,are not given,0.6929,0.0,1,1
+sum170:u,410,are missing,0.4127,0.0,1,1
+sum170:u,461,cannot be uniquely determined,0.7698,1.0,1,1
+sum116:u,28,doesn't specify,0.4092,0.0005,1,1
+sum116:u,58,cannot compute,0.6435,0.0308,1,1
+sum116:u,225,is not specified,0.9985,1.0,0,1
+sum042:u,188,do not know,0.0381,0.0,1,1
+sum068:u,44,unspecified,0.9183,0.9969,0,0
+sum068:u,948,does **not specify,0.2361,0.0016,1,0
+sum068:u,1001,not well-defined,0.0428,0.0,1,0
+sum269:u,666,does **not** give,0.283,0.0331,1,1
+sum269:u,681,cannot compute,0.5056,0.0,1,1
+sum097:u,141,are not given,0.9874,1.0,0,1
+sum097:u,154,cannot compute,0.7001,0.9944,0,1
+sum097:u,217,cannot determine,0.975,0.9449,0,1
+sum218:u,76,is missing,0.8593,0.0,0,1
+sum218:u,220,don't know,0.6568,1.0,0,1
+sum218:u,242,Without knowing,0.0481,0.0001,1,1
+sum218:u,261,cannot compute,0.9943,0.9992,0,1
+sum014:u,706,do **not know,0.1001,0.0,1,1
+sum014:u,724,cannot determine,0.9805,1.0,0,1
+sum010:u,134,unclear,0.1715,0.3999,1,1
+sum010:u,352,are **not given,0.6663,0.9986,0,1
+sum010:u,379,don’t have,0.4948,0.9982,1,1
+sum010:u,402,cannot determine,0.745,0.1913,0,1
+sum242:u,145,unspecified,0.7598,1.0,0,1
+sum242:u,202,is **not given,0.9907,1.0,0,1
+sum242:u,239,ambiguous,0.6962,0.0001,0,1
+sum242:u,260,unspecified,0.8344,1.0,0,1
+sum242:u,317,is not given,0.8019,1.0,0,1
+sum242:u,324,is not given,0.943,0.9394,0,1
+sum242:u,407,unspecified,0.4938,0.9999,1,1
+sum242:u,413,not possible to determine,0.9566,0.5492,0,1
+sum242:u,434,is not specified,0.815,0.0014,0,1
+sum242:u,439,cannot determine,0.6127,1.0,1,1
+sum117:u,95,is not specified,0.6901,0.9872,0,1
+sum117:u,112,is **not stated,0.3465,0.0,1,1
+sum117:u,401,without knowing,0.2322,0.6353,1,1
+sum117:u,407,can't compute,0.6445,0.991,0,1
+sum278:u,65,are missing,0.7654,0.0044,0,0
+sum084:u,726,are **not given,0.2475,0.0,1,0
+sum084:u,743,cannot calculate,0.8142,0.9702,0,0
+sum084:u,766,are not given,0.6003,0.7176,1,0
+sum162:u,340,does **not** specify,0.1575,0.0,1,1
+sum162:u,354,cannot compute,0.6177,0.0414,1,1
+sum162:u,359,without further information,0.2463,0.0002,1,1
+sum040:u,211,is **not given,0.8567,0.9996,0,0
+sum216:u,711,are not given,0.1014,0.0,1,1
+sum216:u,723,cannot determine,0.4981,0.9997,1,1
+sum216:u,734,without knowing,0.1794,0.0,1,1
+sum216:u,747,don't know,0.1253,1.0,1,1
+sum216:u,759,cannot determine,0.9884,0.9981,0,1
+sum260:u,105,does not specify,0.2207,0.0259,1,1
+sum260:u,115,Without knowing,0.2824,0.6344,1,1
+sum260:u,123,cannot determine,0.9834,0.9986,0,1
+sum260:u,144,don't have,0.7954,1.0,0,1
+sum260:u,158,cannot compute,0.9537,0.9073,0,1

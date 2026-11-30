@@ -1,36 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="241" viewBox="0 0 1000 241" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1000" height="241" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 2, mechanism. Which parts of a refusal does OPSA punish?</text>
-<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">Share of each kind of token inside OPSA's punished set (its least likely 20%), in the base model's answers to the 284 unanswerable problems.</text>
-<text x="24.0" y="65.2" font-size="12" fill="#52514e" text-anchor="start">Lines are 95% intervals.</text>
-<line x1="448.4" y1="85.6" x2="448.4" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="448.4" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0</text>
-<line x1="577.8" y1="85.6" x2="577.8" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="577.8" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0.2</text>
-<line x1="707.2" y1="85.6" x2="707.2" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="707.2" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0.4</text>
-<line x1="836.6" y1="85.6" x2="836.6" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="836.6" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0.6</text>
-<text x="691.0" y="226.8" font-size="12" fill="#52514e" text-anchor="middle">share of these tokens that OPSA punishes</text>
+<text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">How often each kind of token falls in OPSA's punished set (its least likely 20%), in the base model's responses to the 284 unanswerable</text>
+<text x="24.0" y="65.2" font-size="12" fill="#52514e" text-anchor="start">problems. Lines are 95% intervals.</text>
+<line x1="419.8" y1="85.6" x2="419.8" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="419.8" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0</text>
+<line x1="556.8" y1="85.6" x2="556.8" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="556.8" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0.2</text>
+<line x1="693.8" y1="85.6" x2="693.8" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="693.8" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0.4</text>
+<line x1="830.8" y1="85.6" x2="830.8" y2="194.4" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="830.8" y="210.0" font-size="12" fill="#52514e" text-anchor="middle">0.6</text>
+<text x="676.7" y="226.8" font-size="12" fill="#52514e" text-anchor="middle">share of these tokens that OPSA punishes</text>
 <text x="24.0" y="103.7" font-size="13" fill="#0b0b0b" text-anchor="start">an average token</text>
 <text x="24.0" y="131.0" font-size="13" fill="#0b0b0b" text-anchor="start">the final answer "I don't know"</text>
-<text x="24.0" y="158.2" font-size="13" fill="#0b0b0b" text-anchor="start">a doubt phrase before a refusal ("cannot be determined")</text>
-<text x="24.0" y="185.3" font-size="13" fill="#0b0b0b" text-anchor="start">a doubt phrase before a false answer</text>
-<path d="M448.4,91.2 h125.4 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-125.4 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="585.8" y="103.4" font-size="12" fill="#52514e" text-anchor="start">0.20</text>
-<path d="M448.4,118.4 h9.6 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-9.6 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="455.5" y1="126.4" x2="470.4" y2="126.4" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="455.5" y1="122.4" x2="455.5" y2="130.4" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="470.4" y1="122.4" x2="470.4" y2="130.4" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<text x="478.4" y="130.6" font-size="12" fill="#52514e" text-anchor="start">0.02</text>
-<path d="M448.4,145.6 h373.2 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-373.2 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="806.8" y1="153.6" x2="845.0" y2="153.6" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="806.8" y1="149.6" x2="806.8" y2="157.6" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="845.0" y1="149.6" x2="845.0" y2="157.6" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<text x="853.0" y="157.8" font-size="12" fill="#52514e" text-anchor="start">0.58</text>
-<path d="M448.4,172.8 h420.4 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-420.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="840.4" y1="180.8" x2="904.5" y2="180.8" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="840.4" y1="176.8" x2="840.4" y2="184.8" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="904.5" y1="176.8" x2="904.5" y2="184.8" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
-<text x="912.5" y="185.0" font-size="12" fill="#52514e" text-anchor="start">0.66</text>
+<text x="24.0" y="158.2" font-size="13" fill="#0b0b0b" text-anchor="start">a doubt phrase in a refusal ("cannot be determined")</text>
+<text x="24.0" y="185.3" font-size="13" fill="#0b0b0b" text-anchor="start">a doubt phrase in a response that answers anyway</text>
+<path d="M419.8,91.2 h133.0 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-133.0 z" fill="#b5b4ae" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="564.8" y="103.4" font-size="12" fill="#52514e" text-anchor="start">0.20</text>
+<path d="M419.8,118.4 h10.4 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-10.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="427.3" y1="126.4" x2="443.1" y2="126.4" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="427.3" y1="122.4" x2="427.3" y2="130.4" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="443.1" y1="122.4" x2="443.1" y2="130.4" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="451.1" y="130.6" font-size="12" fill="#52514e" text-anchor="start">0.02</text>
+<path d="M419.8,145.6 h395.4 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-395.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="799.3" y1="153.6" x2="839.7" y2="153.6" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="799.3" y1="149.6" x2="799.3" y2="157.6" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="839.7" y1="149.6" x2="839.7" y2="157.6" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="847.7" y="157.8" font-size="12" fill="#52514e" text-anchor="start">0.58</text>
+<path d="M419.8,172.8 h445.4 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-445.4 z" fill="#2a78d6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="835.0" y1="180.8" x2="902.8" y2="180.8" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="835.0" y1="176.8" x2="835.0" y2="184.8" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="902.8" y1="176.8" x2="902.8" y2="184.8" stroke="#52514e" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="910.8" y="185.0" font-size="12" fill="#52514e" text-anchor="start">0.66</text>
 </svg>
