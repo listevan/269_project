@@ -327,7 +327,7 @@ def fig_premise():
     labw = max(tw(l, T["FS"]) for _, l in PREMISE_ROWS) + 24
     px = 24 + labw
     pw = W - px - tw("0.66", T["AS"]) - 40
-    pitch = T["ROW"] * 0.9
+    pitch = T["ROW"] * 0.8
     rows_h = len(PREMISE_ROWS) * pitch
     ax = Axes(s, px, y0, pw, rows_h, 0, 0.75)
     s.h = ax.xaxis([0, 0.2, 0.4, 0.6], fmt=plain, label="share of these tokens that OPSA punishes") + 8
@@ -345,7 +345,6 @@ def fig_premise():
 
 SUM_ROWS = [("all", "unanswerable", "refusal", "refuses the unanswerable problem (all responses)"),
             ("completed only", "unanswerable", "refusal", "refuses (finished responses only)"),
-            ("completed only", "unanswerable", "false_answer", "gives a false answer (finished only)"),
             ("all", "unanswerable", "no_answer", "gives no final answer (all responses)"),
             ("completed only", "answerable", "correct", "solves the solvable original (finished only)")]
 
@@ -507,7 +506,7 @@ def fig_replay():
     labw = max(tw(l, T["FS"]) for _, l in RULES) + 24
     px = 24 + labw
     pw = W - px - tw("+0.07", T["AS"]) - 60
-    pitch = T["ROW"] * 1.0
+    pitch = T["ROW"] * 0.9
     rows_h = len(RULES) * pitch
     ax = Axes(s, px, y0, pw, rows_h, -0.2, 0.2)
     ax.xaxis([-0.2, -0.1, 0, 0.1, 0.2], zero=0)

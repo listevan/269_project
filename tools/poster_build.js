@@ -353,7 +353,8 @@ const limits = new Panel(null, "Limits and next")
   .bullets([
     "One model size, one seed per arm, 60 training steps. \"Rare answers did not move\" holds for that budget.",
     "Study 1's teacher is the same small model, and its scores favor long answers (correlation 0.76).",
-    "Study 3 can only see large effects: 64 tokens per method, 8 + 8 endings each.",
+    "Study 3 swaps one token in the untrained model. It cannot see what builds up over training, and only large " +
+    "effects show (64 tokens per method, 8 + 8 endings each).",
     "Study 2 compares a fully trained checkpoint, sampled once per problem. It does not isolate what punishing " +
     "doubt phrases does, and 16% of the checkpoint's responses hit the token limit.",
     "Next: force the right rule into some samples and see if feedback on the student's own answers keeps it. A " +
@@ -437,33 +438,38 @@ const study2 = new Panel(4, "Study 2. Side effects on refusals: the mechanism is
   .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
     [{ b: "The mechanism is there. " }, "OPSA punishes a doubt phrase 58% of the time, three times its 20% average, " +
-    "and the final \"I don't know\" almost never (2%). So OPSA training should leave fewer doubt phrases and fewer " +
-    "refusals."],
+    "and the final \"I don't know\" almost never (2%). If punishing a token removed it, OPSA training would leave " +
+    "fewer doubt phrases and fewer refusals."],
   ], 22, { name: "mechanism finding" })
   .fig("f3_sum_refusal.png", FIG.f3)
   .bullets([
     [{ b: "Neither happened. " }, "Among finished answers the checkpoint refuses 0.32 against the base's 0.35 " +
-    "(\u22120.04\u00A0[\u22120.09,\u00A0+0.01]), and it writes more doubt phrases, not fewer: 31 per refusing answer " +
-    "against 3.9. A drop like the one from training with rewards is ruled out."],
+    "(\u22120.04\u00A0[\u22120.09,\u00A0+0.01]), and it writes more doubt phrases: 31 per refusing answer against 3.9."],
+    [{ b: "Likely why. " }, "Punishment moves probability to the model's top choice at each spot (panel 1). A doubt " +
+    "phrase is that choice more often than not (median probability 0.64), and rarer alternatives are punished " +
+    "more. In the checkpoint doubt phrases are near certain (1.0) and repeat in loops."],
   ], 22, { name: "behavior finding" });
 
 const study3 = new Panel(5, "Study 3. Token replay: no sign that the tokens OPSA punishes decide the answer", { rq: [2] })
   .text([{ b: "Why. " }, "An unlikely token is not a bad token, and OPSA cannot tell the difference. Is it pushing " +
     "down tokens that lead to correct answers?"], 22, { name: "study 3 why" })
   .text([{ b: "Method. " }, "The base model answers MATH-500 benchmark problems. Each method marks the tokens it " +
-    "would punish in those answers, and 64 per method are replayed as below. ", { b: "Usefulness U" },
-    " is the share of correct endings with the token kept minus the share with it swapped. Above 0, the token " +
-    "helps. Near 0, it does not decide the answer. Teacher here: Qwen3-4B."], 20, { ...GRAY, name: "study 3 terms" })
+    "would punish, and 64 per method are replayed as below. ", { b: "U" },
+    " near 0: the token does not decide the answer. Teacher here: Qwen3-4B."], 20, { ...GRAY, name: "study 3 terms" })
   .fig("f5c_replay_method.png", FIG.f5c)
   .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
     [{ b: "OPSA's tokens do not decide the answer. " }, "With the token kept, 38% of endings are correct. With it " +
-    "swapped, 40% (U = −0.03 [−0.08, +0.01])."],
-    [{ b: "Random tokens look useful (+0.07), " }, "mostly through near-certain tokens in correct answers, where a " +
-    "swap often breaks the answer."],
-    [{ b: "OPSA follows predictability, not correctness. " }, "It picks words (59% of its tokens, against 33% of all " +
-    "tokens), rarely digits (2%). The 45 words replayed do not decide the answer either: 36% correct kept, 38% " +
-    "swapped."],
+    "swapped, 40% (U = \u22120.03 [\u22120.08, +0.01])."],
+    [{ b: "OPSA can still raise scores another way. " }, "Replay only tests whether it removes tokens that lead to " +
+    "wrong answers. The released checkpoint's first try is right 82% of the time on 100 MATH-500 problems (base " +
+    "68%), in answers 7 times longer with 8 times the self-checking words (\"wait\") per 1,000 tokens."],
+    [{ b: "Random tokens look useful (+0.07) " }, "because most are near-certain tokens, where a swap can break a " +
+    "correct answer. Change the 5 in \"169 \u2212 144 = 25\" and all 8 endings are wrong."],
+    [{ b: "OPSA picks tokens by how unlikely they are, so it skips the numbers. " }, "The model is near certain of " +
+    "the digits it writes: digits are 17% of all tokens but 2% of the tokens OPSA punishes. It punishes words " +
+    "instead (59% of its tokens, 33% of all tokens), and the 45 words we replayed do not decide the answer either " +
+    "(36% correct kept, 38% swapped)."],
   ], 22, { name: "study 3 findings" });
 
 // ---------------------------------------------------------------- the slide

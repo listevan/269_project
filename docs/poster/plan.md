@@ -25,8 +25,8 @@ it keeps its refusals.
 |---|---|
 | 1 | 1 Background and research questions: what OPSA is and the gain its authors report, then each research question with its own reason, and the mechanism (f0). 2 Methods: the arms table and how to read the numbers. Limits and next, unnumbered. |
 | 2 and 3, top | 3 Study 1, the hidden rule, across both columns: the dot plot (f1) on the left; on the right a small table (change in the correct share per arm and base-rate group, no intervals) with what each arm did to the answers, and the findings. |
-| 2, below | 4 Study 2, refusals: which parts of a refusal OPSA punishes (f2, four bars) and what the released checkpoint does (f3). |
-| 3, below | 5 Study 3, token replay: usefulness by method (f5a, one chart) and what OPSA selects (f5b). |
+| 2, below | 4 Study 2, refusals: which parts of a refusal OPSA punishes (f2, four bars), what the released checkpoint does (f3, four rows), and a likely reason the doubt phrases stayed: punishment moves probability to the top choice at each spot, and a doubt phrase usually is that choice. |
+| 3, below | 5 Study 3, token replay: how one token is scored (f5c, schematic), usefulness by method (f5a, one chart), why the checkpoint can still score higher (the pass@k run: first try 0.68 to 0.82, answers 7 times longer), and the digit shares in words (17% of all tokens, 2% of OPSA's). The token-kinds chart f5b is off the poster. |
 
 Panel 1 leads into the two questions with one sentence, names the sharpening tax under RQ1 and says what each
 ingredient of RQ2 is. A references line sits in the bottom margin: OPSA, the Sharpening Tax, and the SUM paper.

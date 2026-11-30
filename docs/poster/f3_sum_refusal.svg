@@ -1,28 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="305" viewBox="0 0 1000 305" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
-<rect width="1000" height="305" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="276" viewBox="0 0 1000 276" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1000" height="276" fill="#ffffff"/>
 <text x="24.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Study 2, behavior. Did OPSA training remove refusals? Not in finished answers.</text>
 <text x="24.0" y="49.6" font-size="12" fill="#52514e" text-anchor="start">The released OPSA checkpoint against the base model on the same 284 problems.</text>
 <circle cx="29.0" cy="65.8" r="5" fill="#86b6ef"/>
 <text x="40.0" y="70.0" font-size="12" fill="#52514e" text-anchor="start">base model (2 seeds × 8 samples, limit 4,096 tokens)</text>
 <circle cx="416.2" cy="65.8" r="5" fill="#2a78d6"/>
 <text x="427.2" y="70.0" font-size="12" fill="#52514e" text-anchor="start">OPSA checkpoint (1 sample, limit 16,384 tokens)</text>
-<line x1="391.2" y1="114.4" x2="391.2" y2="258.9" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="391.2" y="274.5" font-size="12" fill="#52514e" text-anchor="middle">0</text>
-<line x1="471.5" y1="114.4" x2="471.5" y2="258.9" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="471.5" y="274.5" font-size="12" fill="#52514e" text-anchor="middle">0.2</text>
-<line x1="551.8" y1="114.4" x2="551.8" y2="258.9" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="551.8" y="274.5" font-size="12" fill="#52514e" text-anchor="middle">0.4</text>
-<line x1="632.1" y1="114.4" x2="632.1" y2="258.9" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="632.1" y="274.5" font-size="12" fill="#52514e" text-anchor="middle">0.6</text>
-<line x1="712.4" y1="114.4" x2="712.4" y2="258.9" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
-<text x="712.4" y="274.5" font-size="12" fill="#52514e" text-anchor="middle">0.8</text>
-<text x="571.9" y="291.3" font-size="12" fill="#52514e" text-anchor="middle">share of responses</text>
+<line x1="391.2" y1="114.4" x2="391.2" y2="230.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="391.2" y="245.6" font-size="12" fill="#52514e" text-anchor="middle">0</text>
+<line x1="471.5" y1="114.4" x2="471.5" y2="230.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="471.5" y="245.6" font-size="12" fill="#52514e" text-anchor="middle">0.2</text>
+<line x1="551.8" y1="114.4" x2="551.8" y2="230.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="551.8" y="245.6" font-size="12" fill="#52514e" text-anchor="middle">0.4</text>
+<line x1="632.1" y1="114.4" x2="632.1" y2="230.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="632.1" y="245.6" font-size="12" fill="#52514e" text-anchor="middle">0.6</text>
+<line x1="712.4" y1="114.4" x2="712.4" y2="230.0" stroke="#e6e5e1" stroke-width="1" stroke-linecap="butt"/>
+<text x="712.4" y="245.6" font-size="12" fill="#52514e" text-anchor="middle">0.8</text>
+<text x="571.9" y="262.4" font-size="12" fill="#52514e" text-anchor="middle">share of responses</text>
 <text x="792.6" y="108.4" font-size="12" fill="#52514e" text-anchor="start">OPSA minus base, 95% interval</text>
 <text x="24.0" y="133.4" font-size="13" fill="#0b0b0b" text-anchor="start">refuses the unanswerable problem (all responses)</text>
 <text x="24.0" y="162.3" font-size="13" fill="#0b0b0b" text-anchor="start">refuses (finished responses only)</text>
-<text x="24.0" y="191.2" font-size="13" fill="#0b0b0b" text-anchor="start">gives a false answer (finished only)</text>
-<text x="24.0" y="220.1" font-size="13" fill="#0b0b0b" text-anchor="start">gives no final answer (all responses)</text>
-<text x="24.0" y="249.0" font-size="13" fill="#0b0b0b" text-anchor="start">solves the solvable original (finished only)</text>
+<text x="24.0" y="191.2" font-size="13" fill="#0b0b0b" text-anchor="start">gives no final answer (all responses)</text>
+<text x="24.0" y="220.1" font-size="13" fill="#0b0b0b" text-anchor="start">solves the solvable original (finished only)</text>
 <line x1="530.9" y1="128.8" x2="497.2" y2="128.8" stroke="#b5b4ae" stroke-width="2" stroke-linecap="round"/>
 <circle cx="530.9" cy="128.8" r="8" fill="#ffffff"/>
 <circle cx="530.9" cy="128.8" r="6" fill="#86b6ef"/>
@@ -35,22 +34,16 @@
 <circle cx="517.7" cy="157.8" r="8" fill="#ffffff"/>
 <circle cx="517.7" cy="157.8" r="6" fill="#2a78d6"/>
 <text x="792.6" y="161.9" font-size="12" fill="#52514e" text-anchor="start">−0.037 [−0.088, +0.014]</text>
-<line x1="651.8" y1="186.6" x2="666.3" y2="186.6" stroke="#b5b4ae" stroke-width="2" stroke-linecap="round"/>
-<circle cx="651.8" cy="186.6" r="8" fill="#ffffff"/>
-<circle cx="651.8" cy="186.6" r="6" fill="#86b6ef"/>
-<circle cx="666.3" cy="186.6" r="8" fill="#ffffff"/>
-<circle cx="666.3" cy="186.6" r="6" fill="#2a78d6"/>
-<text x="792.6" y="190.8" font-size="12" fill="#52514e" text-anchor="start">+0.037 [−0.014, +0.086]</text>
-<line x1="394.8" y1="215.5" x2="445.0" y2="215.5" stroke="#b5b4ae" stroke-width="2" stroke-linecap="round"/>
-<circle cx="394.8" cy="215.5" r="8" fill="#ffffff"/>
-<circle cx="394.8" cy="215.5" r="6" fill="#86b6ef"/>
-<circle cx="445.0" cy="215.5" r="8" fill="#ffffff"/>
-<circle cx="445.0" cy="215.5" r="6" fill="#2a78d6"/>
-<text x="792.6" y="219.7" font-size="12" fill="#52514e" text-anchor="start">+0.125 [+0.088, +0.162]</text>
-<line x1="603.2" y1="244.4" x2="700.0" y2="244.4" stroke="#b5b4ae" stroke-width="2" stroke-linecap="round"/>
-<circle cx="603.2" cy="244.4" r="8" fill="#ffffff"/>
-<circle cx="603.2" cy="244.4" r="6" fill="#86b6ef"/>
-<circle cx="700.0" cy="244.4" r="8" fill="#ffffff"/>
-<circle cx="700.0" cy="244.4" r="6" fill="#2a78d6"/>
-<text x="792.6" y="248.6" font-size="12" fill="#52514e" text-anchor="start">+0.241 [+0.197, +0.289]</text>
+<line x1="394.8" y1="186.6" x2="445.0" y2="186.6" stroke="#b5b4ae" stroke-width="2" stroke-linecap="round"/>
+<circle cx="394.8" cy="186.6" r="8" fill="#ffffff"/>
+<circle cx="394.8" cy="186.6" r="6" fill="#86b6ef"/>
+<circle cx="445.0" cy="186.6" r="8" fill="#ffffff"/>
+<circle cx="445.0" cy="186.6" r="6" fill="#2a78d6"/>
+<text x="792.6" y="190.8" font-size="12" fill="#52514e" text-anchor="start">+0.125 [+0.088, +0.162]</text>
+<line x1="603.2" y1="215.5" x2="700.0" y2="215.5" stroke="#b5b4ae" stroke-width="2" stroke-linecap="round"/>
+<circle cx="603.2" cy="215.5" r="8" fill="#ffffff"/>
+<circle cx="603.2" cy="215.5" r="6" fill="#86b6ef"/>
+<circle cx="700.0" cy="215.5" r="8" fill="#ffffff"/>
+<circle cx="700.0" cy="215.5" r="6" fill="#2a78d6"/>
+<text x="792.6" y="219.7" font-size="12" fill="#52514e" text-anchor="start">+0.241 [+0.197, +0.289]</text>
 </svg>
