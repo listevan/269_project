@@ -365,26 +365,27 @@ const limits = new Panel(null, "Limits and next")
 
 // Study 1, what each arm did to the responses: reports/2026-11-24_hidden_rule.md (outcome shares, response lengths,
 // final rollouts) and reports/2026-11-29_teacher_selected_tokens.md for the teacher's tokens. The numbers are in
-// the dot plot beside it (f1), so the table carries no number columns.
+// the dot plot beside it (f1). The table's one number column is the mean response length (by_split.csv).
 const ARM_DID = [
-  ["Noise floor", "The base model sampled again."],
-  ["OPSA", "More responses give no final answer (9% to 22%). It also punishes a larger share of a correct " +
-    "response's tokens than of a wrong one's (22% against 20%)."],
-  ["Random", "Loses mainly by not answering. No final answer rises from 9% to 30%."],
-  ["Answer key", "Responses shrink to one line stating the student's most common guess (24 tokens, from 144). That " +
-    "helps only where the guess is right."],
-  ["Teacher-selected", "The teacher punishes the student's talk about not knowing the rule (\"the symbol represents " +
-    "a specific binary operation\"), rarely its numbers. The student then states an invented rule with confidence " +
-    "(a + b + 1 for every symbol)."],
-  ["Teacher, negative only", "The same confident, invented rules. Wrong answers other than the base model's usual " +
-    "one rise from 48% to 89%."],
-  ["Teacher, both signs", "Stops guessing a rule per symbol and treats almost every symbol as plain addition, " +
-    "a + b (111 of 128 responses). That is right for a + b and, with a minus, " +
+  ["Noise floor", "144", "The base model sampled again."],
+  ["OPSA", "117", "More responses give no final answer (9% to 22%). It also punishes a larger share of a correct " +
+    "response's tokens than of a wrong one's (22% against 20%). At 5 times the learning rate, responses grew from " +
+    "143 tokens to the 512-token limit in 24 steps."],
+  ["Random", "91", "Loses mainly by not answering. No final answer rises from 9% to 30%."],
+  ["Answer key", "24", "Responses shrink to one line stating the student's most common guess. That helps only " +
+    "where the guess is right."],
+  ["Teacher-selected", "85", "The teacher punishes the student's talk about not knowing the rule (\"the symbol " +
+    "represents a specific binary operation\"), rarely its numbers. The student then states an invented rule with " +
+    "confidence (a + b + 1 for every symbol)."],
+  ["Teacher, negative only", "82", "The same confident, invented rules. Wrong answers other than the base model's " +
+    "usual one rise from 48% to 89%."],
+  ["Teacher, both signs", "68", "Stops guessing a rule per symbol and treats almost every symbol as plain " +
+    "addition, a + b (111 of 128 responses). That is right for a + b and, with a minus, " +
     "a − b, and wrong for the rest."],
-  ["SFT", "Partly learns the rules. It is the only arm whose training text contains them."],
+  ["SFT", "43", "Partly learns the rules. It is the only arm whose training text contains them."],
 ];
-const armDidRows = [{ cells: ["Arm", "What it did to the responses"] }, ...ARM_DID.map((cells) => ({ cells }))];
-const ARM_DID_COLW = [3.2, INNER - 3.2];
+const armDidRows = [{ cells: ["Arm", "Tokens", "What it did to the responses"] }, ...ARM_DID.map((cells) => ({ cells }))];
+const ARM_DID_COLW = [3.2, 1.2, INNER - 4.4];
 
 const study1 = new Panel(3, "Study 1. Punishment alone never grew a rare correct answer",
   { rq: [1, 2], wide: true })
@@ -403,7 +404,8 @@ const study1 = new Panel(3, "Study 1. Punishment alone never grew a rare correct
     "for \"wrong\"."], 22,
     { name: "study 1 why OPSA hurts common operators" })
   .right()
-  .text([{ b: "No final answer" }, " means the response does not end with one number in its answer box."], 20,
+  .text([{ b: "No final answer" }, " means the response does not end with one number in its box. ", { b: "Tokens" },
+    " is the mean response length."], 20,
     { ...GRAY, name: "study 1 table caption" })
   .table(armDidRows, ARM_DID_COLW, 20, "study 1 what each arm did", 0.07)
   .bullets([
