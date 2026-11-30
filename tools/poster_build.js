@@ -456,8 +456,9 @@ const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", {
     [{ b: "Keeping or swapping an OPSA token shows no difference. " }, "38% of endings are correct with it kept and " +
     "40% with it swapped (U = −0.03 [−0.08, +0.01]). One token at a time, OPSA's punishments neither " +
     "remove mistakes nor destroy good steps."],
-    [{ b: "OPSA marks unsure spots, not bad tokens. " }, "Its least likely 20% reaches up to a probability near " +
-    "0.9, so at 50 or more of its 64 replayed tokens any swap would be punished too."],
+    [{ b: "OPSA marks unsure spots, not bad tokens. " }, "Four in five tokens the model writes have a probability " +
+    "above about 0.9, so OPSA punishes every token below that. At 50 or more of its 64 replayed tokens, any other " +
+    "token at that spot would have been punished too."],
     [{ b: "The tokens that decide an answer are the ones the model is sure of, and OPSA skips them. " }, "Random's " +
     "+0.07 comes from near-certain tokens. Change the 5 in \"169 − 144 = 25\" and all 8 endings are wrong. " +
     "Digits are 17% of all tokens but 2% of OPSA's punished tokens, so it rarely touches a calculation. Words are " +
