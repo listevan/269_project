@@ -308,4 +308,6 @@ responses growing from about 4,500 to 23,000 tokens on AIME24 and calls longer, 
 source of its improvement (Section 5.3.1), while arguing that length alone does not explain it.
 
 `tools/talk_figures.py <out dir> [surface]` draws the charts at slide proportions for the talk deck, without their
-titles. The deck itself is kept outside the repository.
+titles. The talk has 13 slides. `tools/talk_build.js` writes it as `docs/talk/talk.pptx` from the charts in
+`docs/talk/png/` and the speaker notes in `docs/talk/notes.json` (a part to say and a part with detail for
+questions). The web version of the same deck is kept outside the repository.

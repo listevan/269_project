@@ -1,0 +1,211 @@
+{
+ "cover": {
+  "say": [
+   "I am Steven Li, and this is my CS 269 project on punishment-only post-training.",
+   "The question is whether punishing a model’s own tokens can teach it something new, and what that takes away.",
+   "Everything runs on one small model, Qwen3-1.7B."
+  ],
+  "more": [
+   "Timing: 13 slides. About 50 seconds each finishes in 11 minutes. The “say” bullets are the talk. The detail bullets are for questions."
+  ]
+ },
+ "opsa": {
+  "say": [
+   "Post-training usually rewards the behavior we want. OPSA only punishes.",
+   "The model answers questions, and the least likely 20% of its own tokens are pushed down, in right and wrong responses alike. It uses no teacher, no reward and no answer key.",
+   "Its authors report a rise from 13% to 49% on the AIME24 math benchmark for Qwen3-1.7B."
+  ],
+  "more": [
+   "The chips are an illustration, not data. Orange marks the tokens the model was least sure of.",
+   "OPSA never checks whether a response is correct.",
+   "The paper also reports that responses grow from about 4,500 to 23,000 tokens.",
+   "The paper is Ding and Zhang, On-Policy Self-Adaptation (OPSA), arXiv 2608.31046, 2026."
+  ]
+ },
+ "mechanism": {
+  "say": [
+   "This schematic shows why we doubted that punishment can teach. The model wrote “wait” here, so “wait” is punished.",
+   "Its probability falls from 0.08 to 0.02, and the top choice takes the freed probability, from 0.55 to 0.67.",
+   "So punishment should reinforce what the model already favors. It has no way to point at a new answer."
+  ],
+  "more": [
+   "Only tokens the model actually wrote are punished. “we” and “I don’t” are just as unlikely, but the model did not write them at this spot.",
+   "In the equation, z(k) is the logit of token k, p(k) its probability, y the token the model wrote, A its advantage (negative when punished) and η the learning rate.",
+   "For the written token the logit moves by η·A·(1 − p(y)), which is negative. For every other token it moves by −η·A·p(k), which is positive and proportional to that token’s probability.",
+   "The other small tokens fall slightly after renormalizing, because their push is smaller than the average.",
+   "The equation is exact for the output logits at that spot. The weights are shared, so other spots move too.",
+   "The numbers are made up."
+  ]
+ },
+ "questions": {
+  "say": [
+   "Question 1: can punishment alone make a rare correct answer more common, and which rare good behaviors does it suppress?",
+   "Question 2: what has to be added to punishment before the model learns something new?",
+   "Study 1 takes both questions. Study 2 looks at refusals. Study 3 looks at the punished tokens themselves."
+  ],
+  "more": [
+   "Background for question 1: post-training is known to charge a “sharpening tax” (Oh et al., arXiv 2610.01509). The first try gets better, while answers the model reached only on some tries are lost.",
+   "The two rare behaviors we test are following a hidden rule and admitting that a problem is unanswerable."
+  ]
+ },
+ "s1-setup": {
+  "say": [
+   "Study 1 uses a hidden rule. The model sees only “Compute 7 # 4” and must guess what the symbol means. Here the rule is 2a + b, so the answer is 18.",
+   "There are twelve rules, grouped by how often the base model already gets them right: 7 rare, 2 uncommon and 3 common. If punishment can teach something new, the rare group should move.",
+   "We train seven arms from the same model, and each adds more outside information. OPSA and Random use nothing. Answer key adds a right-or-wrong grade. Three arms add a teacher that knows the rule, and the last of them is on-policy self-distillation. SFT is shown worked examples."
+  ],
+  "more": [
+   "THE TASK",
+   "Why a hidden rule: the right answer starts rare, and we know exactly how rare.",
+   "Rare operators are under 5%, with rules like 2a + b. Uncommon ones are at 5 to 20% (ab + 1 and min(a, b)). Common ones are at 27 to 44% (a + b, a − b and |a − b|).",
+   "THE ARMS",
+   "OPSA punishes its own least likely 20% of tokens. Random punishes the same number picked at random, which tests the selection.",
+   "Answer key applies OPSA’s selection only inside wrong responses. It never shows the right answer.",
+   "The teacher is the same model with the rule in its prompt. It only scores the student’s tokens.",
+   "Teacher-selected punishes the 20% the teacher likes least. Negative only punishes every token the teacher likes less than the student did. Both signs also rewards tokens it likes more.",
+   "Teacher, both signs is on-policy self-distillation (OPSD) with the rule in the teacher’s prompt. Each token the student wrote gets the weight log p(teacher) − log p(student), clipped at ±5, so it is rewarded where the teacher likes it more and punished where it likes it less.",
+   "It differs from a textbook OPSD in one way: it uses only the token the student sampled at each position, not the full next-token distribution.",
+   "SFT is plain supervised fine-tuning on worked examples.",
+   "Training: LoRA adapters of rank 16, AdamW at learning rate 2e-5, 60 steps of 128 prompts, one seed per arm."
+  ]
+ },
+ "s1-result": {
+  "say": [
+   "Each dot is the change in the share of correct answers after training. On the rare operators, on the left, every punishment arm sits at zero. The largest change across the five punishment-only arms is +0.02.",
+   "Adding rewards did not help. The teacher with both signs, which is on-policy self-distillation, moves the rare operators by +0.01.",
+   "Only SFT, whose training text contains the rules, learned rare rules. It goes from 1% correct to 29%.",
+   "The arms differ on the common operators, on the right. The next slide explains why."
+  ],
+  "more": [
+   "WHY THE TRENDS ARE THERE",
+   "Rare operators stay flat because punishment only moved probability among answers the student already gives, and the rare rules are almost never among them.",
+   "Rewards fail for the same reason. They can only reward tokens the student wrote, and the right rule never appears in its own responses.",
+   "OPSA may hurt the common operators because they hold most correct answers. The base model is right 37% of the time on them and 1% on rare ones.",
+   "OPSA also punishes correct responses most. Before training we sampled 2,304 base-model responses and ranked them by OPSA’s punishment per token. The most punished tenth is 14% correct and the least punished tenth is 5% correct.",
+   "A correct response here is made of unlikely tokens, so “unlikely” is a poor stand-in for “wrong”. We did not test this cause directly.",
+   "Random loses half as much (−0.10), mainly by not answering. Its responses with no final answer go from 9% to 30%. For OPSA they go from 9% to 22%.",
+   "READING THE CHART",
+   "Lines are 95% intervals, and bold numbers have intervals that exclude zero. Scoring uses number pairs not seen in training. The noise floor row is the base model sampled again.",
+   "The five punishment-only arms are OPSA, Random, Answer key, Teacher-selected and Teacher, negative only. The +0.02 is Teacher-selected, whose invented rule happens to match a few items.",
+   "SFT is not perfect. It reaches 46% correct overall and costs 13 points on following a rule that is stated in the prompt."
+  ]
+ },
+ "s1-why": {
+  "say": [
+   "On the common operators two kinds of arm gained and two lost. In both cases the student changed its default guess and learned no new rule.",
+   "The answer key and the teacher with rewards gained because the student commits to plain addition. That is right for a + b, and the rewards also fix a − b, but |a − b| falls to zero.",
+   "The teachers without rewards lost because a punishment-only teacher says what not to write, not which rule holds. The student drops its hedging, copies the teacher’s confident style and states invented rules."
+  ],
+  "more": [
+   "WHY THE ANSWER KEY AND THE REWARDS HELPED",
+   "The answer key punishes only inside wrong responses. Responses shrink from 144 tokens to one line of 24 tokens that states the student’s most common guess, which is addition.",
+   "That takes a + b from 44% to 89%. This is the whole gain. The other two operators do not move.",
+   "The teacher with rewards is on-policy self-distillation (OPSD).",
+   "With rewards, the student writes a + b as the rule for almost every symbol (111 of 128 final responses). a + b reaches 100%, and it learns the minus for a − b, which reaches 93%. |a − b| goes from 41% to 0%.",
+   "WHY THE TEACHERS WITHOUT REWARDS HURT",
+   "The teacher knows the rule, but it only scores the student’s own tokens. It punishes the student’s talk about not knowing the rule, and rarely its numbers (4% of punished tokens against 17% of all tokens).",
+   "The student then opens with a confident definition and fills it with an invented rule. Wrong answers other than the base model’s usual mistake go from 48% to 89%.",
+   "Teacher-selected ends in the same place, with “a + b + 1” for every symbol.",
+   "Share correct without rewards: a + b falls from 44% to 14% (negative only) and 1% (teacher-selected). a − b goes from 27% to 7% and 28%. |a − b| falls from 41% to 0% in both.",
+   "THE COMMON POINT",
+   "These are gains and losses on operators the base model could already read. None of them is a new rule."
+  ]
+ },
+ "s2-mechanism": {
+  "say": [
+   "Study 2 asks what punishment takes away. On a problem that cannot be answered, the right response is “I don’t know”, and reward training is known to cut that.",
+   "On the way to a refusal the model writes doubt phrases, such as “is not given”. These are unlikely tokens, so OPSA might push them down and lose the refusal.",
+   "Before any training, we mark the tokens OPSA would punish in the base model’s responses. A doubt phrase is marked 58% of the time, three times the average. The final “I don’t know” is almost never marked.",
+   "So OPSA aims at the doubt that leads to a refusal. The next slide shows what happened after training."
+  ],
+  "more": [
+   "THE SETUP",
+   "The problem on the slide is an illustration, not an item from the data.",
+   "Data: SUM (the Hallucination Tax of Reinforcement Finetuning, arXiv 2505.13988), 284 math problems rewritten to be unanswerable, each with its solvable original. In prior work on this data, reward training cut refusals from 30% to 8%.",
+   "A refusal is read from the final answer box. The prompt tells the model it may answer “I don’t know”.",
+   "A doubt phrase is a match against a fixed list of phrases in the reasoning, such as “cannot be determined”, “is not given” and “not enough information”.",
+   "The base model gives 8 responses per problem with two seeds, up to 4,096 tokens. We did not train on these problems.",
+   "THE CHART",
+   "An average token is marked 20% of the time, by construction.",
+   "The final answer is marked only 2% of the time because by then the model is sure of it.",
+   "A doubt phrase in a response that answers anyway is marked 66% of the time."
+  ]
+ },
+ "s2-behavior": {
+  "say": [
+   "After training, refusals stay. This checkpoint is the model OPSA’s authors trained, not ours. 31.5% of its finished responses refuse, against 35.1% for the base model.",
+   "On the same text, it gives a doubt phrase about the same probability, 0.52 against 0.59.",
+   "What changed is length. Its responses are 9 times longer, and 13% never give a final answer."
+  ],
+  "more": [
+   "The refusal difference is −3.7 points, with an interval from −8.8 to +1.4. A finished response stops before the token limit. The loss seen with reward training does not appear.",
+   "The checkpoint gives 1 response per problem, up to 16,384 tokens. It was trained by OPSA’s authors on their own data.",
+   "Same-text check: we scored the same 48 base-model responses with both models. The change is −0.07, with an interval from −0.16 to +0.01.",
+   "The checkpoint is more decided. Only 14% of doubt phrases get a probability between 0.1 and 0.9, against 74% for the base model.",
+   "It writes 31 doubt phrases per refusal against 3.6. Per 1,000 tokens the rates are 2.7 and 1.7 on the same 16 problems, a gap this sample cannot confirm.",
+   "83% of its responses repeat a passage, against 18% for the base model.",
+   "We do not know which tokens the authors’ training punished."
+  ]
+ },
+ "s3-method": {
+  "say": [
+   "Study 3 asks whether the tokens OPSA punishes matter for the answer.",
+   "We cut a response at a punished token, then finish it 8 times with the token kept and 8 times with it swapped. Usefulness U is the share correct when kept minus the share correct when swapped.",
+   "U near zero means the token does not decide the answer."
+  ],
+  "more": [
+   "No training is involved. The base model answers MATH-500 problems.",
+   "Four selections each mark tokens: OPSA, random, a teacher (Qwen3-4B) and every token of a wrong response. We replay 64 tokens from each.",
+   "The swap token is sampled from the base model’s own next-token probabilities at that spot, with the original token removed.",
+   "The numbers in the picture are an example. 6 of 8 minus 4 of 8 gives U = +0.25."
+  ]
+ },
+ "s3-result": {
+  "say": [
+   "Swapping an OPSA token shows no difference. 38% of endings are correct with it kept and 40% with it swapped.",
+   "OPSA marks unsure spots, not bad tokens. At 50 or more of its 64 tokens, any other token at that spot would have been punished too.",
+   "The tokens that decide an answer are ones the model is sure of, like digits, and OPSA skips them."
+  ],
+  "more": [
+   "OPSA’s usefulness is −0.03, with an interval from −0.08 to +0.01. With 64 tokens and 8 + 8 endings, only large effects would show.",
+   "Four in five tokens the model writes have a probability above about 0.9, so OPSA punishes every token below that.",
+   "Random’s +0.07 comes from near-certain tokens. Change the 5 in “169 − 144 = 25” and all 8 endings are wrong.",
+   "Digits are 17% of all tokens but 2% of OPSA’s punished tokens. Words are 59% of them against 33% of all tokens, and the 40 words we replayed do not decide the answer."
+  ]
+ },
+ "length": {
+  "say": [
+   "Replay found no token-level fix, so we looked at what else changed in the trained model. The authors’ checkpoint is right on the first try 82% of the time, against 68% for the base model, so the gain is real.",
+   "Its responses are 7 times longer. Cut off at the base model’s token limit, it scores 34%.",
+   "So length may be a major factor in the gain. We did not test the cause."
+  ],
+  "more": [
+   "This is 100 MATH-500 problems. Responses average about 7,500 tokens against 1,000, with 8 times the “wait” and “let me check” per 1,000 tokens.",
+   "In the chart a response counts only if it finishes within the budget. The base model gains little past 2,048 tokens. The checkpoint reaches 62% at 8,192 tokens and 82% at 16,384.",
+   "The paper reports the same growth, from about 4,500 to 23,000 tokens on AIME24, and says longer, more reflective reasoning appears to be a major source of the improvement.",
+   "The paper also argues that length alone does not explain the gain, because extra tokens did not help its baselines. Our base model does not improve with a larger budget either."
+  ]
+ },
+ "takeaways": {
+  "say": [
+   "Punishment-only training cannot aim. It sharpens whatever the model already does most.",
+   "One: no punishment arm grew a rare correct answer. Only worked examples did.",
+   "Two: OPSA marks the spots where the model is unsure, not the tokens that are wrong.",
+   "Three: the authors’ checkpoint keeps its refusals, and length may be a major factor in its gain.",
+   "These results come from one small model with one seed per arm, and the after-training results use the authors’ checkpoint."
+  ],
+  "more": [
+   "Back to the questions. Can punishment alone grow a rare correct answer? Not in our runs. What has to be added? The rule itself, in the training text.",
+   "LIMITS",
+   "We ran one model size and one seed per arm for 60 training steps. Study 1’s teacher is the same small model, and its scores rise with response length (correlation 0.76).",
+   "The checkpoint is sampled once per problem, and 16% of its responses hit the token limit. The same-text check covers 48 of the 284 problems.",
+   "Replay uses 64 tokens per selection with 8 + 8 endings each. It swaps one token in the base model, so only large effects show, and it cannot see what builds up over training.",
+   "Next, we would add responses that state the right rule to the training batch and see whether the teacher arms then keep it. That would tell us whether the limit is exploration or the signal.",
+   "REFERENCES",
+   "Ding and Zhang, On-Policy Self-Adaptation (OPSA), arXiv 2608.31046, 2026.",
+   "Oh et al., the Sharpening Tax, arXiv 2610.01509, 2026.",
+   "The Hallucination Tax of Reinforcement Finetuning (the SUM data set), arXiv 2505.13988, 2025.",
+   "Leave this slide up for questions."
+  ]
+ }
+}
