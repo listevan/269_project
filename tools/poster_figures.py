@@ -235,7 +235,7 @@ def fig_mechanism():
     scale = (1 - kept) / (1 - before[pun])
     after = [kept if i == pun else p * scale for i, p in enumerate(before)]
     S = T["S"]
-    cw, gap, ph, vmax = 48 * S, 18 * S, 3.0 * T["ROW"], 0.66
+    cw, gap, ph, vmax = 48 * S, 18 * S, 4.0 * T["ROW"], 0.66
     left = 24 + tw("0.6", T["AS"]) + 10
     pw = 5 * (cw + gap)
     W = int(left + pw + 60 + pw + 24)

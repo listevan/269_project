@@ -310,8 +310,7 @@ const question = new Panel(1, "Background and research questions")
   .text("Post-training, the fine-tuning of a pretrained language model, usually rewards the behaviors we want. " +
     "On-Policy Self-Adaptation (OPSA) [1] only punishes. The model answers questions and the least likely tokens in " +
     "its own responses, right or wrong, are pushed down, with no teacher, reward or answer key. Its authors report a " +
-    "rise from 13% to 49% on the AIME24 math benchmark for a 1.7B-parameter model, in responses that grow from about " +
-    "4,500 to 23,000 tokens.", 22, { name: "question intro" })
+    "rise from 13% to 49% on the AIME24 math benchmark for a 1.7B-parameter model.", 22, { name: "question intro" })
   .text("Punishing a token hands its probability to what the model already favors (below). That should reinforce " +
     "habits, not add new ones, so we ask two questions.", 22, { name: "question bridge" })
   .question(1, [{ b: "Can punishment alone make a rare correct answer more common, and which rare good behaviors " +
@@ -455,18 +454,18 @@ const study3 = new Panel(5, "Study 3. OPSA's tokens do not decide the answer", {
   .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
     [{ b: "Keeping or swapping an OPSA token shows no difference. " }, "38% of endings are correct with it kept and " +
-    "40% with it swapped (U = −0.03 [−0.08, +0.01])."],
+    "40% with it swapped (U = −0.03 [−0.08, +0.01]). One token at a time, OPSA's punishments neither " +
+    "remove mistakes nor destroy good steps."],
     [{ b: "OPSA marks unsure spots, not bad tokens. " }, "Four in five tokens the model writes have a probability " +
     "above about 0.9, so OPSA punishes every token below that. At 50 or more of its 64 replayed tokens, any other " +
     "token at that spot would have been punished too."],
     [{ b: "The tokens that decide an answer are the ones the model is sure of, and OPSA skips them. " }, "Random's " +
     "+0.07 comes from near-certain tokens. Change the 5 in \"169 − 144 = 25\" and all 8 endings are wrong. " +
-    "Digits are 17% of all tokens but 2% of OPSA's punished tokens, so it rarely touches a calculation."],
-    [{ b: "The gain of the checkpoint OPSA's authors trained is bought with length. " }, "Its first try is right 82% " +
-    "of the time on 100 MATH-500 problems (base model 68%), in responses 7 times longer with 8 times the \"wait\" " +
-    "and \"let me check\" per 1,000 tokens. Cut off at the base model's " +
-    "4,096-token limit it drops to 34%. The authors report the same growth, from about 4,500 to 23,000 tokens on " +
-    "AIME24, and call longer reasoning a major source of the gain [1]."],
+    "Digits are 17% of all tokens but 2% of OPSA's punished tokens, so it rarely touches a calculation. Words are " +
+    "59% of them (33% of all tokens), and the 40 we replayed do not decide the answer."],
+    [{ b: "The checkpoint OPSA's authors trained is more accurate, in far longer responses. " }, "Its first try is " +
+    "right 82% of the time on 100 MATH-500 problems (base model 68%), and its responses are 7 times longer. Cut off " +
+    "at the base model's 4,096-token limit it scores 34%, so length may be a major factor in the gain."],
   ], 22, { name: "study 3 findings" });
 
 // ---------------------------------------------------------------- the slide
@@ -480,7 +479,7 @@ slide.addText("Steven Li  ·  UCLA MSCS  ·  CS 269, Fall 2026  ·  punishment-o
 const calloutY = 2.75, calloutH = 1.3;
 slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MARGIN, y: calloutY, w: W - 2 * MARGIN, h: calloutH, rectRadius: 0.25,
   fill: { color: C.accent3, transparency: 75 }, line: { color: C.accent3, transparency: 75, width: 0 }, objectName: "answer card" });
-slide.addText("Punishment-only training cannot aim. It sharpens whatever the model already does most, and OPSA's gain is bought with length.", {
+slide.addText("Punishment-only training cannot aim. It sharpens whatever the model already does most.", {
   x: MARGIN + PAD, y: calloutY, w: W - 2 * MARGIN - 2 * PAD, h: calloutH, fontSize: 48, bold: true, color: C.text1,
   margin: 0, valign: "middle", isTextBox: true, objectName: "the answer" });
 

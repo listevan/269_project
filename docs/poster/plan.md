@@ -299,12 +299,11 @@ sentences per arm plus the mean response length.
 
 ## Length, and the talk
 
-The poster says three times that the reported gain comes with length: the banner's second clause, panel 1 (the
-paper's own numbers, responses growing from about 4,500 to 23,000 tokens on AIME24 for Qwen3-1.7B), and Study 3's last
-finding (82% against 68% on the first try, 34% when cut off at the base model's 4,096-token limit, and the paper's own
-statement that longer, more reflective reasoning is a major source of the improvement, Section 5.3.1). The paper
-also argues that length alone does not explain the gain, since extra tokens did not help its baselines (Appendix
-C.5), so the poster says the gain is bought with length, not that length causes it.
+The banner keeps its original sentence. The poster mentions length once, briefly and without a causal claim, in
+Study 3's last finding: the authors' checkpoint is more accurate in responses 7 times longer, and scores 34% when cut
+off at the base model's 4,096-token limit, so length may be a major factor in the gain. The OPSA paper itself reports
+responses growing from about 4,500 to 23,000 tokens on AIME24 and calls longer, more reflective reasoning a major
+source of its improvement (Section 5.3.1), while arguing that length alone does not explain it.
 
 `tools/talk_figures.py <out dir> [surface]` draws the charts at slide proportions for the talk deck, without their
 titles. The deck itself is kept outside the repository.
