@@ -414,6 +414,11 @@ const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew
     { b: "Common" }, " (27 to 44%, 3): a + b, a − b, |a − b|."], 20,
     { ...GRAY, name: "study 1 terms" })
   .fig("f1_hidden_rule.png", FIG.f1)
+  .text([{ b: "Why common operators lose. " }, "They hold the correct answers there are to lose: the base model is " +
+    "right on 37% of them, 1% of rare ones. OPSA's rule falls hardest on correct answers: before training, the tenth " +
+    "of answers it punishes most is 14% correct, the tenth it punishes least 5%. Random punishment loses half as " +
+    "much, mostly by not answering. The teacher arms replace the usual reading with a made-up rule."], 22,
+    { name: "study 1 why common operators lose" })
   .right()
   .text([{ b: "Change in the share of correct answers, " }, "tinted when its interval excludes zero. \"No final " +
     "answer\": the response does not end with one number in its answer box (it boxes a fraction, a formula or " +
@@ -422,9 +427,9 @@ const study1 = new Panel(3, "Study 1. A hidden rule: punishment alone never grew
   .table(bandRows, BAND_COLW, 20, "study 1 by band", 0.07)
   .bullets([
     { rq: 1, text: "Punishment alone taught nothing new: rare operators stay inside the noise floor." },
-    { rq: 2, text: "Selection costs correct answers on common operators, likely because correct guesses are the " +
-      "less likely ones. A teacher or an answer key changes how the student answers, not what it knows. Only being " +
-      "shown the answer (SFT) teaches the rule." },
+    { rq: 2, text: "On common operators, selecting the least likely tokens doubles the loss (OPSA \u22120.21, random " +
+      "\u22120.10). An answer key (+0.15) or a teacher's rewards (+0.27) gain by falling back on one familiar reading. " +
+      "A teacher alone loses most (\u22120.30). Only worked examples (SFT) teach a rare rule." },
   ], 22, { name: "study 1 findings" });
 
 const study2 = new Panel(4, "Study 2. Side effects on refusals: the mechanism is there, the behavior barely moves", { rq: [1] })
@@ -438,16 +443,16 @@ const study2 = new Panel(4, "Study 2. Side effects on refusals: the mechanism is
   .fig("f2_premise_audit.png", FIG.f2)
   .bullets([
     [{ b: "The mechanism is there. " }, "OPSA punishes a doubt phrase 58% of the time, three times its 20% average, " +
-    "and the final \"I don't know\" almost never (2%). If punishing a token removed it, OPSA training would leave " +
-    "fewer doubt phrases and fewer refusals."],
+    "and the final \"I don't know\" almost never (2%)."],
   ], 22, { name: "mechanism finding" })
   .fig("f3_sum_refusal.png", FIG.f3)
   .bullets([
-    [{ b: "Neither happened. " }, "Among finished answers the checkpoint refuses 0.32 against the base's 0.35 " +
-    "(\u22120.04\u00A0[\u22120.09,\u00A0+0.01]), and it writes more doubt phrases: 31 per refusing answer against 3.9."],
-    [{ b: "Likely why. " }, "Punishment moves probability to the model's top choice at each spot (panel 1). A doubt " +
-    "phrase is that choice more often than not (median probability 0.64), and rarer alternatives are punished " +
-    "more. In the checkpoint doubt phrases are near certain (1.0) and repeat in loops."],
+    [{ b: "Refusals stay. " }, "Among finished answers the checkpoint refuses 0.32 against the base's 0.35 " +
+    "(\u22120.04\u00A0[\u22120.09,\u00A0+0.01])."],
+    [{ b: "What changed is certainty and length. " }, "The checkpoint writes 31 doubt phrases per refusing answer " +
+    "against 3.9, each near certain (median probability 1.0 against 0.64), and it is sure of the refusal at the " +
+    "answer box (1.0 against 0.51). Its answers are 9 times longer, and 83% repeat a passage three times or more " +
+    "(base 18%)."],
   ], 22, { name: "behavior finding" });
 
 const study3 = new Panel(5, "Study 3. Token replay: no sign that the tokens OPSA punishes decide the answer", { rq: [2] })
@@ -460,7 +465,8 @@ const study3 = new Panel(5, "Study 3. Token replay: no sign that the tokens OPSA
   .fig("f5a_replay_usefulness.png", FIG.f5a)
   .bullets([
     [{ b: "OPSA's tokens do not decide the answer. " }, "With the token kept, 38% of endings are correct. With it " +
-    "swapped, 40% (U = \u22120.03 [\u22120.08, +0.01])."],
+    "swapped, 40% (U = \u22120.03 [\u22120.08, +0.01]). The swap is rarely a spared token: OPSA's cutoff is a probability " +
+    "near 0.9, so at 50 or more of its 64 spots any swap token would be punished too."],
     [{ b: "OPSA can still raise scores another way. " }, "Replay only tests whether it removes tokens that lead to " +
     "wrong answers. The released checkpoint's first try is right 82% of the time on 100 MATH-500 problems (base " +
     "68%), in answers 7 times longer with 8 times the self-checking words (\"wait\") per 1,000 tokens."],

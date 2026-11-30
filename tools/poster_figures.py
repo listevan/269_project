@@ -538,10 +538,10 @@ def fig_replay_method():
     W = 1000
     s = SVG(W)
     y0 = title(s, "Study 3. How replay scores one token",
-               "Schematic with example numbers. Each method's 64 tokens are scored this way.")
+               "Schematic with example numbers. The swap token is drawn from the model's other choices at that spot.")
     fs, a = T["FS"], T["AS"]
     bh = fs * 2.3
-    y1, y2 = y0 + 6, y0 + 6 + bh + fs * 2.8             # the two branches
+    y1, y2 = y0 + 6, y0 + 6 + bh + fs * 1.9             # the two branches
     yc = (y1 + y2) / 2                                  # the answer strip sits between them
     mid = lambda y: y + bh / 2 + fs * 0.35              # text baseline centred in a box
     # 1. the answer so far, and the token a method would punish
