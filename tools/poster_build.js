@@ -397,9 +397,10 @@ const study1 = new Panel(3, "Study 1. Punishment alone never grew a rare correct
     20, { ...GRAY, name: "study 1 terms" })
   .fig("f1_hidden_rule.png", FIG.f1)
   .text([{ b: "Why OPSA may hurt common operators. " }, "They hold most correct answers (the base model is right " +
-    "37% of the time on them, 1% on rare ones), and OPSA punishes correct responses most. Before training, the " +
-    "tenth of responses it punishes most is 14% correct and the tenth it punishes least is 5% correct. A correct " +
-    "response here is made of unlikely tokens, so \"unlikely\" is a poor stand-in for \"wrong\"."], 22,
+    "37% of the time on them, 1% on rare ones), and OPSA punishes correct responses most. Rank the base model's " +
+    "responses by OPSA's punishment per token, and the most punished tenth is 14% correct while the least punished " +
+    "tenth is 5% correct. A correct response here is made of unlikely tokens, so \"unlikely\" is a poor stand-in " +
+    "for \"wrong\"."], 22,
     { name: "study 1 why OPSA hurts common operators" })
   .right()
   .text([{ b: "No final answer" }, " means the response does not end with one number in its answer box."], 20,
