@@ -93,6 +93,13 @@ figures as SVG from the committed tables (`docs/poster/*.svg`; `--scale 1.3` giv
 `tools/poster_build.js` lays out the 48 x 36 in PowerPoint file `docs/poster/poster_48x36.pptx` with pptxgenjs.
 `tools/poster_make.sh` runs all three (needs node with pptxgenjs on `NODE_PATH`, and rsvg-convert).
 
+### Paper
+
+`paper/main.tex` is the final paper in the ACL format (`paper/acl.sty` and `paper/acl_natbib.bst` come from
+acl-org/acl-style-files), with its references in `paper/references.bib` and the compiled `paper/main.pdf`. Build it
+with `latexmk -pdf main.tex` inside `paper/`. `tools/paper_figures.py` redraws `paper/figures/f1_hidden_rule.pdf`
+from the committed tables (needs rsvg-convert).
+
 ## Run it (Colab)
 
 1. Open `notebooks/token_replay_pilot.ipynb` in Colab (File > Open notebook > GitHub, repo
