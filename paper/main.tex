@@ -296,7 +296,8 @@ Next we would add responses that state the correct rule to the training batch an
 
 We ran one model size, one seed per arm, one learning rate and 60 training steps.
 Study~1's teacher is the same 1.7B model.
-Its prompt adds the rule and drops the request to decide what the symbol is, so part of what it punishes may come from that wording.
+Its prompt also drops the request to decide what the symbol is.
+Keeping it changes 16\% of the first-step selection, and we did not retrain.
 Our ``Teacher, both signs'' arm was not checked against the OPSD baseline in the OPSA paper.
 Study~3 swaps one token in the base model, and at 64 tokens per selection it detects only large effects.
 We did not train the checkpoint and do not know which tokens its training punished.

@@ -32,6 +32,9 @@ symbol; see `2026-11-24_hidden_rule.md`).
 - 64 fresh samples on CPU, not the run's own rollouts. The shares were stable from 32 to 48 to 64 responses.
 - Step 1 only. What the teacher punishes later in training, once the student has changed, is not measured.
 - The token kinds come from a small word list in the summary script.
+- The teacher prompt also drops one sentence of the student's instruction. `2026-12-11_teacher_prompt_check.md`
+  repeats the selection with that sentence kept. 84% of the selection is the same, and " binary" is the one
+  frequent token whose selection came from the wording.
 
 ## Output of the summary script
 
