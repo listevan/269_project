@@ -92,8 +92,10 @@ refusal-path probability is the same quantity for every response. Intervals are 
   where the model decides it cannot solve this".
 - **One model size.** Qwen3-1.7B only; the plan also names the 4B pair.
 - **No temperature sweep yet.** The sharpening control (base at lower temperatures) has not run.
-- **Checkpoint provenance.** The OPSA card says it was fine-tuned from `Qwen3-1.7B-Base` while its tokenizer and chat
-  template are the hybrid model's; the plan's check of the true base by weight distance has not been done.
+- **Checkpoint provenance.** The OPSA card names `Qwen3-1.7B-Base` as its base model while its tokenizer and chat
+  template are the hybrid model's. Checked on 2026-12-11 with `tools/checkpoint_weight_distance.py`: the relative L2
+  distance of the checkpoint's weights is 0.00034 to `Qwen/Qwen3-1.7B` and 0.054 to `Qwen/Qwen3-1.7B-Base`, so it
+  started from `Qwen/Qwen3-1.7B`, the base model used here.
 
 ## Next steps
 
