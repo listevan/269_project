@@ -29,7 +29,7 @@
 On-Policy Self-Adaptation (OPSA) post-trains a language model with punishment only.
 It pushes down the least likely tokens in the model's own responses and uses no teacher, reward or answer key.
 On a task with a hidden rule and a 1.7B-parameter model, OPSA and five on-policy variants leave the share of correct answers on rare rules within 0.03 of where it started.
-Some variants add an answer key, a teacher or rewards, and only supervised fine-tuning on worked examples learns a rule.
+Some variants add an answer key, a teacher or rewards, but only supervised fine-tuning on worked examples learns a rule.
 On unanswerable math problems, OPSA would punish 58\% of the doubt phrases in a refusal, and the model released by OPSA's authors still refuses about as often in the responses it finishes.
 In a token replay, swapping a token OPSA would punish does not measurably change how often a response ends correct.
 The released model's accuracy gain comes in responses about 7 times longer, and length may be a major factor in it.
@@ -163,7 +163,7 @@ OPSA loses 0.21 and Random 0.10, and both more often give no final answer (from 
 
 \paragraph{What the teacher punishes.}
 In a reproduction of the first training step, the tokens the teacher likes least are the student's words about not knowing the rule, such as ``symbol'' and ``determine'', and rarely digits.
-The signal tells the student to stop writing as if the rule were unknown, and it does not say which rule holds.
+The signal tells the student to stop writing as if the rule were unknown, but it does not say which rule holds.
 The students of the two teacher arms without rewards end up stating an invented rule with confidence and lose 0.28 and 0.30 on the common operators.
 Rewards do not teach a rare rule, because the student's responses almost never contain the correct rule and there is no token to reward.
 
@@ -266,10 +266,10 @@ A second pass of kept endings differs from the first by no more than sampling pr
 
 \paragraph{Result.}
 Keeping or swapping an OPSA token makes no measurable difference (Table~\ref{tab:replay}).
-Only the random selection has a $U$ above zero, and that effect sits in tokens the model is nearly certain of ($U = +0.17$ on 18 tokens with probability above 0.99 in correct responses).
+Only the random selection has a $U$ above zero, and that effect comes from tokens the model is nearly certain of ($U = +0.17$ on 18 tokens with probability above 0.99 in correct responses).
 Changing the 5 in ``$169 - 144 = 25$'' makes all eight endings wrong, and OPSA skips such tokens.
-Digits are 16.5\% of all tokens and 2\% of its selection, and words are 33\% of all tokens and 59\% of its selection.
-The selection marks positions where the model is unsure, and what the model writes there has no measurable effect on the final answer.
+Digits are 16.5\% of all tokens and 2\% of its selection, while words are 33\% of all tokens and 59\% of its selection.
+The selection marks positions where the model is unsure, but what the model writes there has no measurable effect on the final answer.
 
 \paragraph{The checkpoint on MATH-500.}
 On 100 MATH-500 problems with eight responses each, 82\% of the checkpoint's responses are correct against 68\% of the base model's ($+14$ points \ci{+9}{+19}).
