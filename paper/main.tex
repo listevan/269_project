@@ -295,10 +295,11 @@ Next we would add responses that state the correct rule to the training batch an
 \section*{Limitations}
 
 We ran one model size, one seed per arm, one learning rate and 60 training steps.
-Study~1's teacher is the same 1.7B model, and its scores rise with response length (correlation 0.76).
+Study~1's teacher is the same 1.7B model.
+Its prompt adds the rule and drops the request to decide what the symbol is, so part of what it punishes may come from that wording.
 Our ``Teacher, both signs'' arm was not checked against the OPSD baseline in the OPSA paper.
-Study~3 swaps one token in the base model, so it cannot see what builds up over training, and at 64 tokens per selection it detects only large effects.
-The checkpoint was trained by OPSA's authors on their own data, so we do not know which tokens that training punished.
+Study~3 swaps one token in the base model, and at 64 tokens per selection it detects only large effects.
+We did not train the checkpoint and do not know which tokens its training punished.
 
 \bibliography{references}
 
