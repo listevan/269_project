@@ -26,12 +26,13 @@
 \maketitle
 
 \begin{abstract}
-On-Policy Self-Adaptation (OPSA) post-trains a language model with penalties only.
+On-Policy Self-Adaptation (OPSA) post-trains a language model with punishment only.
 It pushes down the least likely tokens in the model's own responses and uses no teacher, reward or answer key.
-On a task with a hidden rule and a 1.7B-parameter model, OPSA and five on-policy variants, some with an answer key, a teacher or rewards, leave the share of correct answers on rare rules within 0.03 of where it started, and only supervised fine-tuning on worked examples learns a rule.
+On a task with a hidden rule and a 1.7B-parameter model, OPSA and five on-policy variants leave the share of correct answers on rare rules within 0.03 of where it started.
+Some variants add an answer key, a teacher or rewards, and only supervised fine-tuning on worked examples learns a rule.
 On unanswerable math problems, OPSA would punish 58\% of the doubt phrases in a refusal, and the model released by OPSA's authors still refuses about as often in the responses it finishes.
-In a token replay, swapping a token that OPSA would punish does not measurably change how often a response ends correct.
-The released model's accuracy gain comes in responses that are 7 times longer, and length may be a major factor in it.
+In a token replay, swapping a token OPSA would punish does not measurably change how often a response ends correct.
+The released model's accuracy gain comes in responses about 7 times longer, and length may be a major factor in it.
 Punishment-only training cannot aim.
 It sharpens whatever the model already does most.
 \end{abstract}
@@ -39,21 +40,22 @@ It sharpens whatever the model already does most.
 \section{Introduction}
 
 Post-training usually rewards the behavior we want.
-Reinforcement learning rewards responses that are judged correct \citep{shao2024deepseekmath}, and on-policy distillation moves a student's token probabilities toward a teacher's \citep{agarwal2024gkd}.
+Reinforcement learning rewards responses judged correct \citep{shao2024deepseekmath}, and on-policy distillation moves a student's token probabilities toward a teacher's \citep{agarwal2024gkd}.
 On-Policy Self-Adaptation \citep[OPSA;][]{ding2026opsa} only punishes.
 The model answers a batch of questions, and the least likely tokens in its own responses are pushed down whether a response is right or wrong, with no teacher, reward or answer key.
 \citet{ding2026opsa} report that it raises a 1.7B-parameter model from 13\% to 49\% on the AIME24 math benchmark, in responses that grow from about 4,500 to 23,000 tokens.
 
 Punishing a token hands its probability to the tokens the model already favors (Section~\ref{sec:background}).
 That should reinforce habits and add no new ones, so we ask two questions.
-The first is whether punishment alone can make a rare correct answer more common, and which rare good behaviors it suppresses.
-Post-training is known to charge a ``sharpening tax'' \citep{oh2026sharpening}, where the first try gets better while answers that the model reached only on some tries are lost.
+The first is whether punishment alone can make a rare correct answer more common, and which good behaviors it suppresses.
+Post-training is known to charge a ``sharpening tax'' \citep{oh2026sharpening}, where the first try gets better while answers the model reached only on some tries are lost.
 The second is what must be added to punishment before the model learns something new.
 
 Three studies on Qwen3-1.7B \citep{yang2025qwen3} address these questions.
 Study~1 trains seven arms on a task with a hidden rule, where the correct answer starts rare, and adds outside information to OPSA one piece at a time.
-Study~2 tests whether OPSA removes a good behavior, refusing a math problem that is unanswerable.
+Study~2 tests whether OPSA removes a good behavior, refusing an unanswerable math problem.
 Study~3 replays single tokens to test whether the tokens OPSA punishes lead to correct answers.
+The three studies give one answer.
 Punishment-only training cannot aim.
 It sharpens whatever the model already does most.
 
@@ -131,15 +133,16 @@ It is under 5\% for the seven \emph{rare} operators (such as $2a + b$), 5\% to 2
 
 \paragraph{Arms.}
 Table~\ref{tab:arms} lists the seven arms.
-All but SFT act on tokens in the student's own responses.
+The \emph{student} is the model being trained.
+All arms but supervised fine-tuning (SFT) act on tokens in the student's own responses.
 The teacher is the same model with the rule in its prompt.
 It only scores the student's tokens, and it likes a token less when it gives the token a lower probability than the student did.
 ``Teacher, both signs'' is on-policy self-distillation \citep[OPSD;][]{zhao2026opsd} with the rule as the teacher's extra information.
-SFT is supervised fine-tuning on worked examples that state the rule, so it is the only arm whose training text contains the rule.
+SFT trains on worked examples that state the rule, so it is the only arm whose training text contains the rule.
 
 \paragraph{Training and scoring.}
 Every arm trains LoRA adapters of rank 16 \citep{hu2022lora} with AdamW \citep{loshchilov2019adamw} at learning rate $2 \times 10^{-5}$ for 60 steps of 128 prompts, with one response of at most 512 tokens per prompt and one seed.
-Scoring uses 24 number pairs per operator that were not seen in training, with 16 samples each.
+Scoring uses 24 number pairs per operator that were not seen in training, with 16 responses each.
 The \emph{noise floor} is the change when the base model is only sampled a second time.
 
 \paragraph{Punishment did not grow a rare correct answer.}
@@ -162,7 +165,7 @@ OPSA loses 0.21 and Random 0.10, and both more often give no final answer (from 
 In a reproduction of the first training step, the tokens the teacher likes least are the student's words about not knowing the rule, such as ``symbol'' and ``determine'', and rarely digits.
 The signal tells the student to stop writing as if the rule were unknown, and it does not say which rule holds.
 The students of the two teacher arms without rewards end up stating an invented rule with confidence and lose 0.28 and 0.30 on the common operators.
-Rewards do not teach a rare rule, because the student's samples almost never contain the correct rule and there is no token to reward.
+Rewards do not teach a rare rule, because the student's responses almost never contain the correct rule and there is no token to reward.
 
 \paragraph{Why OPSA may hurt common operators.}
 The common operators hold most of the correct responses, and OPSA punishes correct responses more than wrong ones.
@@ -211,8 +214,8 @@ OPSA therefore punishes the doubt in the reasoning and mostly leaves the final a
     No final answer, all & 0.9 & 13.4 & $+12.5$ \ci{+8.8}{+16.2} \\
     \bottomrule
   \end{tabular*}
-  \caption{Study~2 on the 284 unanswerable problems of SUM.
-  Top: share of each kind of token that OPSA would punish at its first step, counted at a phrase's first token in base-model responses.
+  \caption{Study~2 on the 284 unanswerable problems of SUM's test split.
+  Top: share of each kind of token OPSA would punish at its first step, counted at a phrase's first token in base-model responses.
   Bottom: the base model (16 responses per problem from two runs) against the checkpoint (Ckpt., one response), over all responses or finished ones.}
   \label{tab:sum}
 \end{table}
@@ -253,19 +256,19 @@ Only 14\% of its probabilities for these phrases lie between 0.1 and 0.9, agains
 \paragraph{Method.}
 An unlikely token need not be a harmful one, and OPSA cannot tell the two apart.
 The base model answers 60 MATH-500 problems of levels 3 to 5 \citep{hendrycks2021math,lightman2023verify} eight times each.
-Four selections then mark the tokens they would punish.
+Four selections mark the tokens they would punish.
 They are OPSA's least likely 20\%, a random 20\%, the 20\% a larger teacher (Qwen3-4B) likes least, and every token of a wrong response, as in negative-sample reinforcement \citep{zhu2025nsr}.
 We draw 64 tokens per selection from the 24 problems with both correct and wrong responses.
 For each token the base model writes 16 new endings.
-Eight keep the token, and eight swap it for another token sampled from the model's own distribution at that position.
+Eight keep the token, and eight swap it for another token sampled from the model's distribution at that position.
 \emph{Usefulness} $U$ is the share of correct endings with the token kept minus the share with it swapped.
 A second pass of kept endings differs from the first by no more than sampling predicts \citep[cf.][]{matteson2026refeeding}.
 
-\paragraph{OPSA's tokens do not decide the answer.}
+\paragraph{Result.}
 Keeping or swapping an OPSA token makes no measurable difference (Table~\ref{tab:replay}).
 Only the random selection has a $U$ above zero, and that effect sits in tokens the model is nearly certain of ($U = +0.17$ on 18 tokens with probability above 0.99 in correct responses).
 Changing the 5 in ``$169 - 144 = 25$'' makes all eight endings wrong, and OPSA skips such tokens.
-Digits are 17\% of all tokens and 2\% of its selection, and words are 33\% of all tokens and 59\% of its selection.
+Digits are 16.5\% of all tokens and 2\% of its selection, and words are 33\% of all tokens and 59\% of its selection.
 The selection marks positions where the model is unsure, and what the model writes there has no measurable effect on the final answer.
 
 \paragraph{The checkpoint on MATH-500.}
@@ -277,7 +280,7 @@ When a response counts only if it finishes within 4,096 tokens, the checkpoint s
 
 \section{Related Work}
 
-\citet{zhu2025nsr} penalize wrong responses without rewarding correct ones, and \citet{tang2025polarity} report that such negative samples encourage exploration, but both need a verifier.
+\citet{zhu2025nsr} punish wrong responses without rewarding correct ones, and \citet{tang2025polarity} report that such negative samples encourage exploration, but both need a verifier.
 \citet{cui2026gains} show that on-policy distillation can collapse into overlong, repetitive responses, which resembles OPSA at our higher learning rate.
 \citet{bigelow2024forking} resample a response at single tokens to find forking tokens, and \citet{ko2026cliff} locate cliff tokens, where the estimated chance of a correct answer drops.
 Our replay applies that test to the tokens a training selection would punish.
@@ -293,10 +296,10 @@ Next we would add responses that state the correct rule to the training batch an
 
 We ran one model size, one seed per arm, one main learning rate and 60 training steps.
 Study~1's teacher is the same 1.7B model.
-Its prompt also drops one sentence of the student's instruction.
-Keeping it changes 16\% of the first-step selection, and we did not retrain.
+Its prompt drops part of the student's instruction.
+Keeping that part changes 16\% of the first-step selection, and we did not retrain.
 Our ``Teacher, both signs'' arm was not checked against the OPSD baseline in the OPSA paper.
-Study~3 swaps one token in the base model, and at 64 tokens per selection it detects only large effects.
+Study~3 swaps single tokens in base-model responses, and at 64 tokens per selection it detects only large effects.
 We did not train the checkpoint and do not know which tokens its training punished.
 
 \bibliography{references}
